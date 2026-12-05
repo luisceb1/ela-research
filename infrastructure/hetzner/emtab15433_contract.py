@@ -6,6 +6,7 @@ from prjdb19918_contract import combined_rate, MAX_RATE
 
 ROOT=Path(__file__).resolve().parents[2]
 MANIFEST=ROOT/"reports/emtab15433-metadata-intake-20261126/pilot_input_manifest.json"
+MANIFEST_SHA="382ec3636c8f03df87dca2fa935ed689528143898f560f57d16882db2849d268"
 LEASE_SECONDS=3*3600
 REMOTE_SECONDS=140*60
 ROSTER={
@@ -20,7 +21,9 @@ def manifest_sha():
 
 def select(run,path=MANIFEST):
     if run not in ROSTER: raise ValueError("Unapproved library")
-    data=json.loads(Path(path).read_bytes())
+    raw=Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=MANIFEST_SHA: raise ValueError("Manifest digest mismatch")
+    data=json.loads(raw)
     rows=data["libraries"]
     if len(rows)!=2 or {r["run"] for r in rows}!=set(ROSTER) or data["compressed_fastq_bytes"]!=17006579423:
         raise ValueError("Unexpected manifest roster")
