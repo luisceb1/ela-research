@@ -1,0 +1,55 @@
+{
+  "scope": "metadata only; no verified independent biological units",
+  "libraries": [
+    {
+      "label": "A1",
+      "condition": "control",
+      "run": "ERR15368327",
+      "read_count": 113469126,
+      "base_count": 17020368900,
+      "metadata_sha256": "660738138b4b49d07f0dbf3cf8224755d1e18fdd525c78079a8409b35e3e7ea8",
+      "mates": [
+        {
+          "mate": 1,
+          "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/027/ERR15368327/ERR15368327_1.fastq.gz",
+          "md5": "10a14dfb24bcb482bf233fe3af735609",
+          "bytes": 4306801327
+        },
+        {
+          "mate": 2,
+          "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/027/ERR15368327/ERR15368327_2.fastq.gz",
+          "md5": "6fad408c0dbc9d3ffcd690a20f206515",
+          "bytes": 4498598537
+        }
+      ]
+    },
+    {
+      "label": "C1",
+      "condition": "TDP43_KD",
+      "run": "ERR15368335",
+      "read_count": 106631426,
+      "base_count": 15994713900,
+      "metadata_sha256": "e2c36ec559c5ff5e50a0b1f735621d6defe7877d2cb058e89776712a292eb182",
+      "mates": [
+        {
+          "mate": 1,
+          "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/035/ERR15368335/ERR15368335_1.fastq.gz",
+          "md5": "00113e53e786eee04ccc3f2185e91ee8",
+          "bytes": 4024282775
+        },
+        {
+          "mate": 2,
+          "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/035/ERR15368335/ERR15368335_2.fastq.gz",
+          "md5": "ae4fdf9138f16f415d2b00166f2b6156",
+          "bytes": 4176896784
+        }
+      ]
+    }
+  ],
+  "compressed_fastq_bytes": 17006579423,
+  "provenance": {
+    "run_id": 47580883138,
+    "job_id": 145864812643,
+    "execution_commit": "bbafbfa265ac2ca805baaa5422f10cb352b24543"
+  }
+}
