@@ -30,7 +30,7 @@ def select(run,path=MANIFEST):
         if (row["label"],row["condition"])!=(label,condition): raise ValueError("Identity mismatch")
         if len(row["mates"])!=2: raise ValueError("Mate count mismatch")
         for i,m in enumerate(row["mates"],1):
-            url=f"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/{accession[-3:]}/{accession}/{accession}_{i}.fastq.gz"
+            url=f"https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/0{accession[-2:]}/{accession}/{accession}_{i}.fastq.gz"
             if m!={"mate":i,"url":url,"md5":md5s[i-1],"bytes":sizes[i-1]} or not 0<m["bytes"]<5_000_000_000:
                 raise ValueError("Mate identity mismatch")
     return next(r for r in rows if r["run"]==run)
