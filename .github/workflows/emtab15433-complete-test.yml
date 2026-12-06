@@ -1,0 +1,24 @@
+name: E-MTAB-15433 completion offline regression
+on:
+  push:
+    branches: [codex/emtab15433-complete-20261206]
+    paths:
+      - '.github/workflows/emtab15433-complete-test.yml'
+      - '.github/workflows/hetzner-emtab15433-complete.yml'
+      - 'infrastructure/hetzner/emtab15433_complete*.py'
+      - 'tests/test_emtab15433_complete.py'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m py_compile infrastructure/hetzner/emtab15433_*.py
+          python3 -m unittest discover -s tests -p 'test_emtab15433_*.py' -v
+          python3 -m unittest discover -s tests -p test_prjdb19918_pilot.py -v
+          sha256sum reports/emtab15433-metadata-intake-20261126/completion_input_manifest.json

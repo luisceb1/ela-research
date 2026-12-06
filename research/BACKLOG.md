@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 complete fixed roster — 6 December 2026
+
+B1/D1 closed with positive descriptive D1 diagnostic. Process remaining twelve only under [completion plan](../reports/emtab15433-metadata-intake-20261126/COMPLETION_PLAN.md), nominal EUR 7 cumulative cap with lease reserve, stop on failure/cleanup/budget. After completion audit the matrix and publish report, code and aggregate evidence; no biological inference, new data acquisition or automatic retry beyond fixed roster.
+
 ## E-MTAB-15433 B1/D1 follow-up — 6 December 2026
 
 A1/C1 is closed with partial UNC13A and positive STMN2 support. [Closure and prospective follow-up](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md). Fixed B1/D1, EUR 2 nominal allocation approved; ENA manifest validated and separate launch contract tested; execution requires its one-time launch marker. Preserve identical event definitions and thresholds; no automatic expansion or biological inference. Stop on failure or insufficient follow-up support.
