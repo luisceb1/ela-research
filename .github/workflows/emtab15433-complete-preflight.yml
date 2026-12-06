@@ -1,0 +1,40 @@
+name: E-MTAB-15433 remaining twelve input preflight
+on:
+  push:
+    branches: [codex/emtab15433-complete-20261206]
+    paths: ['.github/workflows/emtab15433-complete-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  ena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify fixed ENA paired input metadata
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, io, json, re, urllib.parse, urllib.request
+          entries=[]
+          for label, condition, run, experiment in [["A2","control","ERR15368328","ERX14771983"],["A3","control","ERR15368329","ERX14771984"],["A4","control","ERR15368330","ERX14771985"],["B2","control","ERR15368332","ERX14771987"],["B3","control","ERR15368333","ERX14771988"],["B4","control","ERR15368334","ERX14771989"],["C2","TDP43_KD","ERR15368336","ERX14771991"],["C3","TDP43_KD","ERR15368337","ERX14771992"],["C4","TDP43_KD","ERR15368338","ERX14771993"],["D2","TDP43_KD","ERR15368340","ERX14771995"],["D3","TDP43_KD","ERR15368341","ERX14771996"],["D4","TDP43_KD","ERR15368342","ERX14771997"]]:
+              fields='run_accession,library_layout,fastq_ftp,fastq_md5,fastq_bytes,read_count,base_count'
+              query=urllib.parse.urlencode(dict(accession=experiment,result='read_run',fields=fields+',experiment_accession',format='tsv'))
+              url='https://www.ebi.ac.uk/ena/portal/api/filereport?'+query
+              req=urllib.request.Request(url,headers={'User-Agent':'ela-research/metadata-preflight','Accept':'text/tab-separated-values'})
+              with urllib.request.urlopen(req,timeout=45) as resp:
+                  raw=resp.read(65537)
+              if len(raw)>65536: raise ValueError('response cap')
+              rows=list(csv.DictReader(io.StringIO(raw.decode()),delimiter='\t'))
+              if len(rows)!=1 or rows[0]['run_accession']!=run or rows[0]['library_layout']!='PAIRED' or rows[0]['experiment_accession']!=experiment:
+                  raise ValueError('run/layout mismatch')
+              r=rows[0]
+              urls,md5s,sizes=(r[k].split(';') for k in ('fastq_ftp','fastq_md5','fastq_bytes'))
+              if not len(urls)==len(md5s)==len(sizes)==2 or len(set(urls))!=2:
+                  raise ValueError('expected two distinct mates')
+              mates=[]
+              for i,(u,h,b) in enumerate(zip(urls,md5s,sizes),1):
+                  if not u.startswith('ftp.sra.ebi.ac.uk/') or not u.endswith(f'/{run}_{i}.fastq.gz') or not re.fullmatch('[a-fA-F0-9]{32}',h) or int(b)<=0:
+                      raise ValueError('invalid mate metadata')
+                  mates.append(dict(mate=i,url='https://'+u,md5=h.lower(),bytes=int(b)))
+              entries.append(dict(label=label,condition=condition,run=run,read_count=int(r['read_count']),base_count=int(r['base_count']),metadata_sha256=hashlib.sha256(raw).hexdigest(),mates=mates))
+          print('PILOT_MANIFEST '+json.dumps(dict(scope='metadata only; no verified independent biological units',libraries=entries,compressed_fastq_bytes=sum(m['bytes'] for e in entries for m in e['mates']))))
+          PY
