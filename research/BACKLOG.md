@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 B1/D1 follow-up — 6 December 2026
+
+A1/C1 is closed with partial UNC13A and positive STMN2 support. [Closure and prospective follow-up](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md). Fixed B1/D1, EUR 2 nominal allocation approved; pending validated ENA manifest and tested separate launch contract. Preserve identical event definitions and thresholds; no automatic expansion or biological inference. Stop on failure or insufficient follow-up support.
+
 Only actionable or explicitly conditional work belongs here. [STATE](STATE.md) gives current evidence; [history](history/README.md) preserves earlier instructions, which authorize no executions.
 
 ## PFKP context audit closed — 27 November 2026
