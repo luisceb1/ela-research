@@ -15,16 +15,16 @@ jobs:
           python3 - <<'PY'
           import csv, hashlib, io, json, re, urllib.parse, urllib.request
           entries=[]
-          for label, condition, run in [('B1','control','ERR15368331'),('D1','TDP43_KD','ERR15368339')]:
+          for label, condition, run, experiment in [('B1','control','ERR15368331','ERX14771986'),('D1','TDP43_KD','ERR15368339','ERX14771994')]:
               fields='run_accession,library_layout,fastq_ftp,fastq_md5,fastq_bytes,read_count,base_count'
-              query=urllib.parse.urlencode(dict(query='run_accession="'+run+'"',result='read_run',fields=fields,format='tsv',limit=2))
-              url='https://www.ebi.ac.uk/ena/portal/api/search?'+query
+              query=urllib.parse.urlencode(dict(accession=experiment,result='read_run',fields=fields+',experiment_accession',format='tsv'))
+              url='https://www.ebi.ac.uk/ena/portal/api/filereport?'+query
               req=urllib.request.Request(url,headers={'User-Agent':'ela-research/metadata-preflight','Accept':'text/tab-separated-values'})
               with urllib.request.urlopen(req,timeout=45) as resp:
                   raw=resp.read(65537)
               if len(raw)>65536: raise ValueError('response cap')
               rows=list(csv.DictReader(io.StringIO(raw.decode()),delimiter='\t'))
-              if len(rows)!=1 or rows[0]['run_accession']!=run or rows[0]['library_layout']!='PAIRED':
+              if len(rows)!=1 or rows[0]['run_accession']!=run or rows[0]['library_layout']!='PAIRED' or rows[0]['experiment_accession']!=experiment:
                   raise ValueError('run/layout mismatch')
               r=rows[0]
               urls,md5s,sizes=(r[k].split(';') for k in ('fastq_ftp','fastq_md5','fastq_bytes'))
