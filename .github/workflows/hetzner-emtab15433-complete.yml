@@ -1,0 +1,394 @@
+name: Hetzner E-MTAB-15433 remaining twelve
+on:
+  push:
+    branches: [main]
+    paths: ['infrastructure/hetzner/emtab15433-complete-launch.json']
+permissions:
+  contents: read
+concurrency:
+  group: hetzner-disposable-smoke
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify one-time authorization and roster
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          test "$(git diff --name-status "$BEFORE" HEAD -- infrastructure/hetzner/emtab15433-complete-launch.json | cut -f1)" = A
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0,"infrastructure/hetzner")
+          import emtab15433_complete_contract as c
+          p=json.load(open("infrastructure/hetzner/emtab15433-complete-launch.json"))
+          assert p=={"scope":"technical_only","runs":["ERR15368328","ERR15368329","ERR15368330","ERR15368332","ERR15368333","ERR15368334","ERR15368336","ERR15368337","ERR15368338","ERR15368340","ERR15368341","ERR15368342"],"nominal_budget_eur":7,"automatic_extension":False}
+          for run in p["runs"]: c.select(run)
+          PY
+  a2:
+    needs: gate
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library A2
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "0"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368328 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-A2-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  a3:
+    needs: a2
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library A3
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.a2.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368329 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-A3-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  a4:
+    needs: a3
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library A4
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.a3.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368330 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-A4-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  b2:
+    needs: a4
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library B2
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.a4.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368332 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-B2-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  b3:
+    needs: b2
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library B3
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.b2.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368333 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-B3-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  b4:
+    needs: b3
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library B4
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.b3.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368334 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-B4-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  c2:
+    needs: b4
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library C2
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.b4.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368336 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-C2-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  c3:
+    needs: c2
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library C3
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.c2.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368337 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-C3-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  c4:
+    needs: c3
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library C4
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.c3.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368338 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-C4-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  d2:
+    needs: c4
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library D2
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.c4.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368340 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-D2-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  d3:
+    needs: d2
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library D3
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.d2.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368341 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-D3-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  d4:
+    needs: d3
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    outputs:
+      spent: ${{ steps.lease.outputs.spent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run fixed library D4
+        id: lease
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.d3.outputs.spent }}"
+        run: python infrastructure/hetzner/emtab15433_complete.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368342 result "$PRIOR_EUR"
+      - name: Verify resource deletion separately
+        if: ${{ always() }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-D4-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  verify-final-cleanup:
+    needs: [gate, a2, a3, a4, b2, b3, b4, c2, c3, c4, d2, d3, d4]
+    if: ${{ always() && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently verify final deletion
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
