@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## E-MTAB-15433 A1/C1 pilot completed — 6 December 2026
+
+Both fixed libraries and independent cleanup checks succeeded. UNC13A canonical/left/right: control 87/0/0, KD 11/17/24; partial descriptive support (right only reaches 20). STMN2 canonical/cryptic: control 8029/0, KD 449/2053; diagnostic met. No biological unit/pairing verification or standardized effect. Estimated EUR 0.99; not invoice. [Closure](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md). Separately authorized B1/D1 follow-up is pending source preflight; no automatic extension.
+
 Public-source study of TDP-43 loss, STMN2 and UNC13A. Read [AGENTS](../AGENTS.md), [protocol](PROTOCOL.md), [evidence brief](../docs/EVIDENCE_BRIEF_2026-11-15.md). This page supersedes historical instructions and adds no analysis. Full previous versions: [history](history/README.md).
 
 ## PFKP context-specific evidence cycle closed — 27 November 2026
