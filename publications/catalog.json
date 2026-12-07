@@ -2,6 +2,29 @@
   "version": 1,
   "entries": [
     {
+      "id": "emtab15433-sixteen-library-audit",
+      "date": "2026-12-08",
+      "status": "partial",
+      "title": {
+        "es": "STMN2 y UNC13A: auditoría completa de 16 bibliotecas de ARN",
+        "en": "STMN2 and UNC13A: complete audit of 16 RNA libraries"
+      },
+      "question": {
+        "es": "¿Se mantiene el patrón de splicing asociado a la reducción de TDP-43 en todas las bibliotecas depositadas de E-MTAB-15433?",
+        "en": "Does the TDP-43 knockdown-associated splicing pattern persist across all deposited E-MTAB-15433 libraries?"
+      },
+      "result": {
+        "es": "Se analizaron 16 bibliotecas (8 controles y 8 knockdowns), 32 FASTQ originales y 80 recuentos de uniones. STMN2 críptica: 0–4 grupos elegibles en controles frente a 1.501–2.199 en knockdowns; 8/8 superan el criterio preestablecido de 20. UNC13A: ambas uniones crípticas tienen cero grupos detectados en los ocho controles; 7/8 knockdowns alcanzan ambos umbrales de 20. C1 presenta soporte parcial (17 izquierda, 24 derecha). La separación descriptiva persiste al dividir por millón de grupos elegibles.",
+        "en": "We analyzed 16 libraries (8 controls and 8 knockdowns), 32 original FASTQs and 80 junction counts. Cryptic STMN2: 0–4 eligible groups in controls versus 1,501–2,199 in knockdowns; 8/8 pass the prespecified threshold of 20. UNC13A: zero detected groups on both cryptic junctions in all eight controls; 7/8 knockdowns reach both thresholds of 20. C1 has partial support (17 left, 24 right). Descriptive separation persists per million eligible groups."
+      },
+      "limitations": {
+        "es": "Reanálisis técnico de un único estudio publicado, no replicación biológica independiente. El número de unidades biológicas independientes y su emparejamiento no están acreditados. Los recuentos no son moléculas únicas ni PSI; las dos uniones crípticas de UNC13A no se suman como transcritos. No se estiman efectos poblacionales ni se demuestra un mecanismo nuevo, rescate funcional o eficacia clínica.",
+        "en": "Technical reanalysis of a single published study, not independent biological replication. The number of independent biological units and their pairing are unverified. Counts are not unique molecules or PSI; the two cryptic UNC13A junctions are not summed as transcripts. No population effects are estimated, and no new mechanism, functional rescue or clinical efficacy is demonstrated."
+      },
+      "report": "reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12667841/"
+    },
+    {
       "id": "pfkp-context-audit-20261127",
       "date": "2026-11-27",
       "status": "pending",
