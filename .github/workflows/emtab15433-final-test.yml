@@ -1,0 +1,43 @@
+name: E-MTAB-15433 C4 recovery preflight
+on:
+  push:
+    branches: [codex/emtab15433-final-four-20261207]
+    paths:
+      - '.github/workflows/emtab15433-final-test.yml'
+      - 'infrastructure/hetzner/emtab15433_final*.py'
+      - 'infrastructure/hetzner/emtab15433_final_transport.py'
+      - 'tests/test_emtab15433_final.py'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m py_compile infrastructure/hetzner/emtab15433_*.py
+          python3 -m unittest discover -s tests -p 'test_emtab15433_*.py' -v
+          python3 -m unittest discover -s tests -p test_prjdb19918_pilot.py -v
+  ena-range:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Confirm one-byte range for both C4 mates
+        run: |
+          python3 - <<'PY'
+          import subprocess, tempfile, pathlib, re
+          for url, size in [["https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/038/ERR15368338/ERR15368338_1.fastq.gz",3854348398],["https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR153/038/ERR15368338/ERR15368338_2.fastq.gz",4062185751]]:
+              with tempfile.TemporaryDirectory() as d:
+                  h=pathlib.Path(d)/"headers"; p=pathlib.Path(d)/"byte"
+                  subprocess.run(["curl","--fail","--location","--silent","--show-error","--connect-timeout","20","--max-time","40","--range","0-0","--max-filesize","1","--dump-header",str(h),"--output",str(p),url],check=True)
+                  raw=h.read_text()
+                  blocks=[b for b in re.split(r"\n\n",raw) if b.startswith("HTTP/")]
+                  final=blocks[-1]
+                  assert re.match(r"HTTP/\S+ 206\b",final),final
+                  assert re.search(rf"(?im)^content-range:\s*bytes 0-0/{size}\s*$",final),final
+                  assert p.stat().st_size==1
+                  print("Range 206 verified",url,size)
+          PY

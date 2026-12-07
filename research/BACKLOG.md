@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 final four — 7 December 2026
+
+Complete C4/D2/D3/D4 only under the existing EUR 8 nominal cumulative guard, with EUR 5.119873 carried forward, progressive transport waits and unchanged scientific filters and checksums. [Recovery record](../reports/emtab15433-metadata-intake-20261126/COMPLETION_INTERRUPTION_3.md). Stop on failure, cleanup or budget gate. Once all sixteen measured, verify all artifacts and publish the five-event matrix, methods, limitations and source attribution. No biological inference or automatic new leases outside this roster.
+
 ## E-MTAB-15433 complete fixed roster — 6 December 2026
 
 B1/D1 closed with positive descriptive D1 diagnostic. Process remaining twelve only under [completion plan](../reports/emtab15433-metadata-intake-20261126/COMPLETION_PLAN.md), nominal EUR 7 cumulative cap with lease reserve, stop on failure/cleanup/budget. After completion audit the matrix and publish report, code and aggregate evidence; no biological inference, new data acquisition or automatic retry beyond fixed roster.

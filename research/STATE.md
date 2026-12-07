@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## E-MTAB-15433: twelve of sixteen measured — 7 December 2026
+
+Eight control libraries and four KD libraries completed; all eight controls have zero detected UNC13A cryptic groups on both edges. Three of four KD meet both 20-group diagnostics; C1 remains partial. No verified independent biological units. C4 failed during its second mate transfer; cleanup verified. [Third interruption and final four recovery](../reports/emtab15433-metadata-intake-20261126/COMPLETION_INTERRUPTION_3.md). Remaining fixed roster C4/D2/D3/D4 only, authorized cumulative completion-phase EUR 8 nominal cap, EUR 5.119873 conservative estimate carried forward. Final recovery pending successful preflight/launch; full study publication pending audit.
+
 ## E-MTAB-15433 B1/D1 completed; full roster authorized — 6 December 2026
 
 Four libraries now measured. B1 UNC13A 103/0/0, STMN2 8219/1; D1 UNC13A 9/24/26, STMN2 355/1511. D1 meets both 20-group diagnostics; C1 previously partial. Both follow-up jobs and cleanup succeeded. [Closure](../reports/emtab15433-metadata-intake-20261126/FOLLOWUP_CLOSURE.md). Remaining twelve metadata verified, 20/20 offline tests; EUR 7 nominal additional allocation approved with cumulative budget guard. [Completion plan](../reports/emtab15433-metadata-intake-20261126/COMPLETION_PLAN.md). No independent biological replication.
