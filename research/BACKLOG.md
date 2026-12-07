@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 D4 only — 7 December 2026
+
+Recover ERR15368342 only, with bounded staged acquisition and longer backoff, unchanged integrity, counting, cleanup and budget gates. EUR 7.275609 carried forward within EUR 8.50 cap. [Recovery](../reports/emtab15433-metadata-intake-20261126/D4_ONLY_RECOVERY.md). No repeat of fifteen completed libraries or automatic paid retry. Audit all sixteen libraries and publish only once the final result exists.
+
 ## E-MTAB-15433 last two — 7 December 2026
 
 D4/C4 only; use validated staged acquisition with bounded curl 56 recovery, original checksums, measurement and cleanup gates. EUR 6.736675 carried forward within new authorized EUR 8.50 nominal cap. [Recovery](../reports/emtab15433-metadata-intake-20261126/LAST_TWO_RECOVERY.md). No repeat of completed fourteen, no automatic paid retries. Audit and publish complete sixteen-library matrix and limitations only after measured results.
