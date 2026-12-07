@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## E-MTAB-15433: complete sixteen-library audit — 8 December 2026
+
+All sixteen libraries measured, 80 event counts; 737,407,030 eligible groups. STMN2 cryptic 0–4 in controls versus 1,501–2,199 in KD; all eight KD exceed the predeclared threshold. UNC13A cryptic both edges zero in controls; seven of eight KD meet both thresholds; C1 left=17 is partial. All artifact ZIP hashes/CRC, input receipts, parameters and QC checked; no independent raw rehash or independent biological units established. [Final report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Final cleanup verified, conservative nominal completion-phase ledger EUR 7.814543 within EUR 8.50. No pending library or paid retry.
+
 ## E-MTAB-15433: fifteen of sixteen measured — 7 December 2026
 
 C4 completed (UNC13A 8/20/23, STMN2 421/1763); D4 failed free acquisition, no paid lease. Final deletion verified. Only D4 remains outstanding. [D4-only recovery](../reports/emtab15433-metadata-intake-20261126/D4_ONLY_RECOVERY.md), 83/83 offline tests, EUR 7.275609 cumulative estimate carried forward under unchanged EUR 8.50 nominal completion-phase cap. No independent biological units established. Publication pending complete audited results.
