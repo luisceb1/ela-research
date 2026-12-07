@@ -1,0 +1,254 @@
+name: E-MTAB-15433 staged final four
+on:
+  push:
+    branches: [main]
+    paths: ['infrastructure/hetzner/emtab15433-staged-launch.json']
+permissions:
+  contents: read
+concurrency:
+  group: hetzner-disposable-smoke
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify new authorization and fixed outstanding roster
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          test "${{ github.event.repository.private }}" = false
+          test "$(git diff --name-status "$BEFORE" HEAD -- infrastructure/hetzner/emtab15433-staged-launch.json | cut -f1)" = A
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0,"infrastructure/hetzner")
+          import emtab15433_stage as s
+          p=json.load(open("infrastructure/hetzner/emtab15433-staged-launch.json"))
+          assert p=={"scope":"technical_only","runs":list(s.RUNS),"nominal_budget_eur":8,"prior_estimate_eur":"5.658807","automatic_extension":False}
+          for run in p["runs"]: s.contract.select(run)
+          PY
+  d2:
+    needs: gate
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    outputs:
+      spent: ${{ steps.lease.outputs.spent || steps.carry.outputs.spent }}
+      measured: ${{ steps.lease.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire and verify D2 on GitHub runner before any paid resource
+        id: acquire
+        timeout-minutes: 100
+        continue-on-error: true
+        run: python3 infrastructure/hetzner/emtab15433_stage.py ERR15368340 "$RUNNER_TEMP/emtab15433-stage"
+      - name: Carry forward spend if free acquisition failed
+        id: carry
+        if: steps.acquire.outcome == 'failure'
+        env:
+          PRIOR_EUR: "5.658807"
+        run: |
+          test -n "$PRIOR_EUR"
+          echo "spent=$PRIOR_EUR" >> "$GITHUB_OUTPUT"
+          mkdir -p result
+          printf '%s\n' '{"run":"ERR15368340","complete":false,"failure":"free acquisition failed; no paid lease"}' > result/acquisition.json
+      - name: Run paid calculation only on verified staged inputs
+        id: lease
+        if: steps.acquire.outcome == 'success'
+        timeout-minutes: 165
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "5.658807"
+        run: python3 infrastructure/hetzner/emtab15433_staged.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368340 result "$PRIOR_EUR" "$RUNNER_TEMP/emtab15433-stage"
+      - name: Independently verify deletion after paid attempt
+        if: ${{ always() && steps.lease.outcome != 'skipped' && steps.lease.outcome != '' }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python3 infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Remove staged raw files from ephemeral runner
+        if: ${{ always() }}
+        run: rm -rf -- "$RUNNER_TEMP/emtab15433-stage"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-D2-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  d3:
+    needs: d2
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    outputs:
+      spent: ${{ steps.lease.outputs.spent || steps.carry.outputs.spent }}
+      measured: ${{ steps.lease.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire and verify D3 on GitHub runner before any paid resource
+        id: acquire
+        timeout-minutes: 100
+        continue-on-error: true
+        run: python3 infrastructure/hetzner/emtab15433_stage.py ERR15368341 "$RUNNER_TEMP/emtab15433-stage"
+      - name: Carry forward spend if free acquisition failed
+        id: carry
+        if: steps.acquire.outcome == 'failure'
+        env:
+          PRIOR_EUR: "${{ needs.d2.outputs.spent }}"
+        run: |
+          test -n "$PRIOR_EUR"
+          echo "spent=$PRIOR_EUR" >> "$GITHUB_OUTPUT"
+          mkdir -p result
+          printf '%s\n' '{"run":"ERR15368341","complete":false,"failure":"free acquisition failed; no paid lease"}' > result/acquisition.json
+      - name: Run paid calculation only on verified staged inputs
+        id: lease
+        if: steps.acquire.outcome == 'success'
+        timeout-minutes: 165
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.d2.outputs.spent }}"
+        run: python3 infrastructure/hetzner/emtab15433_staged.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368341 result "$PRIOR_EUR" "$RUNNER_TEMP/emtab15433-stage"
+      - name: Independently verify deletion after paid attempt
+        if: ${{ always() && steps.lease.outcome != 'skipped' && steps.lease.outcome != '' }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python3 infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Remove staged raw files from ephemeral runner
+        if: ${{ always() }}
+        run: rm -rf -- "$RUNNER_TEMP/emtab15433-stage"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-D3-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  d4:
+    needs: d3
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    outputs:
+      spent: ${{ steps.lease.outputs.spent || steps.carry.outputs.spent }}
+      measured: ${{ steps.lease.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire and verify D4 on GitHub runner before any paid resource
+        id: acquire
+        timeout-minutes: 100
+        continue-on-error: true
+        run: python3 infrastructure/hetzner/emtab15433_stage.py ERR15368342 "$RUNNER_TEMP/emtab15433-stage"
+      - name: Carry forward spend if free acquisition failed
+        id: carry
+        if: steps.acquire.outcome == 'failure'
+        env:
+          PRIOR_EUR: "${{ needs.d3.outputs.spent }}"
+        run: |
+          test -n "$PRIOR_EUR"
+          echo "spent=$PRIOR_EUR" >> "$GITHUB_OUTPUT"
+          mkdir -p result
+          printf '%s\n' '{"run":"ERR15368342","complete":false,"failure":"free acquisition failed; no paid lease"}' > result/acquisition.json
+      - name: Run paid calculation only on verified staged inputs
+        id: lease
+        if: steps.acquire.outcome == 'success'
+        timeout-minutes: 165
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.d3.outputs.spent }}"
+        run: python3 infrastructure/hetzner/emtab15433_staged.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368342 result "$PRIOR_EUR" "$RUNNER_TEMP/emtab15433-stage"
+      - name: Independently verify deletion after paid attempt
+        if: ${{ always() && steps.lease.outcome != 'skipped' && steps.lease.outcome != '' }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python3 infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Remove staged raw files from ephemeral runner
+        if: ${{ always() }}
+        run: rm -rf -- "$RUNNER_TEMP/emtab15433-stage"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-D4-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  c4:
+    needs: d4
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    outputs:
+      spent: ${{ steps.lease.outputs.spent || steps.carry.outputs.spent }}
+      measured: ${{ steps.lease.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire and verify C4 on GitHub runner before any paid resource
+        id: acquire
+        timeout-minutes: 100
+        continue-on-error: true
+        run: python3 infrastructure/hetzner/emtab15433_stage.py ERR15368338 "$RUNNER_TEMP/emtab15433-stage"
+      - name: Carry forward spend if free acquisition failed
+        id: carry
+        if: steps.acquire.outcome == 'failure'
+        env:
+          PRIOR_EUR: "${{ needs.d4.outputs.spent }}"
+        run: |
+          test -n "$PRIOR_EUR"
+          echo "spent=$PRIOR_EUR" >> "$GITHUB_OUTPUT"
+          mkdir -p result
+          printf '%s\n' '{"run":"ERR15368338","complete":false,"failure":"free acquisition failed; no paid lease"}' > result/acquisition.json
+      - name: Run paid calculation only on verified staged inputs
+        id: lease
+        if: steps.acquire.outcome == 'success'
+        timeout-minutes: 165
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIOR_EUR: "${{ needs.d4.outputs.spent }}"
+        run: python3 infrastructure/hetzner/emtab15433_staged.py "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ERR15368338 result "$PRIOR_EUR" "$RUNNER_TEMP/emtab15433-stage"
+      - name: Independently verify deletion after paid attempt
+        if: ${{ always() && steps.lease.outcome != 'skipped' && steps.lease.outcome != '' }}
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python3 infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Remove staged raw files from ephemeral runner
+        if: ${{ always() }}
+        run: rm -rf -- "$RUNNER_TEMP/emtab15433-stage"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: emtab15433-C4-technical
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  verify-final-cleanup:
+    needs: [gate, d2, d3, d4, c4]
+    if: ${{ always() && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently verify final deletion
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: python3 infrastructure/hetzner/smoke.py cleanup --name "ela-smoke-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Fail overall run if any of the four measurements is missing
+        env:
+          D2: ${{ needs.d2.outputs.measured }}
+          D3: ${{ needs.d3.outputs.measured }}
+          D4: ${{ needs.d4.outputs.measured }}
+          C4: ${{ needs.c4.outputs.measured }}
+        run: test "$D2:$D3:$D4:$C4" = "true:true:true:true"
