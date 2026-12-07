@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## E-MTAB-15433 staged final four — 7 December 2026
+
+Twelve of sixteen remain measured; C4 failed again at ENA transfer, independent cleanup passed. [Staged recovery](../reports/emtab15433-metadata-intake-20261126/STAGED_RECOVERY.md) records EUR 5.658807 carried forward within EUR 8 nominal completion-phase cap. D2/D3/D4/C4 order; preverified public-runner staging before Hetzner; 47/47 offline tests passed. No new scientific result. Publication pending actual completion/audit.
+
 ## E-MTAB-15433: twelve of sixteen measured — 7 December 2026
 
 Eight control libraries and four KD libraries completed; all eight controls have zero detected UNC13A cryptic groups on both edges. Three of four KD meet both 20-group diagnostics; C1 remains partial. No verified independent biological units. C4 failed during its second mate transfer; cleanup verified. [Third interruption and final four recovery](../reports/emtab15433-metadata-intake-20261126/COMPLETION_INTERRUPTION_3.md). Remaining fixed roster C4/D2/D3/D4 only, authorized cumulative completion-phase EUR 8 nominal cap, EUR 5.119873 conservative estimate carried forward. Final recovery pending successful preflight/launch; full study publication pending audit.
