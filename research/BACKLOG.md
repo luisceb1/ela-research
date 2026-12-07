@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 last two — 7 December 2026
+
+D4/C4 only; use validated staged acquisition with bounded curl 56 recovery, original checksums, measurement and cleanup gates. EUR 6.736675 carried forward within new authorized EUR 8.50 nominal cap. [Recovery](../reports/emtab15433-metadata-intake-20261126/LAST_TWO_RECOVERY.md). No repeat of completed fourteen, no automatic paid retries. Audit and publish complete sixteen-library matrix and limitations only after measured results.
+
 ## E-MTAB-15433 staged final four — 7 December 2026
 
 Supersedes earlier final-four launch plan. Process D2/D3/D4/C4 only, with verified acquisition on GitHub runner before any paid resource, unchanged sealed event/count/QC contract and EUR 8 guard. EUR 5.658807 carried forward. Free acquisition failures do not block unrelated libraries; paid failure/cleanup/admission stops chain. [Recovery](../reports/emtab15433-metadata-intake-20261126/STAGED_RECOVERY.md). Preserve prior outcomes; full study publication pending audit. No automatic retries or new scope.
