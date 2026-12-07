@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 staged final four — 7 December 2026
+
+Supersedes earlier final-four launch plan. Process D2/D3/D4/C4 only, with verified acquisition on GitHub runner before any paid resource, unchanged sealed event/count/QC contract and EUR 8 guard. EUR 5.658807 carried forward. Free acquisition failures do not block unrelated libraries; paid failure/cleanup/admission stops chain. [Recovery](../reports/emtab15433-metadata-intake-20261126/STAGED_RECOVERY.md). Preserve prior outcomes; full study publication pending audit. No automatic retries or new scope.
+
 ## E-MTAB-15433 final four — 7 December 2026
 
 Complete C4/D2/D3/D4 only under the existing EUR 8 nominal cumulative guard, with EUR 5.119873 carried forward, progressive transport waits and unchanged scientific filters and checksums. [Recovery record](../reports/emtab15433-metadata-intake-20261126/COMPLETION_INTERRUPTION_3.md). Stop on failure, cleanup or budget gate. Once all sixteen measured, verify all artifacts and publish the five-event matrix, methods, limitations and source attribution. No biological inference or automatic new leases outside this roster.
