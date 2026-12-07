@@ -1,0 +1,24 @@
+name: E-MTAB-15433 staged recovery offline regression
+on:
+  push:
+    branches: [codex/emtab15433-staged-20261207]
+    paths:
+      - '.github/workflows/emtab15433-staged-test.yml'
+      - '.github/workflows/hetzner-emtab15433-staged.yml'
+      - 'infrastructure/hetzner/emtab15433_stage*.py'
+      - 'tests/test_emtab15433_staged.py'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m py_compile infrastructure/hetzner/emtab15433_*.py
+          python3 -m unittest discover -s tests -p 'test_emtab15433_*.py' -v
+          python3 -m unittest discover -s tests -p test_prjdb19918_pilot.py -v
+          df -h "$RUNNER_TEMP"
