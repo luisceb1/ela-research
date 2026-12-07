@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## E-MTAB-15433 complete — 8 December 2026
+
+Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes recovery and launch tasks below; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
+
 ## E-MTAB-15433 D4 only — 7 December 2026
 
 Recover ERR15368342 only, with bounded staged acquisition and longer backoff, unchanged integrity, counting, cleanup and budget gates. EUR 7.275609 carried forward within EUR 8.50 cap. [Recovery](../reports/emtab15433-metadata-intake-20261126/D4_ONLY_RECOVERY.md). No repeat of fifteen completed libraries or automatic paid retry. Audit all sixteen libraries and publish only once the final result exists.

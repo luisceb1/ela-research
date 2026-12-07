@@ -1,5 +1,7 @@
 # Current findings and limits
 
+**E-MTAB-15433 full technical audit completed — 8 December 2026.** Sixteen libraries and 80 junction counts. STMN2 cryptic 0–4 controls vs 1,501–2,199 KD (8/8 pass); UNC13A both cryptic edges zero in all eight controls, 7/8 KD pass both thresholds; C1 left=17 is partial. Same deposited source, no verified independent biological units. All technical artifacts checked; no new raw rehash or alignment. [Report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv).
+
 **E-MTAB-15433 follow-up completed — 6 December 2026.** B1/D1 UNC13A canonical/left/right 103/0/0 and 9/24/26; STMN2 canonical/cryptic 8219/1 and 355/1511. D1 meets both cryptic diagnostics; earlier C1 partial. Same dataset, four libraries, not verified independent biological units. [Closure](../reports/emtab15433-metadata-intake-20261126/FOLLOWUP_CLOSURE.md). Full roster execution authorized, not yet complete.
 
 **E-MTAB-15433 pilot completed — 6 December 2026.** A1/C1 UNC13A canonical/left/right 87/0/0 and 11/17/24; only KD right reaches the 20-group diagnostic. STMN2 canonical/cryptic 8029/0 and 449/2053. Both jobs and independent cleanup checks succeeded. Partial UNC13A support, positive descriptive STMN2 response, not independent biological replication or a normalized effect. [Closure](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md).
