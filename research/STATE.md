@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## E-MTAB-15433: fifteen of sixteen measured — 7 December 2026
+
+C4 completed (UNC13A 8/20/23, STMN2 421/1763); D4 failed free acquisition, no paid lease. Final deletion verified. Only D4 remains outstanding. [D4-only recovery](../reports/emtab15433-metadata-intake-20261126/D4_ONLY_RECOVERY.md), 83/83 offline tests, EUR 7.275609 cumulative estimate carried forward under unchanged EUR 8.50 nominal completion-phase cap. No independent biological units established. Publication pending complete audited results.
+
 ## E-MTAB-15433: fourteen of sixteen measured — 7 December 2026
 
 D2/D3 staged recovery succeeded; D4/C4 free acquisition failed with curl 56, no paid resources, final cleanup verified. D2 UNC13A 7/37/44, STMN2 370/1582; D3 8/21/35 and 376/1646. Eight controls zero both cryptic UNC13A edges; five of six KD pass both diagnostics; C1 partial. No verified biological units. [Last two recovery](../reports/emtab15433-metadata-intake-20261126/LAST_TWO_RECOVERY.md), 65/65 offline tests, EUR 6.736675 carried forward within approved EUR 8.50 nominal completion-phase cap. Only D4/C4 authorized, staged acquisition before paid compute. Final study publication pending full audit.
