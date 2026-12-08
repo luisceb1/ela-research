@@ -70,12 +70,12 @@ jobs:
               counts=collections.Counter()
               for row in rows:
                   name=str(row.get("fileName",row.get("name",""))).lower()
-                  if name.endswith((".tsv",".csv",".xlsx",".txt",".parquet")):
+                  if name.endswith((".sdrf.tsv",".sdrf.txt")):
+                      counts["sample_map_candidate"]+=1
+                  elif name.endswith((".tsv",".csv",".xlsx",".txt",".parquet")):
                       counts["table_candidate"]+=1
                   elif name.endswith((".raw",".d.tar.gz",".mzml",".wiff")):
                       counts["instrument_data"]+=1
-                  elif name.endswith((".sdrf.tsv",".sdrf.txt")):
-                      counts["sample_map_candidate"]+=1
                   else:
                       counts["other"]+=1
               log("PRIDE_FILE_CATEGORIES",{"page_records":len(rows),"categories":dict(counts),"page":obj.get("page") if isinstance(obj,dict) else None})
