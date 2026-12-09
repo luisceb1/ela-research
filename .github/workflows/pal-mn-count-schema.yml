@@ -1,0 +1,140 @@
+name: Pal culture count schema decision
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/pal-mn-count-schema.yml'
+permissions:
+  contents: read
+jobs:
+  schema:
+    if: github.head_ref == 'codex/pal-mn-fus-rest-source-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact one-time trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Inspect bounded Pal count schema and culture blocks" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Inspect bounded schema and culture technical metadata only
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import collections, csv, hashlib, io, json, re, urllib.request, zlib
+          COUNT_URL = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349169/suppl/GSE349169_counts.tsv.gz"
+          SOFT_URL = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE349169&targ=gsm&form=text&view=brief"
+          def log(label, data):
+              print(label+" "+json.dumps(data,ensure_ascii=True),flush=True)
+          def fetch(url, cap, partial=False):
+              headers={"User-Agent":"ELA-research/source-admission","Accept-Encoding":"identity"}
+              if partial:
+                  headers["Range"]="bytes=0-65535"
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=20) as res:
+                  data=res.read(cap if partial else cap+1)
+                  status=res.status
+                  cr=res.headers.get("Content-Range")
+                  length=res.headers.get("Content-Length")
+              if not partial and len(data)>cap:
+                  raise ValueError("metadata cap")
+              if partial and status==206 and not (cr and cr.startswith("bytes 0-")):
+                  raise ValueError("nonzero range")
+              log("RECEIPT",{"url":url,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"partial":partial,"http":status,"content_range":cr,"content_length":length})
+              return data
+          def norm(s):
+              return re.sub(r"[^a-z0-9]","",s.lower())
+          patterns={
+              "untreated":r"untreated|untransfected|no[ _-]?treatment",
+              "scramble":r"scrambl(?:e|ed)?|non[ _-]?target(?:ing)?|si[ _-]?(?:ctrl|control|ntc)",
+              "fuskd":r"fus[ _-]?kd|si[ _-]?fus|\bfus\b",
+              "tdp43kd":r"tdp[ _-]?43(?:[ _-]?kd)?|tardbp",
+              "sfpqkd":r"sfpq[ _-]?kd|si[ _-]?sfpq|\bsfpq\b"}
+          def condition(text):
+              hits=[k for k,p in patterns.items() if re.search(p,text,re.I)]
+              return hits[0] if len(hits)==1 else "unresolved"
+          def getmeta():
+              raw=fetch(SOFT_URL,2*1024*1024).decode("utf-8")
+              out=[]
+              for match in re.finditer(r"^\^SAMPLE\s*=\s*(GSM\d+)\s*\n(.*?)(?=^\^SAMPLE\s*=|\Z)",raw,re.M|re.S):
+                  gsm,body=match.groups()
+                  titles=re.findall(r"^!Sample_title\s*=\s*(.*?)\s*$",body,re.M)
+                  title=titles[0] if len(titles)==1 else ""
+                  explicit=[]
+                  for key,value in re.findall(r"^!Sample_characteristics_ch1\s*=\s*([^:\n]+):\s*([^\n]+)",body,re.M):
+                      if norm(key) in {"cellline","celllineid","ipscline","ipsclineid","cultureline","culturelineid"}:
+                          explicit.append(value.strip())
+                  line=explicit[0] if len(set(explicit))==1 and explicit else None
+                  cond=condition(title)
+                  candidate=None
+                  if not line and cond in patterns:
+                      stripped=re.sub(patterns[cond],"",title,flags=re.I)
+                      candidate=norm(stripped) or None
+                  out.append({"gsm":gsm,"title":title,"condition":cond,"explicit":line,"candidate":candidate})
+              if len(out)!=20 or len({x["gsm"] for x in out})!=20:
+                  raise ValueError("unexpected sample roster")
+              for field in ("explicit","candidate"):
+                  keys=sorted({x[field] for x in out if x[field]})
+                  aliases={k:("L" if field=="explicit" else "C")+str(i+1) for i,k in enumerate(keys)}
+                  groups=collections.defaultdict(list)
+                  for x in out:
+                      if x[field]:
+                          groups[aliases[x[field]]].append(x["condition"])
+                  log("BLOCKS_"+field.upper(),{"groups":dict(groups),"n_unmapped":sum(not x[field] for x in out),"complete_five_condition_blocks":sum(sorted(v)==sorted(patterns) for v in groups.values()),"note":"Candidate titles are not verified cell-line IDs."})
+                  for x in out:
+                      x[field+"_alias"]=aliases.get(x[field])
+              log("GSM_MAP",[{"gsm":x["gsm"],"condition":x["condition"],"line":x["explicit_alias"],"title_candidate":x["candidate_alias"]} for x in out])
+              return out
+          def rowkey(s):
+              s=s.strip()
+              if re.fullmatch(r"ENSG\d+(?:\.\d+)?",s): return "ensembl_gene"
+              if re.fullmatch(r"[a-fA-F0-9]{16,128}",s): return "hex_hash_like"
+              if re.search(r"(?:chr)?(?:[0-9]{1,2}|X|Y|MT):\d+[-_:]\d+",s,re.I): return "coordinate_like"
+              return "other"
+          samples=[]
+          try:
+              samples=getmeta()
+          except Exception as exc:
+              log("PENDING",{"source":"GEO culture metadata","error_type":type(exc).__name__})
+          try:
+              raw=fetch(COUNT_URL,65536,partial=True)
+              dec=zlib.decompressobj(16+zlib.MAX_WBITS)
+              text=dec.decompress(raw,65536).decode("utf-8",errors="strict")
+              lines=text.splitlines()
+              if not text.endswith(("\n","\r")):
+                  lines=lines[:-1]
+              if len(lines)<2:
+                  raise ValueError("insufficient complete rows")
+              header=next(csv.reader([lines[0]],delimiter="\t"))
+              widths=[]
+              kinds=[]
+              for line in lines[1:11]:
+                  first,sep,rest=line.partition("\t")
+                  kinds.append(rowkey(first.strip('"')))
+                  widths.append(rest.count("\t")+2 if sep else 1)
+              matches=[]
+              unknown=[]
+              for i,h in enumerate(header):
+                  m=[x for x in samples if norm(h) and norm(h) in (norm(x["gsm"]),norm(x["title"]))]
+                  if len(m)==1:
+                      matches.append({"column":i+1,"gsm":m[0]["gsm"],"condition":m[0]["condition"]})
+                  else:
+                      # Only emit schema classification, no unidentified sample labels.
+                      unknown.append({"column":i+1,"field":h if norm(h) in {"","geneid","gene","featureid","hashid","rownames","id","chr","start","end","strand","length"} else "[unmatched]"})
+              log("COUNT_SCHEMA",{"header_columns":len(header),"matched_columns":matches,"unmatched_columns":unknown,"sample_count":len({m["gsm"] for m in matches}),"first_row_identifier_types":dict(collections.Counter(kinds)),"row_widths":widths,"note":"No expression values or target identifiers emitted; partial receipt only."})
+              if kinds and all(k in ("hex_hash_like","coordinate_like") for k in kinds):
+                  decision="reject_gene_level_endpoint_segment_like_keys"
+              elif kinds and all(k=="ensembl_gene" for k in kinds):
+                  decision="pending_gene_identity_and_counting_provenance"
+              else:
+                  decision="pending_unresolved_row_identity"
+              log("ADMISSION",{"state":decision,"note":"No analysis; no inference of gene-level validity from header or sample matching alone."})
+          except Exception as exc:
+              log("ADMISSION",{"state":"pending_stop","error_type":type(exc).__name__,"note":"No retry, no numerical outcomes."})
+          PY
