@@ -1,0 +1,116 @@
+name: Pal motor-neuron source inventory
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/workflows/pal-mn-fus-rest-source-gate.yml'
+permissions:
+  contents: read
+jobs:
+  source-inventory:
+    if: github.head_ref == 'codex/pal-mn-fus-rest-source-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inventory culture experiment and public deposit metadata only
+        run: |
+          python3 - <<'PY'
+          import collections, hashlib, json, posixpath, re, urllib.parse, urllib.request
+          from html.parser import HTMLParser
+          CAP = 2 * 1024 * 1024
+          def log(label, data):
+              print(label + " " + json.dumps(data, ensure_ascii=True), flush=True)
+          def fetch(url):
+              request = urllib.request.Request(url, headers={"User-Agent":"ELA-research/source-inventory"})
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  data = response.read(CAP + 1)
+              if len(data) > CAP:
+                  raise ValueError("metadata response cap exceeded")
+              log("RECEIPT", {"url":url,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+              return data
+          def attempt(source, fn):
+              try:
+                  fn()
+              except Exception as exc:
+                  log("PENDING", {"source":source,"error_type":type(exc).__name__})
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.href=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=="a":
+                      self.href.extend(v for k,v in attrs if k=="href" and v)
+          def category(name):
+              name=name.lower()
+              if re.search(r"\.sra$|\.fastq(?:\.gz)?$|\.fq(?:\.gz)?$|\.bam$|\.cram$",name):
+                  return "raw_or_alignment"
+              if re.search(r"\.zip$|\.tar(?:\.gz)?$|\.tgz$",name):
+                  return "archive"
+              if re.search(r"sample.?sheet|sample.?info|metadata|design|coldata|experiment.?matrix",name):
+                  return "sample_map_candidate"
+              if re.search(r"junction|splice",name):
+                  return "junction_candidate"
+              if re.search(r"count|expression|abundance|tpm|featurecounts|deseq|contrast",name):
+                  return "expression_candidate"
+              if re.search(r"\.rds$|\.rdata$|\.tsv(?:\.gz)?$|\.csv(?:\.gz)?$|\.xlsx$|\.txt(?:\.gz)?$",name):
+                  return "table_candidate"
+              return "other"
+          def safe_name(name):
+              # Emit only technical filenames without person/sample identifiers.
+              return (len(name)<=180 and re.fullmatch(r"[A-Za-z0-9._ /-]+",name)
+                      and not re.search(r"patient|donor|clinical|genotype|phenotype|subject|postmortem|pbmc|answerals|nygc",name,re.I)
+                      and not re.search(r"(?:GSM|SRR|ERR)[0-9]+",name))
+          def geo():
+              url="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349169/suppl/"
+              page=Links()
+              page.feed(fetch(url).decode("utf-8"))
+              names=set()
+              for href in page.href:
+                  name=posixpath.basename(urllib.parse.unquote(urllib.parse.urlparse(href).path))
+                  if re.search(r"\.(?:gz|tar|zip|tsv|csv|txt|xlsx|rds|rdata|mtx|bam)$",name,re.I):
+                      names.add(name)
+              log("GEO_FILES",{"file_count":len(names),"categories":dict(collections.Counter(category(x) for x in names)),
+                  "technical_candidates":[{"name":x,"category":category(x)} for x in sorted(names) if safe_name(x)]})
+          def samples():
+              url="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE349169&targ=gsm&form=text&view=brief"
+              body=fetch(url).decode("utf-8",errors="strict")
+              accessions=set(re.findall(r"^\^SAMPLE\s*=\s*(GSM\d+)\s*$",body,re.M))
+              titles=re.findall(r"^!Sample_title\s*=\s*(.*)$",body,re.M)
+              # Classify only recognized condition tokens, do not log source labels.
+              def condition(title):
+                  s=title.lower()
+                  found=[]
+                  for key,pattern in [
+                      ("untreated",r"untreated|untransfected|no[ _-]?treatment"),
+                      ("scramble",r"scrambl|non[ _-]?target|si[ _-]?(?:ctrl|control|ntc)"),
+                      ("sfpqkd",r"sfpq"),("fuskd",r"\bfus\b|fuskd|sifus"),
+                      ("tdp43kd",r"tdp[ _-]?43|tardbp")]:
+                      if re.search(pattern,s):
+                          found.append(key)
+                  return found[0] if len(found)==1 else "unresolved"
+              counts=collections.Counter(condition(t) for t in titles)
+              log("GEO_SAMPLE_STRUCTURE",{"unique_GSM":len(accessions),"title_count":len(titles),"condition_title_counts":dict(counts),
+                  "note":"Title-based candidates only; not a verified line/block map."})
+              if not accessions or not titles:
+                  log("PENDING",{"source":"GEO sample metadata","reason":"brief sample fields not found"})
+          def zenodo():
+              url="https://zenodo.org/api/records/18727486"
+              obj=json.loads(fetch(url))
+              records=obj.get("files",[])
+              if not isinstance(records,list):
+                  raise ValueError("unexpected file metadata schema")
+              categories=collections.Counter()
+              technical=[]
+              for row in records:
+                  name=str(row.get("key",""))
+                  kind=category(name)
+                  categories[kind]+=1
+                  if safe_name(name) and re.search(r"giulia|rbp.?kd|349169|motor.?neuron|fuskd|sfpqkd|tdp43kd",name,re.I):
+                      technical.append({"name":name,"size":row.get("size"),"category":kind})
+              log("ZENODO_CATALOGUE",{"record_id":obj.get("id"),"file_count":len(records),"categories":dict(categories),"culture_named_candidates":technical,
+                  "note":"No archived member or dataset content acquired."})
+          attempt("GEO supplementary directory",geo)
+          attempt("GEO brief culture metadata",samples)
+          attempt("Zenodo record metadata",zenodo)
+          log("ADMISSION",{"state":"pending","note":"Gene-level count schema, culture-only file, sample-to-line blocks, normalization and independence still require verification."})
+          PY
