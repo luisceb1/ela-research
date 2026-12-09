@@ -1,0 +1,25 @@
+name: E-MTAB-15433 conditional support robustness
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - 'reports/emtab15433-thinning-20261209/**'
+      - '.github/workflows/emtab15433-thinning.yml'
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    if: github.head_ref == 'codex/emtab15433-thinning-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Run exact matrix calculation and tests
+        run: |
+          python3 reports/emtab15433-thinning-20261209/analyze.py
+          echo "CSV_BEGIN"
+          cat reports/emtab15433-thinning-20261209/probabilities.csv
+          echo "CSV_END"
