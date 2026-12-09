@@ -1,0 +1,15 @@
+# Pal GSE349169 — source gate closure, 9 December 2026
+
+**Not admitted for the prespecified gene-level contrast.** This is a source/provenance decision, not a negative biological finding.
+
+## Evidence
+
+[Prospective plan](../../research/plans/2026-12-09-pal-mn-fus-rest-source-gate.md); [inventory run 48374831336](https://github.com/luisceb1/ela-research/actions/runs/48374831336) and [schema run 48378331368](https://github.com/luisceb1/ela-research/actions/runs/48378331368), job 148569112331, completed successfully. Both metadata receipts agree: 145708 bytes, SHA-256 f74b340a1e128e3eab0232512c49056ed97b9d236f6faed670396ba090723c0e. Twenty GSMs, five conditions with four libraries each. GEO count file HTTP 206 bytes 0–65535/32209464, SHA-256 of returned 65536-byte prefix 11c0b683a8d6692f04f1d6338b8acfb533bacd95826d7aee025e38531c8d0748; not whole-file hash. Header has 21 fields, first is hash_id, and the first ten rows all have 21 fields and identifier type 'other' under the limited classifier. The other twenty headers did not match GSMs or normalized titles. No explicit cell-line identifiers recognized by the parser; title-derived candidates C5–C8 each have scramble, FUS-KD, TDP43-KD and SFPQ-KD, while four untreated titles remain separate candidate groups. These are not verified matched biological blocks.
+
+The author's published code uses the feature_ranges hash_id as the featureCounts GeneID and fractional assignments to merged exonic/intronic segments; see plan with three inspected source blob IDs. The deposited hash_id header is consistent with that code, but we have not independently inspected the RDS annotation or established exact row provenance. A hash_id is not sufficient to certify gene-level counts, nor to infer that all rows are genomic hashes of a particular type. The original source gate requires a compatible gene-level matrix and verified sample/block mapping, neither of which has been established. The schema job's recorded pending_unresolved_row_identity is retained. The final decision is **pending inputs, bounded cycle closed**, not rejection of the entire dataset or proof no other gene-level matrix exists.
+
+## Stop and next step
+
+No target values interpreted, no full count matrix, RDS body, raw reads, or Zenodo archive downloaded. No effect calculation, contact, spending or findings update. Do not retry metadata or aggregate segments by default. A future segment-specific question would need separately approved scope, annotation provenance, exact mapping and a prospective estimator. The first inventory offline checks passed; the follow-up offline checks were still in progress at the time of review.
+
+An alternative documentary candidate is GSE226482 (Nature Communications 2025, DOI 10.1038/s41467-025-59679-1), isogenic culture single-cell RNA-seq including FUS-KO. This is not a replacement for the Pal matched FUS/TARDBP knockdown design. A separate gate must establish differentiation-level units and motor-neuron classification, and restrict to engineered control/FUS-KO culture data. Never count cells as independent preparations. No automatic analysis.
