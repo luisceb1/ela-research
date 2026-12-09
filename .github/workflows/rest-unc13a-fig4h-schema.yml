@@ -1,4 +1,4 @@
-name: REST UNC13A Fig4H condition labels
+name: REST UNC13A Fig4H descriptive replay
 on:
   pull_request:
     types: [synchronize]
@@ -19,16 +19,16 @@ jobs:
       - name: Require one-time exact commit subject
         id: gate
         run: |
-          if [ "$(git log -1 --format=%s)" = "Inspect pinned Fig4H condition labels only" ]; then
+          if [ "$(git log -1 --format=%s)" = "Replay pinned Fig4H WT FUS descriptive contrast" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Retrieve pinned publisher archive and inspect redacted schema
+      - name: Retrieve pinned workbook and calculate fixed descriptive contrast
         if: steps.gate.outputs.enabled == 'true'
         run: |
           python3 - <<'PY'
-          import hashlib, io, json, re, urllib.request, zipfile
+          import hashlib, io, json, math, re, statistics, urllib.request, zipfile
           import xml.etree.ElementTree as ET
           URL = "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs44318-025-00506-0/MediaObjects/44318_2025_506_MOESM9_ESM.zip"
           DIGEST = "2335dc13b91299fec1e3d3e6c09e6fe84b3346d5e622332f04fbd1d7c57405fb"
@@ -43,12 +43,15 @@ jobs:
               info = z.getinfo(name)
               require(info.file_size <= cap, "XML cap")
               return ET.fromstring(z.read(info))
-          def label(value):
-              text = " ".join(value.strip().split())
-              # Do not expose numbers, unknown text or numeric strings.
-              if re.fullmatch(r"(?:WT|FUS[- ]?KO|MATR3[- ]?KO|hnRNPA1[- ]?KO|UNC13A|REST|GAPDH|Ctrl|Control|GC|siCtrl|siREST|siRNA|siRNA ?#[12]|REST ?#[12]|#[12]|mean|average|SEM|SD|relative expression|relative mRNA level|replicate|replicate [123]|experiment [123]|biological replicate [123])(?:[ ]+(?:Ctrl|Control|#[12]|siRNA ?#[12]|siREST ?#[12]))?",text,re.I):
-                  return text
-              return "[text redacted]"
+          def contrast(wt_c, wt_t, fus_c, fus_t):
+              w=statistics.mean(map(math.log2,wt_t))-statistics.mean(map(math.log2,wt_c))
+              f=statistics.mean(map(math.log2,fus_t))-statistics.mean(map(math.log2,fus_c))
+              return {"WT_log2_response":w,"FUS_log2_response":f,"WT_fold":2**w,"FUS_fold":2**f,"interaction_log2":f-w,"response_ratio":2**(f-w)}
+          # Deterministic mathematical checks, not biological evidence.
+          require(contrast([1]*3,[2]*3,[2]*3,[4]*3)["interaction_log2"]==0,"equal-response test")
+          require(contrast([1]*3,[2]*3,[1]*3,[4]*3)["interaction_log2"]==1,"positive-response test")
+          require(contrast([1]*3,[4]*3,[1]*3,[2]*3)["interaction_log2"]==-1,"negative-response test")
+          log("ARITHMETIC_CHECKS",{"passed":3})
           req = urllib.request.Request(URL,headers={"User-Agent":"ELA-research/source-admission"})
           with urllib.request.urlopen(req,timeout=30) as response:
               data=response.read(50881)
@@ -71,13 +74,18 @@ jobs:
               sheet=xml(book,paths[0])
               cells=list(sheet.iter(NS+"c"))
               require(len(cells)<=1000,"cell cap")
-              expected={"A1","B2","C2","D2"}|{"A"+str(i) for i in range(3,15)}
-              labels={}
+              expected={"A1":"Source data Figure 4H","B2":"replicate1","C2":"replicate2","D2":"replicate3","A3":"WT-Ctrl","A4":"WT-si#1","A5":"WT-si#2","A9":"FUS-KO-Ctrl","A10":"FUS-KO-si#1","A11":"FUS-KO-si#2"}
+              rows={3:"WT-Ctrl",4:"WT-si#1",5:"WT-si#2",9:"FUS-KO-Ctrl",10:"FUS-KO-si#1",11:"FUS-KO-si#2"}
+              addresses={col+str(row) for row in rows for col in "BCD"}
+              selected={}
               for cell in cells:
                   ref=cell.get("r","")
-                  if ref not in expected:
-                      continue
-                  require(ref not in labels and cell.find(NS+"f") is None,"unexpected label cell")
+                  if ref in expected or ref in addresses:
+                      require(ref not in selected and cell.find(NS+"f") is None,"duplicate or formula in selected cell")
+                      selected[ref]=cell
+              require(set(selected)==set(expected)|addresses,"missing selected cells")
+              for ref, wanted in expected.items():
+                  cell=selected[ref]
                   typ=cell.get("t","n")
                   val=cell.findtext(NS+"v","")
                   if typ=="s" and val.isdigit() and int(val)<len(strings):
@@ -88,9 +96,21 @@ jobs:
                       value=val
                   else:
                       raise ValueError("unexpected label type")
-                  require(0<len(value)<=160,"label length cap")
-                  labels[ref]=value
-              require(set(labels)==expected,"missing label cells")
-              log("CONDITION_LABELS",labels)
-          log("ADMISSION",{"state":"pending","note":"Only designated textual labels emitted; no expression values, formulas or inferred pairing."})
+                  require(value==wanted,"label mismatch: "+ref)
+              groups={}
+              for row,name in rows.items():
+                  values={}
+                  for col in "BCD":
+                      ref=col+str(row)
+                      cell=selected[ref]
+                      require(cell.get("t","n")=="n","non-numeric outcome: "+ref)
+                      value=float(cell.findtext(NS+"v",""))
+                      require(math.isfinite(value) and value>0,"invalid outcome: "+ref)
+                      values[ref]=value
+                  groups[name]=list(values.values())
+                  mean_log=statistics.mean(map(math.log2,groups[name]))
+                  log("GROUP",{"name":name,"cells":values,"n_values":len(values),"mean_log2":mean_log,"geometric_mean":2**mean_log})
+              for reagent in (1,2):
+                  log("DESCRIPTIVE_CONTRAST",{"siRNA":reagent,**contrast(groups["WT-Ctrl"],groups["WT-si#"+str(reagent)],groups["FUS-KO-Ctrl"],groups["FUS-KO-si#"+str(reagent)])})
+          log("DECISION",{"state":"descriptive_only","note":"Published relative expression; no pairing, inference, equivalence, mediation or independent replication claimed. Confirmatory gate remains not admitted."})
           PY
