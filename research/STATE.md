@@ -1,8 +1,8 @@
 # Current research state — 27 November 2026
 
-## Draft research decision ledger — 9 December 2026
+## Research close — 9 December 2026
 
-[Evidence triage](decisions/2026-12-09-evidence-triage.md) records the current open draft PRs #114–120 and exact report revisions. Two completed descriptive numerical reanalyses (Watanabe Fig. 4H and De Santis GSE94888), one conditional circular geometry calculation, closed source gates and pending inputs are kept separate from findings on main. The GSE94888 directional prediction was not met. No new confirmatory independent replication or mechanism. Garone PXD019596 ExportedALL acquisition stopped at the fixed 24 MiB cap; protein target coverage unknown. Do not retry closed sources or treat these draft results as approved for publication. The existing E-MTAB-15433 result remains unchanged.
+[Decision ledger](decisions/2026-12-09-evidence-triage.md). PRs #116, #117, #120 and #122 merged after successful offline checks. Four distinct contributions: [conditional UNC13A circular geometry and kinetic identifiability](../reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md); [Watanabe Fig. 4H descriptive contrast](../reports/rest-unc13a-fig4h-20261209/REPORT.md); [De Santis RNA contrast](../reports/fus-p525l-rpkm-20261209/REPORT.md) (REST 0.8388898252, UNC13A 1.0536926739 mutant/WT, predicted directions not met); and [conditional support robustness](../reports/emtab15433-thinning-20261209/REPORT.md) (at 50% retention, expected STMN2 passes approximately 8/8 versus UNC13A both-edge 0.146–0.378/8, not new biological data). The [Garone protein export audit](../reports/fus-p525l-protein-table-20261209/FINAL_COVERAGE.md) completed with no exact identifier matches for the three prespecified targets; no abundance inference. PRs #83, #115, #118, #119 closed without merge; branches preserved. PR #114 remains pending source input. No independent biological replication or mechanism established. No new acquisition scheduled or public findings catalogue change.
 
 ## E-MTAB-15433: complete sixteen-library audit — 8 December 2026
 
