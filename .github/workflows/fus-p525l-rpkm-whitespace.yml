@@ -1,0 +1,119 @@
+name: FUS P525L exact whitespace parser repair
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/fus-p525l-rpkm-whitespace.yml'
+permissions:
+  contents: read
+jobs:
+  descriptive:
+    if: github.head_ref == 'codex/fus-p525l-rpkm-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact correction trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Parse exact pinned FUS whitespace table" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate exact processed source and compute prespecified descriptive contrast
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, io, json, math, re, statistics, urllib.request
+          URL="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE94nnn/GSE94888/suppl/GSE94888_rpkm_FUS_WT_P525L.txt.gz"
+          CAP=2*1024*1024
+          D_CAP=24*1024*1024
+          targets={"ENSG00000084093":"REST","ENSG00000130477":"UNC13A","ENSG00000104435":"STMN2"}
+          roster=["FUS_WT_1","FUS_WT_2","FUS_WT_3","FUS_P525L_1","FUS_P525L_2","FUS_P525L_3"]
+          accessions=dict(zip(roster,["GSM2490554","GSM2490555","GSM2490556","GSM2490557","GSM2490558","GSM2490559"]))
+          def log(label, data):
+              print(label+" "+json.dumps(data,ensure_ascii=True,allow_nan=False),flush=True)
+          def require(cond,reason):
+              if not cond: raise ValueError(reason)
+          def norm(s):
+              return re.sub(r"[^a-z0-9]","",s.lower())
+          def summary(wt,mut):
+              a,b=statistics.mean(wt),statistics.mean(mut)
+              out={"WT_arithmetic_mean":a,"P525L_arithmetic_mean":b,"WT_range":[min(wt),max(wt)],"P525L_range":[min(mut),max(mut)],"direction":"higher" if b>a else "lower" if b<a else "equal"}
+              if min(wt+mut)>0:
+                  x,y=statistics.mean(map(math.log2,wt)),statistics.mean(map(math.log2,mut))
+                  out.update(WT_geometric_mean=2**x,P525L_geometric_mean=2**y,ratio=2**(y-x),log2_ratio=y-x,direction="higher" if y>x else "lower" if y<x else "equal")
+              else:
+                  out.update(ratio=None,log2_ratio=None,note="zero present; arithmetic direction only")
+              return out
+          require(summary([1,1,1],[2,2,2])["ratio"]==2,"arithmetic positive test")
+          require(summary([2,2,2],[1,1,1])["ratio"]==0.5,"arithmetic negative test")
+          require(summary([0,1,2],[2,2,2])["ratio"] is None,"zero policy test")
+          expected_header=["Ensembl_Gene_Id","FUS_WT-1","FUS_WT-2","FUS_WT-3","FUS_P525L-1","FUS_P525L-2","FUS_P525L-3"]
+          def parse_fields(line):
+              fields=line.split()
+              require(len(fields)==7,"unexpected whitespace field count")
+              return fields
+          require(parse_fields("  "+"  ".join(expected_header))==expected_header,"whitespace header test")
+          require(parse_fields("ENSG00000084093   1  2 3  4 5 6")==["ENSG00000084093","1","2","3","4","5","6"],"whitespace data test")
+          try:
+              parse_fields("ENSG00000084093 1 2")
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("malformed row not rejected")
+          log("ARITHMETIC_AND_PARSER_CHECKS",{"passed":6})
+          try:
+              with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":"ELA-research/culture-rpkm","Accept-Encoding":"identity"}),timeout=30) as res:
+                  raw=res.read(CAP+1)
+              require(len(raw)<=CAP,"compressed cap")
+              log("RECEIPT",{"url":URL,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+              require(len(raw)==757988 and hashlib.sha256(raw).hexdigest()=="dc8d130383a20fd7ce852eba173e7eb5cbf890cafc8d387b76f8c2de6abf5c8e","source identity mismatch")
+              with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
+                  data=z.read(D_CAP+1)
+              require(len(data)<=D_CAP,"decompressed cap")
+              lines=iter(data.decode("utf-8-sig").splitlines())
+              header=parse_fields(next(lines))
+              require(header==expected_header,"exact header mismatch")
+              columns={title:header.index(title.replace("_1","-1").replace("_2","-2").replace("_3","-3")) for title in roster}
+              require(len(set(columns.values()))==6,"duplicate sample assignment")
+              annotation=[0]
+              log("SCHEMA",{"header":header,"sample_columns":columns,"annotation_columns":annotation})
+              selected={}
+              n=0
+              for line in lines:
+                  if not line.strip(): continue
+                  row=parse_fields(line)
+                  n+=1
+                  require(n<=100000,"row cap")
+                  require(len(row)==len(header),"row width mismatch")
+                  gene_ids={re.sub(r"\.\d+$","",row[i].strip()) for i in annotation}
+                  found=gene_ids&set(targets)
+                  if not found: continue
+                  require(len(found)==1,"ambiguous target identity")
+                  gene=next(iter(found))
+                  require(gene not in selected,"duplicate target row")
+                  for i in annotation:
+                      if norm(header[i]) in ("symbol","genesymbol"):
+                          require(row[i].strip()==targets[gene],"symbol mismatch")
+                  values={title:float(row[i]) for title,i in columns.items()}
+                  require(all(math.isfinite(v) and v>=0 for v in values.values()),"invalid RPKM")
+                  selected[gene]=values
+              require(set(selected)==set(targets),"missing target rows")
+              log("ROW_CHECK",{"rows":n,"target_rows":3})
+              results={}
+              for gene,name in targets.items():
+                  v=selected[gene]
+                  s=summary([v[x] for x in roster[:3]],[v[x] for x in roster[3:]])
+                  results[name]=s
+                  log("GENE",{"id":gene,"symbol":name,"RPKM":v,**s})
+              positive=results["REST"]["direction"]=="higher" and results["UNC13A"]["direction"]=="lower"
+              log("DECISION",{"state":"descriptive_only","predicted_direction_observed":positive,"note":"Mutation model, no pairing/inference/mediation. RPKMs not counts."})
+          except Exception as exc:
+              log("DECISION",{"state":"pending_stop","error_type":type(exc).__name__,"reason":str(exc)[:180],"note":"No further retrieval in this cycle."})
+              raise SystemExit(1)
+          PY
