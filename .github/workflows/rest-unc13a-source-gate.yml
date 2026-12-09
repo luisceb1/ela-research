@@ -1,0 +1,76 @@
+name: REST UNC13A Figure 4 source admission
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/workflows/rest-unc13a-source-gate.yml'
+permissions:
+  contents: read
+jobs:
+  source-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect bounded culture-only figure source archive
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import io
+          import json
+          import pathlib
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          import zipfile
+
+          URL = "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs44318-025-00506-0/MediaObjects/44318_2025_506_MOESM9_ESM.zip"
+          CAP = 16 * 1024 * 1024
+          def log(label, data):
+              print(label + " " + json.dumps(data, ensure_ascii=True), flush=True)
+
+          def safe_inventory(z):
+              items = z.infolist()
+              if len(items) > 128 or sum(i.file_size for i in items) > 128 * 1024 * 1024:
+                  raise ValueError("archive metadata cap exceeded")
+              names = set()
+              for i in items:
+                  p = pathlib.PurePosixPath(i.filename)
+                  if p.is_absolute() or ".." in p.parts or "\\" in i.filename or i.flag_bits & 1:
+                      raise ValueError("unsafe archive entry")
+                  if i.filename in names:
+                      raise ValueError("duplicate archive member")
+                  names.add(i.filename)
+              return items
+
+          try:
+              request = urllib.request.Request(URL, headers={"User-Agent": "ELA-research/source-admission"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  data = response.read(CAP + 1)
+              if len(data) > CAP:
+                  raise ValueError("compressed response cap exceeded")
+              log("RECEIPT", {"url": URL, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  items = safe_inventory(archive)
+                  log("INVENTORY", [{"name": i.filename, "bytes": i.file_size} for i in items if not i.is_dir()])
+                  tables = [i for i in items if not i.is_dir() and i.filename.lower().endswith((".xlsx", ".xls", ".xlsm", ".csv", ".tsv"))]
+                  for item in tables:
+                      if not item.filename.lower().endswith(".xlsx"):
+                          log("SCHEMA_PENDING", {"member": item.filename, "reason": "not XLSX; no row content inspected"})
+                          continue
+                      if item.file_size > 8 * 1024 * 1024:
+                          log("SCHEMA_PENDING", {"member": item.filename, "reason": "workbook cap exceeded"})
+                          continue
+                      workbook = archive.read(item)
+                      with zipfile.ZipFile(io.BytesIO(workbook)) as book:
+                          # Do not open worksheet bodies, shared strings, comments or cell values.
+                          manifest = book.getinfo("xl/workbook.xml")
+                          if manifest.file_size > 256 * 1024:
+                              raise ValueError("workbook manifest cap exceeded")
+                          root = ET.fromstring(book.read(manifest))
+                          ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+                          sheets = [s.get("name", "") for s in root.iter(ns + "sheet")]
+                          log("WORKBOOK_SCHEMA", {"member": item.filename, "sha256": hashlib.sha256(workbook).hexdigest(), "sheets": sheets})
+                  log("ADMISSION", {"state": "pending" if tables else "no_table_identified", "table_candidates": len(tables), "note": "No cell values inspected. No unit, normalization, or pairing verification."})
+          except Exception as exc:
+              log("PENDING", {"error_type": type(exc).__name__})
+              raise SystemExit(1)
+          PY
