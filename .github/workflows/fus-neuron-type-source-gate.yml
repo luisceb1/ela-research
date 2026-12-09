@@ -1,0 +1,71 @@
+name: FUS neuron-type source inventory
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/workflows/fus-neuron-type-source-gate.yml'
+permissions:
+  contents: read
+jobs:
+  source-inventory:
+    if: github.head_ref == 'codex/fus-neuron-type-source-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect public culture source metadata without expression data
+        run: |
+          python3 - <<'PY'
+          import collections, hashlib, json, posixpath, re, urllib.parse, urllib.request
+          from html.parser import HTMLParser
+          def log(label, data):
+              print(label+" "+json.dumps(data,ensure_ascii=True),flush=True)
+          def fetch(url,cap):
+              request=urllib.request.Request(url,headers={"User-Agent":"ELA-research/source-inventory","Accept-Encoding":"identity"})
+              with urllib.request.urlopen(request,timeout=20) as res:
+                  data=res.read(cap+1)
+              if len(data)>cap:
+                  raise ValueError("metadata cap")
+              log("RECEIPT",{"url":url,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+              return data.decode("utf-8")
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.href=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=="a":
+                      self.href.extend(v for k,v in attrs if k=="href" and v)
+          def inventory():
+              page=Links()
+              page.feed(fetch("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226482/suppl/",2*1024*1024))
+              names=set()
+              for href in page.href:
+                  name=posixpath.basename(urllib.parse.unquote(urllib.parse.urlparse(href).path))
+                  if re.search(r"\.(?:gz|tar|zip|tsv|csv|txt|xlsx|rds|rdata|mtx|bam)$",name,re.I):
+                      names.add(name)
+              def category(name):
+                  if re.search(r"fastq|\.bam$|\.sra$",name,re.I): return "raw_or_alignment"
+                  if re.search(r"count|rpkm|tpm|expression",name,re.I): return "expression_candidate"
+                  if re.search(r"metadata|annotation|sample|cell.?type|phenodata",name,re.I): return "metadata_candidate"
+                  if re.search(r"\.tar(?:\.gz)?$|\.zip$",name,re.I): return "archive"
+                  return "other"
+              safe=[{"name":n,"category":category(n)} for n in sorted(names)
+                  if re.fullmatch(r"GSE226482_[A-Za-z0-9._-]{1,120}",n)
+                  and not re.search(r"patient|donor|clinical|genotype|subject|GSM\d+|DF6",n,re.I)]
+              log("FILES",{"count":len(names),"categories":dict(collections.Counter(category(n) for n in names)),"series_named_candidates":safe})
+          def samples():
+              body=fetch("https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226482&targ=gsm&form=text&view=brief",16*1024*1024)
+              titles=re.findall(r"^!Sample_title\s*=\s*(.*?)\s*$",body,re.M)
+              # Restrict to exact known engineered background. No original title emitted.
+              pattern=re.compile(r"^Diff_(D\d+)_Protocol_(P\d+)_Line_DF6-9-9T\.B(?:_(WT|CTRL|Control|FUS_KO))?_Cell_\d+$",re.I)
+              groups=collections.defaultdict(collections.Counter)
+              for title in titles:
+                  match=pattern.fullmatch(title)
+                  if match:
+                      diff,protocol,arm=match.groups()
+                      groups[(protocol.upper(),diff.upper())]["FUS_KO" if (arm or "").upper()=="FUS_KO" else "WT_candidate"]+=1
+              log("CULTURE_TITLE_STRUCTURE",{"total_titles":len(titles),"selected_titles":sum(sum(x.values()) for x in groups.values()),"candidate_groups":[{"protocol":k[0],"differentiation":k[1],"arms":dict(v)} for k,v in sorted(groups.items())],"both_arm_groups":sum(v["FUS_KO"]>0 and v["WT_candidate"]>0 for v in groups.values()),"note":"Title-based candidates only, not QC-passing cells, verified cell types or independent blocks."})
+          for name,fn in [("supplementary directory",inventory),("brief culture titles",samples)]:
+              try: fn()
+              except Exception as exc: log("PENDING",{"source":name,"error_type":type(exc).__name__})
+          log("ADMISSION",{"state":"pending","note":"No expression outcomes. Require published cell-type/QC linkage and independent differentiation mapping before any analysis."})
+          PY
