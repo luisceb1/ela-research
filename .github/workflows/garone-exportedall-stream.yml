@@ -1,0 +1,170 @@
+name: Garone exact-size streaming protein schema
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/garone-exportedall-stream.yml'
+permissions:
+  contents: read
+jobs:
+  streaming-schema:
+    if: github.head_ref == 'codex/fus-p525l-rpkm-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact one-time trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Stream pinned Garone workbook protein schema only" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify full workbook and stream selected protein sheets
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import collections, hashlib, json, math, posixpath, re, tempfile, time, urllib.request, zipfile
+          import xml.etree.ElementTree as ET
+          URL="https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD019596/CB_26Sep2018_MotoneuroniRoma_ExportedALL.xlsx"
+          SIZE=197704806
+          CHECKSUM="1288f6926696e93ed7e4adeb44f1b22955a1f416"
+          NS="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+          REL="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+          IDS={"UNC13A":{"UNC13A","Q9UPW8","UN13A_HUMAN"},"REST":{"REST","Q13127","REST_HUMAN"},"STMN2":{"STMN2","Q93045","STMN2_HUMAN"}}
+          MIB=1024*1024
+          def require(x, reason):
+              if not x: raise ValueError(reason)
+          def log(label, data):
+              print(label+" "+json.dumps(data,ensure_ascii=True),flush=True)
+          def numeric(value):
+              try: return math.isfinite(float(value))
+              except (ValueError,TypeError): return False
+          def identify(value):
+              tokens={x.strip().upper() for x in re.split(r"[;|\s,]+",value) if x.strip()}
+              return sorted(g for g,ids in IDS.items() if tokens&ids)
+          def protein_sheet(name):
+              n=name.lower()
+              return bool(re.search(r"protein",n) and not re.search(r"peptide|ion|transition|spectral",n))
+          require(protein_sheet("Proteins") and not protein_sheet("Protein peptides"),"sheet filter test")
+          require(identify("sp|Q9UPW8|UN13A_HUMAN")==["UNC13A"] and not identify("UNC13B"),"identity test")
+          require(numeric("-1.34E-05") and not numeric("Protein"),"numeric filter test")
+          log("PARSER_CHECKS",{"passed":3})
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  raise ValueError("unexpected redirect")
+          try:
+              with tempfile.TemporaryFile() as local:
+                  sha1=hashlib.sha1(usedforsecurity=False)
+                  sha256=hashlib.sha256()
+                  count=0
+                  deadline=time.monotonic()+480
+                  opener=urllib.request.build_opener(NoRedirect())
+                  request=urllib.request.Request(URL,headers={"User-Agent":"ELA-research/pinned-source-audit","Accept-Encoding":"identity"})
+                  with opener.open(request,timeout=30) as res:
+                      declared=res.headers.get("Content-Length")
+                      require(declared is None or int(declared)==SIZE,"HTTP content length mismatch")
+                      while True:
+                          require(time.monotonic()<deadline,"acquisition deadline")
+                          chunk=res.read(min(MIB,SIZE-count+1))
+                          if not chunk: break
+                          count+=len(chunk)
+                          require(count<=SIZE,"declared byte cap exceeded")
+                          sha1.update(chunk); sha256.update(chunk); local.write(chunk)
+                  require(count==SIZE,"incomplete transfer")
+                  require(sha1.hexdigest()==CHECKSUM,"published checksum did not match computed SHA-1")
+                  log("WORKBOOK_RECEIPT",{"url":URL,"bytes":count,"sha1":sha1.hexdigest(),"sha256":sha256.hexdigest(),"checksum_note":"Catalogue algorithm inferred from length and matching computed SHA-1."})
+                  local.seek(0)
+                  with zipfile.ZipFile(local) as z:
+                      entries=z.infolist()
+                      require(len(entries)<=512 and len({i.filename for i in entries})==len(entries),"archive entry cap/duplicate")
+                      require(sum(i.file_size for i in entries)<=3*1024*MIB,"archive uncompressed cap")
+                      def small_xml(path):
+                          require(z.getinfo(path).file_size<=MIB,"manifest cap")
+                          return ET.fromstring(z.read(path))
+                      wb=small_xml("xl/workbook.xml")
+                      rels={r.get("Id"):r.get("Target") for r in small_xml("xl/_rels/workbook.xml.rels") if r.get("TargetMode")!="External"}
+                      selected=[]
+                      manifest=[]
+                      for sheet in wb.iter(NS+"sheet"):
+                          name=sheet.get("name","")
+                          require(len(name)<=160,"sheet label cap")
+                          target=rels[sheet.get(REL+"id")]
+                          path=posixpath.normpath(target.lstrip("/") if target.startswith("/") else "xl/"+target)
+                          require(re.fullmatch(r"xl/worksheets/sheet[0-9]+[.]xml",path) is not None,"unexpected worksheet path")
+                          size=z.getinfo(path).file_size
+                          chosen=protein_sheet(name)
+                          manifest.append({"name":name,"xml_bytes":size,"selected":chosen})
+                          if chosen: selected.append((name,path,size))
+                      log("MANIFEST",{"sheets":manifest,"uncompressed_bytes":sum(i.file_size for i in entries)})
+                      require(bool(selected),"no unambiguous protein-named worksheet")
+                      require(all(s<=512*MIB for _,_,s in selected) and sum(s for _,_,s in selected)<=768*MIB,"selected XML cap")
+                      def stream_elements(path,tag):
+                          with z.open(path) as f:
+                              stack=[]
+                              for event,elem in ET.iterparse(f,events=("start","end")):
+                                  if event=="start":
+                                      stack.append(elem)
+                                      continue
+                                  if elem.tag==tag:
+                                      yield elem
+                                      elem.clear()
+                                      if len(stack)>1: stack[-2].remove(elem)
+                                  stack.pop()
+                      ss=[]
+                      if "xl/sharedStrings.xml" in z.namelist():
+                          require(z.getinfo("xl/sharedStrings.xml").file_size<=64*MIB,"shared-string XML cap")
+                          retained=0
+                          for si in stream_elements("xl/sharedStrings.xml",NS+"si"):
+                              s="".join(t.text or "" for t in si.iter(NS+"t"))
+                              retained+=len(s.encode("utf-8"))
+                              require(len(ss)<300000 and retained<=32*MIB and len(s)<=10000,"shared-string limits")
+                              ss.append(s)
+                      log("SHARED_STRINGS",{"count":len(ss)})
+                      counts=collections.Counter()
+                      for name,path,_ in selected:
+                          n=0
+                          labels=[]
+                          hits=[]
+                          for row in stream_elements(path,NS+"row"):
+                              n+=1
+                              require(n<=500000,"protein sheet row cap")
+                              cells=list(row.iter(NS+"c"))
+                              require(len(cells)<=2048,"cells per row cap")
+                              identity=[]
+                              numeric_cols=[]
+                              text_labels={}
+                              for cell in cells:
+                                  ref=cell.get("r","")
+                                  require(re.fullmatch(r"[A-Z]{1,3}[1-9][0-9]{0,6}",ref) is not None,"unexpected cell address")
+                                  if cell.find(NS+"f") is not None: continue
+                                  value=cell.findtext(NS+"v","")
+                                  typ=cell.get("t","n")
+                                  if typ=="s": value=ss[int(value)]
+                                  elif typ=="inlineStr": value="".join(t.text or "" for t in cell.iter(NS+"t"))
+                                  require(len(value)<=10000,"cell text cap")
+                                  if not value: continue
+                                  if numeric(value):
+                                      numeric_cols.append(re.sub(r"[0-9]+$","",ref))
+                                  else:
+                                      found=identify(value)
+                                      if found: identity.append({"cell":ref,"targets":found,"text":value[:160]})
+                                      if n<=8 and len(text_labels)<60 and len(value)<=160:
+                                          text_labels[ref]=value
+                              if n<=8: labels.append(text_labels)
+                              if identity:
+                                  require(len(hits)<30,"target candidate cap")
+                                  found={g for x in identity for g in x["targets"]}
+                                  counts.update(found)
+                                  hits.append({"row":row.get("r"),"identities":identity,"numeric_columns":numeric_cols[:100],"numeric_cell_count":len(numeric_cols)})
+                          log("PROTEIN_SCHEMA",{"sheet":name,"row_count":n,"initial_text_fields":labels})
+                          for hit in hits: log("TARGET_IDENTITY_CANDIDATE",{"sheet":name,**hit})
+                      log("DECISION",{"state":"schema_only","identity_candidate_counts":{g:counts[g] for g in IDS},"note":"No target numerical outcomes emitted; group specificity, sample units and normalization unresolved."})
+          except Exception as exc:
+              log("DECISION",{"state":"pending_stop","error_type":type(exc).__name__,"reason":str(exc)[:180],"note":"No automatic retry."})
+              raise SystemExit(1)
+          PY

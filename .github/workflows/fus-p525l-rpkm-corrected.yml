@@ -1,0 +1,121 @@
+name: FUS P525L pinned source alias correction
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/fus-p525l-rpkm-corrected.yml'
+permissions:
+  contents: read
+jobs:
+  descriptive:
+    if: github.head_ref == 'codex/fus-p525l-rpkm-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact correction trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Resolve pinned FUS RPKM explicit sample aliases" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate exact processed source and compute prespecified descriptive contrast
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import csv, gzip, hashlib, io, json, math, re, statistics, urllib.request
+          URL="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE94nnn/GSE94888/suppl/GSE94888_rpkm_FUS_WT_P525L.txt.gz"
+          CAP=2*1024*1024
+          D_CAP=24*1024*1024
+          targets={"ENSG00000084093":"REST","ENSG00000130477":"UNC13A","ENSG00000104435":"STMN2"}
+          roster=["FUS_WT_1","FUS_WT_2","FUS_WT_3","FUS_P525L_1","FUS_P525L_2","FUS_P525L_3"]
+          accessions=dict(zip(roster,["GSM2490554","GSM2490555","GSM2490556","GSM2490557","GSM2490558","GSM2490559"]))
+          def log(label, data):
+              print(label+" "+json.dumps(data,ensure_ascii=True,allow_nan=False),flush=True)
+          def require(cond,reason):
+              if not cond: raise ValueError(reason)
+          def norm(s):
+              return re.sub(r"[^a-z0-9]","",s.lower())
+          def summary(wt,mut):
+              a,b=statistics.mean(wt),statistics.mean(mut)
+              out={"WT_arithmetic_mean":a,"P525L_arithmetic_mean":b,"WT_range":[min(wt),max(wt)],"P525L_range":[min(mut),max(mut)],"direction":"higher" if b>a else "lower" if b<a else "equal"}
+              if min(wt+mut)>0:
+                  x,y=statistics.mean(map(math.log2,wt)),statistics.mean(map(math.log2,mut))
+                  out.update(WT_geometric_mean=2**x,P525L_geometric_mean=2**y,ratio=2**(y-x),log2_ratio=y-x,direction="higher" if y>x else "lower" if y<x else "equal")
+              else:
+                  out.update(ratio=None,log2_ratio=None,note="zero present; arithmetic direction only")
+              return out
+          require(summary([1,1,1],[2,2,2])["ratio"]==2,"arithmetic positive test")
+          require(summary([2,2,2],[1,1,1])["ratio"]==0.5,"arithmetic negative test")
+          require(summary([0,1,2],[2,2,2])["ratio"] is None,"zero policy test")
+          log("ARITHMETIC_CHECKS",{"passed":3})
+          try:
+              with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":"ELA-research/culture-rpkm","Accept-Encoding":"identity"}),timeout=30) as res:
+                  raw=res.read(CAP+1)
+              require(len(raw)<=CAP,"compressed cap")
+              log("RECEIPT",{"url":URL,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+              require(len(raw)==757988 and hashlib.sha256(raw).hexdigest()=="dc8d130383a20fd7ce852eba173e7eb5cbf890cafc8d387b76f8c2de6abf5c8e","source identity mismatch")
+              with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
+                  data=z.read(D_CAP+1)
+              require(len(data)<=D_CAP,"decompressed cap")
+              reader=csv.reader(io.StringIO(data.decode("utf-8-sig")),delimiter="\t")
+              header=next(reader)
+              require(len(header)==len(set(header)),"duplicate headers")
+              require(len(header)<=12 and all(len(h)<=160 for h in header),"unexpected header size")
+              log("SOURCE_HEADER",header)
+              def alias(h):
+                  h=norm(h)
+                  if h.startswith("x"): h=h[1:]
+                  if h.startswith("rpkm"): h=h[4:]
+                  if h.endswith("rpkm"): h=h[:-4]
+                  m=re.fullmatch(r"(?:fus)?(wt|p525l)(?:rep(?:licate)?)?([123])",h)
+                  if m: return "FUS_"+m.group(1).upper()+"_"+m.group(2)
+                  return next((t for t,g in accessions.items() if h==g.lower()),None)
+              columns={}
+              for title in roster:
+                  options=[i for i,h in enumerate(header) if alias(h)==title]
+                  require(len(options)==1,"unresolved sample column "+title)
+                  columns[title]=options[0]
+              require(len(set(columns.values()))==6,"duplicate sample assignment")
+              annotation=[i for i in range(len(header)) if i not in columns.values()]
+              require(1<=len(annotation)<=6,"unresolved extra columns")
+              allowed={"","gene","geneid","ensembl","ensemblgeneid","ensemblid","id","symbol","genesymbol","genename","description","genetype","genebiotype","biotype","length","genelength","chromosome","chr","start","end","strand","rownames"}
+              require(all(norm(header[i]) in allowed for i in annotation),"unexpected annotation headers")
+              log("SCHEMA",{"header":header,"sample_columns":columns,"annotation_columns":annotation})
+              selected={}
+              n=0
+              for row in reader:
+                  n+=1
+                  require(n<=100000,"row cap")
+                  require(len(row)==len(header),"row width mismatch")
+                  gene_ids={re.sub(r"\.\d+$","",row[i].strip()) for i in annotation}
+                  found=gene_ids&set(targets)
+                  if not found: continue
+                  require(len(found)==1,"ambiguous target identity")
+                  gene=next(iter(found))
+                  require(gene not in selected,"duplicate target row")
+                  for i in annotation:
+                      if norm(header[i]) in ("symbol","genesymbol"):
+                          require(row[i].strip()==targets[gene],"symbol mismatch")
+                  values={title:float(row[i]) for title,i in columns.items()}
+                  require(all(math.isfinite(v) and v>=0 for v in values.values()),"invalid RPKM")
+                  selected[gene]=values
+              require(set(selected)==set(targets),"missing target rows")
+              log("ROW_CHECK",{"rows":n,"target_rows":3})
+              results={}
+              for gene,name in targets.items():
+                  v=selected[gene]
+                  s=summary([v[x] for x in roster[:3]],[v[x] for x in roster[3:]])
+                  results[name]=s
+                  log("GENE",{"id":gene,"symbol":name,"RPKM":v,**s})
+              positive=results["REST"]["direction"]=="higher" and results["UNC13A"]["direction"]=="lower"
+              log("DECISION",{"state":"descriptive_only","predicted_direction_observed":positive,"note":"Mutation model, no pairing/inference/mediation. RPKMs not counts."})
+          except Exception as exc:
+              log("DECISION",{"state":"pending_stop","error_type":type(exc).__name__,"reason":str(exc)[:180],"note":"No further retrieval in this cycle."})
+              raise SystemExit(1)
+          PY

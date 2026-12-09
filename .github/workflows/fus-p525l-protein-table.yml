@@ -1,0 +1,107 @@
+name: FUS P525L related protein table audit
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/fus-p525l-protein-table.yml'
+permissions:
+  contents: read
+jobs:
+  protein-table:
+    if: github.head_ref == 'codex/fus-p525l-rpkm-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact one-time trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Audit fixed De Santis protein supplement target rows" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Audit the public culture supplement only
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, posixpath, re, urllib.request, zipfile
+          import xml.etree.ElementTree as ET
+          URL="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-020-68794-6/MediaObjects/41598_2020_68794_MOESM2_ESM.xlsx"
+          NS="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+          REL="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+          CAP=8*1024*1024
+          targets={"UNC13A":{"UNC13A","Q9UPW8","UN13A_HUMAN"},"REST":{"REST","Q13127","REST_HUMAN"},"STMN2":{"STMN2","Q93045","STMN2_HUMAN"}}
+          def require(cond,reason):
+              if not cond: raise ValueError(reason)
+          def log(label,data):
+              print(label+" "+json.dumps(data,ensure_ascii=True),flush=True)
+          def identify(value):
+              # Exact symbol/accession field only; allow UniProt pipe and protein-group separators.
+              parts=[x.strip().upper() for x in re.split(r"[;|]",value) if x.strip()]
+              return {g for g,ids in targets.items() if any(p in ids for p in parts)}
+          require(identify("sp|Q9UPW8|UN13A_HUMAN")=={"UNC13A"},"UNC13A accession check")
+          require(not identify("Q5T5Y3") and not identify("UNC13B") and not identify("RESTORE"),"negative identifier checks")
+          log("IDENTIFIER_CHECKS",{"passed":2})
+          try:
+              with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":"ELA-research/source-audit","Accept-Encoding":"identity"}),timeout=30) as res:
+                  raw=res.read(CAP+1)
+              require(len(raw)<=CAP,"compressed cap")
+              log("RECEIPT",{"url":URL,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  info=z.infolist()
+                  require(len(info)<=256 and sum(x.file_size for x in info)<=64*1024*1024,"archive cap")
+                  require(len({x.filename for x in info})==len(info),"duplicate archive entries")
+                  def xml(path):
+                      return ET.fromstring(z.read(path))
+                  wb=xml("xl/workbook.xml")
+                  rels={x.get("Id"):x.get("Target") for x in xml("xl/_rels/workbook.xml.rels")}
+                  strings=[]
+                  if "xl/sharedStrings.xml" in z.namelist():
+                      strings=["".join(t.text or "" for t in s.iter(NS+"t")) for s in xml("xl/sharedStrings.xml").iter(NS+"si")]
+                  matches={g:0 for g in targets}
+                  for sheet in wb.iter(NS+"sheet"):
+                      name=sheet.get("name","")
+                      target=rels[sheet.get(REL+"id")]
+                      path=posixpath.normpath(target.lstrip("/") if target.startswith("/") else "xl/"+target)
+                      require(re.fullmatch(r"xl/worksheets/sheet[0-9]+[.]xml",path) is not None,"unexpected worksheet path")
+                      root=xml(path)
+                      rows=list(root.iter(NS+"row"))
+                      require(len(rows)<=100000,"row cap")
+                      hits=[]
+                      headers=[]
+                      for n,row in enumerate(rows):
+                          values={}
+                          formula=False
+                          for cell in row.iter(NS+"c"):
+                              ref=cell.get("r","")
+                              require(re.fullmatch(r"[A-Z]{1,3}[1-9][0-9]{0,5}",ref) is not None,"unexpected cell address")
+                              val=cell.findtext(NS+"v","")
+                              typ=cell.get("t","n")
+                              if typ=="s":
+                                  val=strings[int(val)]
+                              elif typ=="inlineStr":
+                                  val="".join(t.text or "" for t in cell.iter(NS+"t"))
+                              if cell.find(NS+"f") is not None:
+                                  formula=True
+                              if val:
+                                  require(len(val)<=10000,"cell text cap")
+                                  values[ref]=val
+                          if n<5:
+                              headers.append({k:v for k,v in values.items() if re.search(r"[A-Za-z]",v) and len(v)<=160 and not identify(v)})
+                          found=set().union(*(identify(v) for v in values.values()))
+                          if found:
+                              require(len(hits)<20,"target row cap")
+                              for g in found: matches[g]+=1
+                              hits.append({"row":row.get("r"),"candidate_targets":sorted(found),"cells":values,"has_formula":formula})
+                      log("SHEET_SCHEMA",{"sheet":name,"row_count":len(rows),"first_five_text_fields":headers})
+                      for h in hits:
+                          log("TARGET_CANDIDATE",{"sheet":name,**h})
+              log("DECISION",{"state":"documentary_only","exact_candidate_rows":matches,"note":"Review source header and accession/group specificity before interpreting effects. Absence from filtered table is not absence of protein or no change."})
+          except Exception as exc:
+              log("DECISION",{"state":"pending_stop","error_type":type(exc).__name__,"reason":str(exc)[:180],"note":"No further retrieval in this cycle."})
+              raise SystemExit(1)
+          PY
