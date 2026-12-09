@@ -24,7 +24,11 @@ def tail(n, f, k=THRESHOLD):
                  (n-j)*math.log1p(-f) for j in range(k)]
     m = max(log_terms)
     log_failure = min(0., m + math.log(math.fsum(math.exp(x-m) for x in log_terms)))
-    return -math.expm1(log_failure), log_failure / math.log(10)
+    probability = -math.expm1(log_failure)
+    if probability < .5:
+        probability = math.fsum(math.comb(n,j)*f**j*(1-f)**(n-j) for j in range(k,n+1))
+        log_failure = math.log1p(-probability)
+    return probability, log_failure / math.log(10)
 
 def bounds(l, r):
     return max(0., l+r-1.), min(l,r)
