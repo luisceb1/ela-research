@@ -1,0 +1,76 @@
+name: FUS culture matrix header feasibility
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/fus-neuron-matrix-headers.yml'
+permissions:
+  contents: read
+jobs:
+  headers:
+    if: github.head_ref == 'codex/fus-neuron-type-source-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Check engineered FUS matrix headers only" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check technical header feasibility without expression outcomes
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import collections, csv, hashlib, json, re, urllib.request, zlib
+          BASE="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226482/suppl/"
+          def log(label, data):
+              print(label+" "+json.dumps(data,ensure_ascii=True),flush=True)
+          def fetch_header(name):
+              url=BASE+name
+              req=urllib.request.Request(url,headers={"User-Agent":"ELA-research/header-feasibility","Accept-Encoding":"identity","Range":"bytes=0-131071"})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  raw=res.read(131072)
+                  status=res.status
+                  cr=res.headers.get("Content-Range")
+              if status==206 and not (cr and cr.startswith("bytes 0-")):
+                  raise ValueError("invalid range")
+              log("PREFIX_RECEIPT",{"file":name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"http":status,"content_range":cr})
+              dec=zlib.decompressobj(16+zlib.MAX_WBITS)
+              prefix=dec.decompress(raw,524288)
+              line,sep,_=prefix.partition(b"\n")
+              if not sep:
+                  raise ValueError("header exceeds cap")
+              fields=next(csv.reader([line.decode("utf-8-sig").rstrip("\r")],delimiter="\t"))
+              if len(fields)<2:
+                  raise ValueError("unrecognized tabular header")
+              log("HEADER",{"file":name,"field_count":len(fields),"first_field_class":"identifier" if fields[0].lower() in ("","gene","gene_id","geneid","id","symbol","gene_name") else "unresolved","duplicate_fields":len(fields)-len(set(fields))})
+              return fields
+          pattern=re.compile(r"^Diff_(D\d+)_Protocol_(P\d+)_Line_DF6-9-9T\.B_(Control|CTRL|WT|FUS_KO|FUSKO)_Cell_\d+$",re.I)
+          try:
+              count=fetch_header("GSE226482_counts.txt.gz")
+              rpkm=fetch_header("GSE226482_rpkms.txt.gz")
+              if len(set(count))!=len(count) or len(set(rpkm))!=len(rpkm):
+                  raise ValueError("duplicate headers")
+              c=set(count[1:]); r=set(rpkm[1:])
+              shared=c&r
+              groups=collections.defaultdict(collections.Counter)
+              for field in shared:
+                  m=pattern.fullmatch(field)
+                  if m:
+                      diff,protocol,arm=m.groups()
+                      groups[(protocol.upper(),diff.upper())]["KO" if arm.upper().replace("_","")=="FUSKO" else "CTRL"]+=1
+              complete=collections.Counter(p for (p,d),arms in groups.items() if arms["CTRL"] and arms["KO"])
+              log("HEADER_MATCH",{"count_columns":len(c),"rpkm_columns":len(r),"shared_columns":len(shared),"same_column_set":c==r,"same_order":count[1:]==rpkm[1:]})
+              log("CANDIDATE_BLOCKS",{"groups":[{"protocol":p,"differentiation":d,"arms":dict(v)} for (p,d),v in sorted(groups.items())],"both_arm_rounds_per_protocol":dict(complete)})
+              feasible=c==r and any(v>=3 for v in complete.values())
+              log("ADMISSION",{"state":"pending_candidate_structure" if feasible else "pending_stop","note":"Headers only; no cell types, QC, expression outcomes or independent preparation mapping established."})
+          except Exception as exc:
+              log("ADMISSION",{"state":"pending_stop","error_type":type(exc).__name__,"note":"No further retrieval in this cycle."})
+          PY
