@@ -1,6 +1,6 @@
 # Evidence triage and next decision — 9 December 2026
 
-**Draft review ledger, not a public findings catalogue.** All seven reviewed PRs #114–120 were open, draft and unmerged when checked. Main remains f81c984fc71d37e2f7cccdd9c9c232fcbbe5de01. This ledger points to pinned branch commits; it does not merge their content or independently validate every source claim. No new target-level observations or external data acquisition in this consolidation.
+**Historical review ledger, not a public findings catalogue. The end-of-day decision below supersedes interim statuses and acquisition plans.** All seven reviewed PRs #114–120 were open, draft and unmerged when checked. Main remains f81c984fc71d37e2f7cccdd9c9c232fcbbe5de01. This ledger points to pinned branch commits; it does not merge their content or independently validate every source claim. No new target-level observations or external data acquisition in this consolidation.
 
 | PR / pinned evidence | Status | Result / limit | Reopening criterion |
 |---|---|---|---|
@@ -34,3 +34,16 @@ No new spending, contact, source downloads, analysis, merges, publication or cli
 ## Owner-authorized administrative cleanup — 9 December 2026
 
 PRs #115, #118 and #119 closed without merge at the pinned report heads above. PR #83 (head 92a1fd78c857161a6a1d36eed546c732c1b74b36) likewise closed without merge, preserving the November effort/value pause and its prepared but unexecuted four-library runner. Branches retained; no results discarded or biological null inferred. PRs #114 and #116 remain pending concrete author/source inputs; #117 remains ready for scientific review; #120 remains active for the optional Garone processed-file gate; #121 is this review ledger. No publication authorization inferred from administrative closure. Main unchanged. User authorized continuation, so resolve exact Garone declared size/checksum/official URL via one metadata-only request; no workbook download in that request, no raw data or increased compute cost. This is the explicit separate size gate specified above, not a repeat of the failed transfer.
+
+
+## Final integration and close — 9 December 2026
+
+Owner authorized integration and an end-of-day stop. Verified merges: #116 circular geometry/kinetic note (28dbff3d6fc6eb89c3b31da0444bbd6da98069d6); #117 Watanabe descriptive analysis (c31c2a9a25d1a9653f8515222e3dbdbf291a1993); #120 De Santis RNA and Garone protein coverage (95edbb62be3c00184f6cc83b181514f438f62d32); #122 conditional group retention (b7ec2789476715337a37b3323fd67cfda44bb436). Successful checks on reviewed heads before merge. This is repository integration of exploratory research and methods, not peer review or validation.
+
+- Garone: the final successful run 48387679497 verified the 197704806-byte workbook against both digests, selected the Area - proteins worksheet, resolved all 4388 referenced strings and scanned 4380 row elements. No exact prespecified UNC13A/REST/STMN2 identity match; no abundance result. [Final coverage](../../reports/fus-p525l-protein-table-20261209/FINAL_COVERAGE.md). Supersedes all previous transport/size-gate reopening plans; no further retrieval.
+- E-MTAB-15433: [conditional support robustness](../../reports/emtab15433-thinning-20261209/REPORT.md), two computational implementations, 64 rows, seven mathematical tests and matrix checks. At half retention, expected STMN2 passes approximately eight, UNC13A both-edge passes bounded 0.145724–0.377658. Fixed post-alignment support model only; not actual read downsampling or biological sensitivity.
+- Circular RNA: [kinetic identifiability](../../reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md) demonstrates why a single retention observation does not identify loss and production; no biological parameter fit.
+- Pending: #114 Zeng source eligibility; already-requested temporal data and circular tables recorded in integrated #116. All three correspondence threads had no reply at the prior check. No duplicate outreach or routine source searches.
+- #83, #115, #118 and #119 remain closed without merge and branches preserved. No new experiments scheduled. No changes to public findings catalogue or website; no separate publication approval inferred from merging research records.
+
+Close work for the day. Current status in STATE and BACKLOG overrides interim text above. No automatic acquisition, analysis, paid resources or communication.
