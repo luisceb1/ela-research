@@ -1,0 +1,94 @@
+name: REST UNC13A exact Fig4H blind schema
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/rest-unc13a-fig4h-schema.yml'
+permissions:
+  contents: read
+jobs:
+  exact-member:
+    if: github.head_ref == 'codex/rest-unc13a-source-gate-20261208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require one-time exact commit subject
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Inspect pinned Fig4H workbook schema without outcomes" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retrieve pinned publisher archive and inspect redacted schema
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, re, urllib.request, zipfile
+          import xml.etree.ElementTree as ET
+          URL = "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs44318-025-00506-0/MediaObjects/44318_2025_506_MOESM9_ESM.zip"
+          DIGEST = "2335dc13b91299fec1e3d3e6c09e6fe84b3346d5e622332f04fbd1d7c57405fb"
+          MEMBER = "Figure 4/Fig4H/Fig4H.xlsx"
+          NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+          def log(label, data):
+              print(label + " " + json.dumps(data, ensure_ascii=True), flush=True)
+          def require(condition, reason):
+              if not condition:
+                  raise ValueError(reason)
+          def xml(z, name, cap=256*1024):
+              info = z.getinfo(name)
+              require(info.file_size <= cap, "XML cap")
+              return ET.fromstring(z.read(info))
+          def label(value):
+              text = " ".join(value.strip().split())
+              # Do not expose numbers, unknown text or numeric strings.
+              if re.fullmatch(r"(?:WT|FUS[- ]?KO|MATR3[- ]?KO|hnRNPA1[- ]?KO|UNC13A|REST|GAPDH|Ctrl|Control|GC|siCtrl|siREST|siRNA|siRNA ?#[12]|REST ?#[12]|#[12]|mean|average|SEM|SD|relative expression|relative mRNA level|replicate|replicate [123]|experiment [123]|biological replicate [123])(?:[ ]+(?:Ctrl|Control|#[12]|siRNA ?#[12]|siREST ?#[12]))?",text,re.I):
+                  return text
+              return "[text redacted]"
+          req = urllib.request.Request(URL,headers={"User-Agent":"ELA-research/source-admission"})
+          with urllib.request.urlopen(req,timeout=30) as response:
+              data=response.read(50881)
+          require(len(data)==50880 and hashlib.sha256(data).hexdigest()==DIGEST,"archive identity mismatch")
+          log("ARCHIVE_RECEIPT",{"bytes":len(data),"sha256":DIGEST})
+          with zipfile.ZipFile(io.BytesIO(data)) as archive:
+              matches=[x for x in archive.infolist() if x.filename==MEMBER]
+              require(len(matches)==1 and matches[0].file_size==10140,"exact member identity/size mismatch")
+              raw=archive.read(matches[0])
+          log("WORKBOOK_RECEIPT",{"member":MEMBER,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+          with zipfile.ZipFile(io.BytesIO(raw)) as book:
+              manifest=xml(book,"xl/workbook.xml")
+              sheets=[s.get("name","") for s in manifest.iter(NS+"sheet")]
+              paths=[n for n in book.namelist() if re.fullmatch(r"xl/worksheets/sheet[0-9]+[.]xml",n)]
+              require(len(sheets)==len(paths)==1,"unexpected sheet structure")
+              strings=[]
+              if "xl/sharedStrings.xml" in book.namelist():
+                  strings=["".join(t.text or "" for t in s.iter(NS+"t")) for s in xml(book,"xl/sharedStrings.xml").iter(NS+"si")]
+              sheet=xml(book,paths[0])
+              cells=list(sheet.iter(NS+"c"))
+              require(len(cells)<=1000,"cell cap")
+              layout=[]
+              for c in cells:
+                  ref=c.get("r","")
+                  require(re.fullmatch(r"[A-Z]{1,3}[1-9][0-9]{0,4}",ref) is not None,"invalid cell address")
+                  typ=c.get("t","n")
+                  val=c.findtext(NS+"v","")
+                  if c.find(NS+"f") is not None:
+                      kind="[formula redacted]"
+                  elif typ=="s" and val.isdigit() and int(val)<len(strings):
+                      kind=label(strings[int(val)])
+                  elif typ=="inlineStr":
+                      kind=label("".join(t.text or "" for t in c.iter(NS+"t")))
+                  elif typ=="str":
+                      kind=label(val)
+                  elif val:
+                      kind="[value redacted]"
+                  else:
+                      continue
+                  layout.append({"cell":ref,"schema":kind})
+              log("SCHEMA",{"sheet_count":len(sheets),"nonempty_cells":len(layout),"layout":layout})
+          log("ADMISSION",{"state":"pending","note":"No expression values or formulas emitted. Layout does not establish pairing or normalization."})
+          PY
