@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## End-of-day priorities and stop rules — 9 December 2026
+
+See [decision ledger](decisions/2026-12-09-evidence-triage.md). Pending concrete data only: Zeng four-arm TDP-43/NMD accession and event-level unit map (#114); Dattilo matched temporal source values and Zhu supplementary data (recorded in integrated #116). No duplicate outreach. Watanabe, GSE94888 RNA, Garone exact-identifier coverage and E-MTAB-15433 conditional retention calculations are closed. No more Garone downloads, peptide sweeps or threshold changes. Pal, Schweingruber and localization gates closed pending concrete new inputs; #83 paused executor archived without launch. Preserve contrary observations alongside supportive evidence. Publication requires separate explicit clearance. No new paid or raw processing scheduled.
+
 ## E-MTAB-15433 complete — 8 December 2026
 
 Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes recovery and launch tasks below; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
