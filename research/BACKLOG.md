@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## Evidence triage / stop rules — 9 December 2026 (draft)
+
+See [decision ledger](decisions/2026-12-09-evidence-triage.md). No further Watanabe or GSE94888 RNA calculation. Review concrete responses to existing Zeng and Dattilo/Zhu source-data requests, without duplicate contact. Garone ExportedALL is the nearest identified processed protein artifact; reopen its size-cap gate only on explicit authorization and verified catalogue fileSizeBytes/checksum, with a justified fixed cap before retrieval. Pal, Schweingruber and synaptosome gates remain closed pending concrete new inputs; no default retries, raw reprocessing or open-ended new candidate search. Preserve the exploratory contrary prediction alongside the positive Watanabe contrast. Review draft reports separately before any merge or public catalog update.
+
 ## E-MTAB-15433 complete — 8 December 2026
 
 Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes recovery and launch tasks below; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
