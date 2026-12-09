@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## Draft research decision ledger — 9 December 2026
+
+[Evidence triage](decisions/2026-12-09-evidence-triage.md) records the current open draft PRs #114–120 and exact report revisions. Two completed descriptive numerical reanalyses (Watanabe Fig. 4H and De Santis GSE94888), one conditional circular geometry calculation, closed source gates and pending inputs are kept separate from findings on main. The GSE94888 directional prediction was not met. No new confirmatory independent replication or mechanism. Garone PXD019596 ExportedALL acquisition stopped at the fixed 24 MiB cap; protein target coverage unknown. Do not retry closed sources or treat these draft results as approved for publication. The existing E-MTAB-15433 result remains unchanged.
+
 ## E-MTAB-15433: complete sixteen-library audit — 8 December 2026
 
 All sixteen libraries measured, 80 event counts; 737,407,030 eligible groups. STMN2 cryptic 0–4 in controls versus 1,501–2,199 in KD; all eight KD exceed the predeclared threshold. UNC13A cryptic both edges zero in controls; seven of eight KD meet both thresholds; C1 left=17 is partial. All artifact ZIP hashes/CRC, input receipts, parameters and QC checked; no independent raw rehash or independent biological units established. [Final report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Final cleanup verified, conservative nominal completion-phase ledger EUR 7.814543 within EUR 8.50. No pending library or paid retry.
