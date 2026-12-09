@@ -22,3 +22,15 @@ The fixed diagnostic is far more robust for STMN2 than for the two-edge UNC13A c
 ## Next decision
 
 A genuinely discriminating follow-up requires independent biological preparations, comparable nuclear TDP-43 activity, junction counts with matched assay definitions and adequate UNC13A coverage. A factorial NMD perturbation would help distinguish relative observability from production; source remains pending. Close this mathematical sensitivity calculation without new processing or arbitrary threshold tuning. No costs, contacts, merge or public findings update.
+
+## Public reading companion — 9 December 2026
+
+![Expected passing technical libraries under conditional group retention; the UNC13A band is bounded without assuming cross-edge independence](robustness.svg)
+
+[Interactive bilingual explorer (HTML file)](explorer.html) · [CSV](probabilities.csv) · [Python implementation](analyze.py). Download the HTML and open it locally in a browser to use the four calculated retention scenarios. The explorer uses the verified summary above, not interpolated or newly generated experimental data.
+
+**Español:** La gráfica representa el número esperado de bibliotecas técnicas KD que alcanzan el criterio fijo de 20 grupos en un modelo binomial condicionado a las cuentas originales. La banda de UNC13A corresponde a límites de Fréchet para ambas uniones; no es un intervalo de confianza. STMN2 redondea a ocho bibliotecas en las cuatro fracciones. No es un submuestreo real de FASTQ, no demuestra sensibilidad biológica o clínica y los criterios de una frente a dos uniones son asimétricos. El código y las 64 filas calculadas están disponibles arriba.
+
+**English:** The chart shows the expected number of technical KD libraries meeting the fixed 20-group diagnostic in a binomial model conditional on the original counts. The UNC13A band represents Fréchet bounds for both junctions, not a confidence interval. STMN2 rounds to eight libraries at all four fractions. This is not actual FASTQ downsampling, does not establish biological or clinical sensitivity, and the one-versus-two-junction criteria are asymmetric. Code and all 64 calculated rows are linked above.
+
+Publication note: the owner authorized this bilingual summary and companion visualization on 9 December 2026. The earlier analysis closure above is a historical record; no new biological analysis or acquisition is performed by this editorial update.
