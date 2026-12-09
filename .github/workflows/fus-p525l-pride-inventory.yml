@@ -1,0 +1,84 @@
+name: Garone PXD019596 bounded PRIDE inventory
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/fus-p525l-pride-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.head_ref == 'codex/fus-p525l-rpkm-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Require exact one-time trigger
+        id: gate
+        run: |
+          if [ "$(git log -1 --format=%s)" = "Inventory Garone PRIDE processed file candidates only" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: List public project files, no file bodies
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 - <<'PY'
+          import collections, hashlib, json, re, urllib.request
+          URL="https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD019596/files?page=0&pageSize=100"
+          CAP=2*1024*1024
+          def log(label,data):
+              print(label+" "+json.dumps(data,ensure_ascii=True),flush=True)
+          def category(name,typ):
+              n=name.lower()
+              t=typ.lower()
+              if re.search(r"\.sdrf\.tsv$|sample.?map|sample.?sheet|metadata",n):
+                  return "sample_map_candidate"
+              if re.search(r"\.wiff(?:\.scan)?$|\.raw$|\.mzml(?:\.gz)?$|\.mzxml(?:\.gz)?$",n) or t=="raw":
+                  return "instrument_or_spectra"
+              if re.search(r"spectral.?library|ion.?library|\.blib$|\.splib$|\.pqp$",n):
+                  return "spectral_library"
+              if re.search(r"\.mzid(?:\.gz)?$|\.pep\.xml$|\.prot\.xml$|\.dat$|\.mztab(?:\.gz)?$",n):
+                  return "search_or_result_candidate"
+              if re.search(r"\.zip$|\.tar(?:\.gz)?$|\.7z$|\.tgz$",n):
+                  return "archive_unknown"
+              if re.search(r"\.xlsx?$|\.tsv(?:\.gz)?$|\.csv(?:\.gz)?$|\.txt(?:\.gz)?$",n):
+                  return "processed_table_candidate"
+              return "other"
+          try:
+              with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":"ELA-research/source-audit","Accept-Encoding":"identity"}),timeout=20) as res:
+                  raw=res.read(CAP+1)
+              if len(raw)>CAP: raise ValueError("metadata cap")
+              log("RECEIPT",{"url":URL,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+              obj=json.loads(raw)
+              page=None
+              if isinstance(obj,list):
+                  rows=obj
+              elif isinstance(obj,dict):
+                  page=obj.get("page")
+                  rows=obj.get("_embedded",{}).get("files")
+                  if rows is None:
+                      rows=obj.get("files",obj.get("content"))
+              else:
+                  raise ValueError("unknown API response")
+              if not isinstance(rows,list) or len(rows)>100: raise ValueError("unrecognized or oversized page")
+              counts=collections.Counter()
+              for row in rows:
+                  name=str(row.get("fileName",row.get("name","")))
+                  typ=row.get("fileType",row.get("category",""))
+                  if isinstance(typ,dict): typ=typ.get("name",typ.get("value",""))
+                  typ=str(typ)
+                  if not name or len(name)>240: raise ValueError("invalid file name")
+                  kind=category(name,typ)
+                  counts[kind]+=1
+                  log("FILE",{"name":name,"type":typ,"size":row.get("fileSize",row.get("size")),"category":kind})
+              log("INVENTORY",{"records":len(rows),"categories":dict(counts),"page":page,"scope":"first page only; no listed file downloaded"})
+              log("DECISION",{"state":"documentary_only","note":"Inspect returned categories; presence of a candidate is not proof of complete quantitative coverage."})
+          except Exception as exc:
+              log("DECISION",{"state":"pending_stop","error_type":type(exc).__name__,"reason":str(exc)[:180]})
+              raise SystemExit(1)
+          PY
