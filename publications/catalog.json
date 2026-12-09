@@ -29,8 +29,8 @@
       "date": "2026-12-09",
       "status": "partial",
       "title": {
-        "es": "Resultado negativo exploratorio: el patrón FUS–REST–UNC13A no se generaliza en GSE94888",
-        "en": "Exploratory negative result: the FUS–REST–UNC13A pattern does not generalize in GSE94888"
+        "es": "Resultado negativo exploratorio: predicción FUS–REST–UNC13A no satisfecha en GSE94888",
+        "en": "Exploratory negative result: FUS–REST–UNC13A prediction not met in GSE94888"
       },
       "question": {
         "es": "¿Se observa mayor REST y menor UNC13A en otro modelo isogénico de motoneuronas con FUS-P525L, como extensión descriptiva del patrón publicado por Watanabe?",
