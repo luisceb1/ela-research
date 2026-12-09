@@ -2,6 +2,75 @@
   "version": 1,
   "entries": [
     {
+      "id": "emtab15433-retained-support-robustness",
+      "date": "2026-12-09",
+      "status": "partial",
+      "title": {
+        "es": "Reanálisis metodológico: robustez de detección de STMN2 y UNC13A",
+        "en": "Methodological reanalysis: STMN2 and UNC13A detection robustness"
+      },
+      "question": {
+        "es": "¿Cómo cambia el cumplimiento del umbral preestablecido de 20 grupos si retenemos aleatoriamente una fracción de los grupos de alineamiento ya observados?",
+        "en": "How does the prespecified 20-group diagnostic change under random retention of a fraction of the already observed alignment groups?"
+      },
+      "result": {
+        "es": "Cálculo propio sobre las cuentas de E-MTAB-15433: con retención del 50%, se esperan aproximadamente 8 de 8 bibliotecas KD que superen el umbral de STMN2, frente a 0,146–0,378 de 8 para las dos uniones de UNC13A (límites de Fréchet, sin asumir independencia entre uniones). Con retención del 75%: aproximadamente 8 frente a 1,607–2,048. A plena retención se recuperan los resultados originales 8 y 7. El cálculo de 64 registros se verificó con dos implementaciones y siete pruebas matemáticas.",
+        "en": "Our calculation on E-MTAB-15433 counts: at 50% retention, approximately 8 of 8 KD libraries are expected to pass the STMN2 threshold versus 0.146–0.378 of 8 for both UNC13A junctions (Fréchet bounds, without assuming independence between junctions). At 75% retention: approximately 8 versus 1.607–2.048. Full retention recovers the original results of 8 and 7. The 64-row calculation was checked using two implementations and seven mathematical tests."
+      },
+      "limitations": {
+        "es": "Modelo binomial condicionado a grupos observados tras alineamiento; no es un submuestreo real de FASTQ, un experimento nuevo ni una estimación de sensibilidad biológica o clínica. Los criterios son asimétricos (una unión frente a dos), las bibliotecas son técnicas y no se han acreditado unidades biológicas independientes. No identifica la causa de la diferencia de cobertura ni demuestra un mecanismo nuevo.",
+        "en": "Binomial model conditional on observed post-alignment groups; not actual FASTQ downsampling, a new experiment, or biological or clinical sensitivity estimation. Criteria are asymmetric (one junction versus two), libraries are technical and independent biological units are unverified. It does not identify the cause of the coverage difference or establish a new mechanism."
+      },
+      "report": "reports/emtab15433-thinning-20261209/REPORT.md",
+      "source": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-15433"
+    },
+    {
+      "id": "fus-rest-unc13a-directional-contrast",
+      "date": "2026-12-09",
+      "status": "partial",
+      "title": {
+        "es": "Resultado negativo exploratorio: predicción FUS–REST–UNC13A no satisfecha en GSE94888",
+        "en": "Exploratory negative result: FUS–REST–UNC13A prediction not met in GSE94888"
+      },
+      "question": {
+        "es": "¿Se observa mayor REST y menor UNC13A en otro modelo isogénico de motoneuronas con FUS-P525L, como extensión descriptiva del patrón publicado por Watanabe?",
+        "en": "Is REST higher and UNC13A lower in another isogenic FUS-P525L motor-neuron model, as a descriptive extension of Watanabe's published pattern?"
+      },
+      "result": {
+        "es": "En GSE94888 (tres bibliotecas por condición), las medias geométricas RPKM mutante/WT cambian −16,11% para REST, +5,37% para UNC13A y −0,99% para STMN2. Ambas direcciones principales son contrarias a la predicción. Por separado, el reanálisis de la figura 4H de Watanabe cuantifica cocientes de respuestas relativas de 175,98 y 196,04 para dos siREST en WT y FUS-KO; el denominador basal muy bajo en FUS-KO explica gran parte de la magnitud. La exportación proteómica de Garone no contiene coincidencias exactas con los identificadores preestablecidos de las tres proteínas; no se obtuvo un contraste de abundancia.",
+        "en": "In GSE94888 (three libraries per condition), mutant/WT geometric mean RPKMs change by −16.11% for REST, +5.37% for UNC13A, and −0.99% for STMN2. Both primary directions oppose the prediction. Separately, our reanalysis of Watanabe Fig. 4H quantifies ratios of fold responses of 175.98 and 196.04 for two siREST reagents in WT and FUS-KO; the very low FUS-KO baseline drives much of the magnitude. Garone's protein export contains no exact matches to the three prespecified protein identifiers; no abundance contrast was obtained."
+      },
+      "limitations": {
+        "es": "Contraste descriptivo sin p-valores ni emparejamiento verificado. La mutación FUS-P525L homocigota no equivale a pérdida de FUS; los modelos, dosis alélicas, diferenciación y ensayos difieren. Los cocientes de respuestas no representan eficacia terapéutica. La ausencia de coincidencias proteicas no prueba ausencia biológica ni ausencia de cambio. No refuta inferencialmente el mecanismo publicado ni demuestra mediación, rescate funcional o beneficio clínico.",
+        "en": "Descriptive contrast without p-values or verified pairing. Homozygous FUS-P525L is not equivalent to FUS loss; models, allele dosage, differentiation and assays differ. Ratios of fold responses are not therapeutic efficacy. Missing exact protein matches do not establish biological absence or no change. No inferential refutation of the published mechanism, mediation, functional rescue or clinical benefit."
+      },
+      "report": "reports/fus-p525l-rpkm-20261209/REPORT.md",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE94888"
+    },
+    {
+      "id": "unc13a-circular-history-hypothesis",
+      "date": "2026-12-09",
+      "status": "pending",
+      "title": {
+        "es": "Hipótesis abierta: ¿puede el ARN circular de UNC13A informar sobre la historia de TDP-43?",
+        "en": "Open hypothesis: can circular UNC13A RNA inform us about TDP-43 history?"
+      },
+      "question": {
+        "es": "A igual actividad nuclear actual de TDP-43, ¿permitiría combinar ARN circular y ARN lineal críptico distinguir dos historias previas de disfunción?",
+        "en": "At matched current nuclear TDP-43 activity, could combining circular and linear cryptic RNA distinguish different prior histories of dysfunction?"
+      },
+      "result": {
+        "es": "Geometría candidata calculada sobre NM_001080421.3, hg38, chr19, hebra negativa: unión de retrosplicing del exón 30 al 21, bases exónicas 1-based 17630145→17641556. Los preprints de Dattilo y Zhu aportan observaciones de persistencia diferencial. Nuestro análisis algebraico demuestra que la retención en un único tiempo no identifica por separado producción residual y pérdida; dos especies pueden tener distinta retención con idéntica constante de pérdida. Ocho comprobaciones sintéticas de la identidad matemática superadas.",
+        "en": "Candidate geometry calculated on NM_001080421.3, hg38, chr19, minus strand: exon 30-to-21 back-splice junction, 1-based exonic bases 17630145→17641556. Dattilo and Zhu preprints report differential persistence. Our algebraic analysis shows that retention at one time point cannot separately identify residual production and loss; two species can show different retention with identical loss constants. Eight synthetic checks of the mathematical identity passed."
+      },
+      "limitations": {
+        "es": "Coordenadas derivadas de anotación, no unión observada ni confirmada por los autores. Los preprints no son validación independiente de nuestra hipótesis. No se estimó vida media biológica ni se demostró memoria molecular. Se necesitan valores por preparación, calibración, controles de actividad actual e historias distintas, y validación independiente. Las comprobaciones sintéticas no son resultados experimentales.",
+        "en": "Annotation-derived coordinates, not an observed or author-confirmed junction. The preprints are not independent validation of our hypothesis. No biological half-life was estimated and molecular memory is unproven. Preparation-level values, calibration, current-activity controls with different histories, and independent validation are required. Synthetic checks are not experimental results."
+      },
+      "report": "reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md",
+      "source": "https://doi.org/10.64898/2026.09.17.752342"
+    },
+    {
       "id": "emtab15433-sixteen-library-audit",
       "date": "2026-12-08",
       "status": "partial",
