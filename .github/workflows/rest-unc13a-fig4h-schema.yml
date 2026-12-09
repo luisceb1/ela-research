@@ -1,4 +1,4 @@
-name: REST UNC13A exact Fig4H blind schema
+name: REST UNC13A Fig4H condition labels
 on:
   pull_request:
     types: [synchronize]
@@ -19,7 +19,7 @@ jobs:
       - name: Require one-time exact commit subject
         id: gate
         run: |
-          if [ "$(git log -1 --format=%s)" = "Inspect pinned Fig4H workbook schema without outcomes" ]; then
+          if [ "$(git log -1 --format=%s)" = "Inspect pinned Fig4H condition labels only" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
@@ -59,6 +59,7 @@ jobs:
               require(len(matches)==1 and matches[0].file_size==10140,"exact member identity/size mismatch")
               raw=archive.read(matches[0])
           log("WORKBOOK_RECEIPT",{"member":MEMBER,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+          require(hashlib.sha256(raw).hexdigest()=="2e5922b933e6d6ac4526d279a8fb265e1a0df170cefd8f04d93b9aa18ee2c452","workbook identity mismatch")
           with zipfile.ZipFile(io.BytesIO(raw)) as book:
               manifest=xml(book,"xl/workbook.xml")
               sheets=[s.get("name","") for s in manifest.iter(NS+"sheet")]
@@ -70,25 +71,26 @@ jobs:
               sheet=xml(book,paths[0])
               cells=list(sheet.iter(NS+"c"))
               require(len(cells)<=1000,"cell cap")
-              layout=[]
-              for c in cells:
-                  ref=c.get("r","")
-                  require(re.fullmatch(r"[A-Z]{1,3}[1-9][0-9]{0,4}",ref) is not None,"invalid cell address")
-                  typ=c.get("t","n")
-                  val=c.findtext(NS+"v","")
-                  if c.find(NS+"f") is not None:
-                      kind="[formula redacted]"
-                  elif typ=="s" and val.isdigit() and int(val)<len(strings):
-                      kind=label(strings[int(val)])
-                  elif typ=="inlineStr":
-                      kind=label("".join(t.text or "" for t in c.iter(NS+"t")))
-                  elif typ=="str":
-                      kind=label(val)
-                  elif val:
-                      kind="[value redacted]"
-                  else:
+              expected={"A1","B2","C2","D2"}|{"A"+str(i) for i in range(3,15)}
+              labels={}
+              for cell in cells:
+                  ref=cell.get("r","")
+                  if ref not in expected:
                       continue
-                  layout.append({"cell":ref,"schema":kind})
-              log("SCHEMA",{"sheet_count":len(sheets),"nonempty_cells":len(layout),"layout":layout})
-          log("ADMISSION",{"state":"pending","note":"No expression values or formulas emitted. Layout does not establish pairing or normalization."})
+                  require(ref not in labels and cell.find(NS+"f") is None,"unexpected label cell")
+                  typ=cell.get("t","n")
+                  val=cell.findtext(NS+"v","")
+                  if typ=="s" and val.isdigit() and int(val)<len(strings):
+                      value=strings[int(val)]
+                  elif typ=="inlineStr":
+                      value="".join(t.text or "" for t in cell.iter(NS+"t"))
+                  elif typ=="str":
+                      value=val
+                  else:
+                      raise ValueError("unexpected label type")
+                  require(0<len(value)<=160,"label length cap")
+                  labels[ref]=value
+              require(set(labels)==expected,"missing label cells")
+              log("CONDITION_LABELS",labels)
+          log("ADMISSION",{"state":"pending","note":"Only designated textual labels emitted; no expression values, formulas or inferred pairing."})
           PY
