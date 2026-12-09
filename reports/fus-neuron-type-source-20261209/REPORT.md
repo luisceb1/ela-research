@@ -1,0 +1,11 @@
+# GSE226482 neuron-type source gate — closed pending inputs
+
+Date: 9 December 2026. **Not admitted; bounded cycle closed.** No biological effect estimated.
+
+[Plan](../../research/plans/2026-12-09-fus-neuron-type-source-gate.md). Inventory run 48379100509, job 148571869782: GEO directory 689 bytes, SHA-256 8dbaa5d455876759df7f8a3805522295c8ab94180216a83a8da0cc362bd49a13; two expression candidates, counts and RPKMs. Brief GSM request ValueError with no receipt. Author repository complete tree 40046283855879dc32a2cf479fe98e820e39e90e lacks annotation_1415cells.Rdata; code names differentiation and cell-type fields, but does not supply their values. Original offline tests run 48379099843 completed successfully.
+
+Final header-only check [run 48379927718](https://github.com/luisceb1/ela-research/actions/runs/48379927718), job 148574828066, head 59c9406471af4c8ee84e9da28883f78e5ddb7d31. HTTP 206 bytes 0–131071/25273660 from GSE226482_counts.txt.gz, prefix SHA-256 59b24815f253dcb44afe488670915efd0f040b98f774b8475f9e3ab347db661d. The parser raised ValueError after receipt and before emitting HEADER. Exact failing branch not logged; do not assert delimiter, corruption or absence of metadata. The RPKM file was not requested. Job completed but ADMISSION pending_stop. Follow-up offline tests 48379927626 were in progress when reviewed.
+
+No verified WT/KO cell-to-preparation mapping, compatible matrix headers, cell-type/QC annotations or independent complete blocks. Published marker rules remain a candidate reconstruction, not validated classifications. Stop under the prespecified retry limit; do not retrieve more of this file or repeat metadata queries. Reopen only on concrete technical annotations and verified mapping. No expression outcomes, raw reads, personal data, spend, contact or publication. This does not refute cell-type specificity.
+
+Distinct next candidate: De Santis et al. (2017), GSE94888, an engineered isogenic FUS-P525L versus WT bulk motor-neuron contrast with public per-sample gene RPKMs. This cannot test neuron-type specificity, FUS loss of function or REST mediation. Kapeli GSE77702 is not selected: previously documented two control and two TDP-43 libraries in the Tanaka intake plan; no repetition of that earlier gate.
