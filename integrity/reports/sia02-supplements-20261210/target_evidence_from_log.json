@@ -1,0 +1,99 @@
+{
+  "run": 48523069762,
+  "job": 149070579516,
+  "executed_commit": "feec951ce6afcf681df84f00928f1350a4f26c38",
+  "artifact": {
+    "id": 16392204826,
+    "digest": "sha256:ce60d9cded4afb29e83cc7445deeefdced67cbdb28b7a9b5a8279772879e2e8d",
+    "expires": "2027-01-09T10:15:41Z"
+  },
+  "sources": {
+    "aly": {
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00401-023-02630-9/MediaObjects/401_2023_2630_MOESM2_ESM.xlsx",
+      "retrieved_utc": "2026-12-10T10:15:38.040029+00:00",
+      "http_status": 200,
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00401-023-02630-9/MediaObjects/401_2023_2630_MOESM2_ESM.xlsx",
+      "bytes": 3381691,
+      "sha256": "e62a5e1eef95393a31bb78413b49cc929d1d72e8629a3782b3f7398295285bbe",
+      "expected_hash_matches": true,
+      "sheet_names": [
+        "Cover page",
+        "RAW",
+        "Normalized",
+        "Zscores",
+        "Vulcano plot ",
+        "PM_hIPSCalignment",
+        "TDP43_synapticinteractors"
+      ],
+      "status": "target_rows_extracted_for_review"
+    },
+    "guise6": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926001/bin/media-6.xlsx",
+      "retrieved_utc": "2026-12-10T10:15:41.043471+00:00",
+      "status": "unresolved",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "guise7": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926001/bin/media-7.xlsx",
+      "retrieved_utc": "2026-12-10T10:15:41.151717+00:00",
+      "status": "unresolved",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 404: Not Found"
+    }
+  },
+  "aly_target_summary": [
+    {
+      "gene": "PFKP",
+      "accession": "Q01813",
+      "normalized_row": 3431,
+      "sals_raw_ratio": 1.0685986793837123,
+      "c9_raw_ratio": 1.0065623216760413,
+      "sals_median_corrected": 1.0288505883291084,
+      "c9_median_corrected": 1.016310421038774,
+      "sals_change_percent": 2.885058832910836,
+      "c9_change_percent": 1.6310421038773892,
+      "sals_volcano_row": 2498,
+      "sals_p": 0.344791,
+      "sals_q": 0.39111,
+      "c9_volcano_row": 2575,
+      "c9_p": 0.840938,
+      "c9_q": 0.865338
+    },
+    {
+      "gene": "STMN2",
+      "accession": "Q93045",
+      "normalized_row": 4747,
+      "sals_raw_ratio": 1.2084493041749502,
+      "c9_raw_ratio": 1.079224652087475,
+      "sals_median_corrected": 1.1634992645539757,
+      "c9_median_corrected": 1.0896764531500676,
+      "sals_change_percent": 16.34992645539757,
+      "c9_change_percent": 8.967645315006756,
+      "sals_volcano_row": 1588,
+      "sals_p": 0.066452,
+      "sals_q": 0.098275,
+      "c9_volcano_row": 2014,
+      "c9_p": 0.1736,
+      "c9_q": 0.228461
+    },
+    {
+      "gene": "UNC13A",
+      "accession": "Q9UPW8",
+      "normalized_row": 5270,
+      "sals_raw_ratio": 0.5325910783866209,
+      "c9_raw_ratio": 0.7005113752885995,
+      "sals_median_corrected": 0.5127805741374577,
+      "c9_median_corrected": 0.7072955101046805,
+      "sals_change_percent": -48.72194258625423,
+      "c9_change_percent": -29.27044898953195,
+      "sals_volcano_row": 5247,
+      "sals_p": 0.020024,
+      "sals_q": 0.040951,
+      "c9_volcano_row": 4992,
+      "c9_p": 0.060229,
+      "c9_q": 0.101823
+    }
+  ],
+  "scope": "Reduced evidence extracted from printed job report; not byte-identical to artifact. No individual donor data."
+}
