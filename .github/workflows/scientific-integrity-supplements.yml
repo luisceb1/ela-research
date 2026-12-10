@@ -1,0 +1,26 @@
+name: SIA-02 bounded supplement verification
+on:
+  push:
+    branches:
+      - research/scientific-integrity-pilot-20261210
+    paths:
+      - '.github/workflows/scientific-integrity-supplements.yml'
+permissions:
+  contents: read
+jobs:
+  supplement-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install openpyxl==3.1.5
+      - run: python3 integrity/scripts/check_supplements.py "${RUNNER_TEMP}/sia02-supplements"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sia02-supplement-target-evidence
+          path: ${{ runner.temp }}/sia02-supplements/report.json
+          retention-days: 30
+          if-no-files-found: error
