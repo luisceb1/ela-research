@@ -1,0 +1,55 @@
+{
+  "baseline": "955018ca56116a93b73b796e68a20cec1859108b",
+  "execution": "JavaScript on archived summary records",
+  "sources": {
+    "spiteri_aly": "81f90aae4ea9a2d324af0a9c98bebdb9bb8b401b",
+    "aly_corrected_evidence": "83cf346f8d81021814f2831f67f062f5f3d22d28",
+    "cross_study": "40b7be9f00710c91a454a7e59b50cf3f6ad477d1"
+  },
+  "spiteri": {
+    "rows": 15,
+    "domain_and_order_pass": 15,
+    "interval_p_agreement": 15,
+    "max_midpoint_error": 5.00000000069889e-7,
+    "nominal_p_below_05": 2,
+    "adjusted_p_below_05": 0,
+    "combined_minus_sum": {
+      "PFKP": 0,
+      "STMN2": 0,
+      "UNC13A": -0.000001000000000139778
+    }
+  },
+  "feneberg": {
+    "pfkp_fdr": [
+      0.44845,
+      0.937215,
+      0.747636,
+      0.478633
+    ],
+    "unc13a_fdr": [
+      0.844505,
+      0.897553,
+      0.884157,
+      null
+    ],
+    "estimable": 7,
+    "adjusted_p_below_05": 0
+  },
+  "aly": {
+    "rows": 6,
+    "domain_and_order_pass": 6,
+    "nominal_p_below_05": 1,
+    "adjusted_p_below_05": 1,
+    "magnitude_threshold_pass": 2,
+    "both_thresholds_pass": 1,
+    "donor_level_inference": false
+  },
+  "guise": {
+    "pfkp_percent": -68.06350095205977,
+    "negative_magnitude_cutoff_percent": -64.64466094067262,
+    "no_overt_inclusion_log2_from_rounded_percent": -1.4461480318188742,
+    "numeric_adjusted_p_verified": false
+  },
+  "full_bh_recalculated": false,
+  "model_refits": 0
+}
