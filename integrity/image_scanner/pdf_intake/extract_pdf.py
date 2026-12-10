@@ -23,7 +23,7 @@ MAX_DEPTH = 6
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
-def extract(source, output):
+def extract(source, output, selected_pages=None):
     source, output = Path(source), Path(output)
     if not source.is_file() or source.stat().st_size > MAX_PDF:
         raise ValueError("PDF size cap or invalid input")
@@ -49,7 +49,15 @@ def extract(source, output):
             if len(doc) > MAX_PAGES:
                 raise ValueError("Page cap")
             report["page_count"] = len(doc)
-            for i in range(len(doc)):
+            pages = list(range(1, len(doc)+1)) if selected_pages is None else list(selected_pages)
+            if (not pages or any(type(p) is not int or p<1 or p>len(doc) for p in pages)
+                    or len(set(pages))!=len(pages)):
+                raise ValueError("Invalid selected page roster")
+            pages.sort()
+            report["selected_pages"]=pages
+            report["excluded_pages"]=[p for p in range(1,len(doc)+1) if p not in pages]
+            report["page_scope_complete"]=not report["excluded_pages"]
+            for i in (p-1 for p in pages):
                 with closing(doc[i]) as page:
                     page_record = {"page":i+1, "bbox":list(page.get_bbox()),
                                    "rotation":page.get_rotation(), "image_occurrences":0,
@@ -110,7 +118,7 @@ def extract(source, output):
     except Exception as exc:
         report["error"]={"type":type(exc).__name__,"message":str(exc)}
     report["objects_visited"]=objects
-    report["coverage_limited"]=report["status"]!="completed" or any(x["status"]!="extracted" for x in report["occurrences"]) or any(p["depth_limited_forms"] for p in report["pages"])
+    report["coverage_limited"]=report["status"]!="completed" or not report.get("page_scope_complete",False) or any(x["status"]!="extracted" for x in report["occurrences"]) or any(p["depth_limited_forms"] for p in report["pages"])
     (output/"manifest.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     return report
 
@@ -118,8 +126,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf",type=Path)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--pages",type=int,nargs="+",help="Explicit one-based page roster")
     args=parser.parse_args()
-    r=extract(args.pdf,args.output)
+    r=extract(args.pdf,args.output,args.pages)
     print(json.dumps({"status":r["status"],"occurrences":len(r["occurrences"]),"resources":len(r["resources"]),"coverage_limited":r["coverage_limited"]}))
     return 0 if r["status"]=="completed" else 1
 

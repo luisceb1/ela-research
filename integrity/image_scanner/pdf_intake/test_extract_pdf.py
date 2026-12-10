@@ -44,6 +44,28 @@ class ExtractTests(unittest.TestCase):
             self.assertTrue(all((out/v["file"]).exists() for v in r["resources"].values()))
             self.assertFalse(r["coverage_limited"])
 
+    def test_selected_page_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"input.pdf";fixture(p)
+            r=extract(p,Path(d)/"selected",[2])
+            self.assertEqual(r["status"],"completed",r.get("error"))
+            self.assertEqual(r["selected_pages"],[2])
+            self.assertEqual(r["excluded_pages"],[1,3])
+            self.assertFalse(r["page_scope_complete"])
+            self.assertTrue(r["coverage_limited"])
+            self.assertEqual(len(r["occurrences"]),1)
+            self.assertEqual(r["occurrences"][0]["page"],2)
+            self.assertEqual(r["occurrences"][0]["bbox"],[120,164,200,228])
+
+    def test_invalid_page_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"input.pdf";fixture(p)
+            for i,pages in enumerate(([0],[4],[2,2],[])):
+                r=extract(p,Path(d)/f"bad{i}",pages)
+                self.assertEqual(r["status"],"incomplete")
+                self.assertTrue(r["coverage_limited"])
+                self.assertIn("Invalid selected page roster",r["error"]["message"])
+
     def test_output_not_overwritten(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"input.pdf";fixture(p)
