@@ -1,0 +1,10 @@
+from,to,relationship
+Z1,Z2,same_two_libraries_different_endpoint
+Z2,Z3,subset_of_expanded_measurement
+Z3,Z4,same_six_libraries_replayed
+Z3,Z5,one_control_replayed
+A1,A2,subset_of_expanded_measurement
+E1,E2,subset_of_cumulative_results
+E2,E3,subset_of_final_matrix
+E3,E4,conditional_reuse_of_counts
+I1,I2,same_35_cases
