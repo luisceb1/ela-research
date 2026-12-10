@@ -1,0 +1,28 @@
+name: SIA-05 BBBC007 RGB admission bridge
+on:
+  push:
+    branches:
+      - research/scientific-integrity-pilot-20261210
+    paths:
+      - '.github/workflows/scientific-integrity-bbbc-rgb.yml'
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install -r integrity/image_scanner/requirements.txt
+      - run: python integrity/image_scanner/bridge_rgb.py "${RUNNER_TEMP}/sia05-rgb"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sia05-bbbc007-rgb-results
+          path: ${{ runner.temp }}/sia05-rgb/report.json
+          retention-days: 30
