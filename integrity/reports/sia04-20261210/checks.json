@@ -1,0 +1,49 @@
+{
+  "baseline": "afa3d197da80f3f17e5affa5be4435417bc15615",
+  "execution": "JavaScript on pinned archived files; Student t density integrated by composite Simpson, 8192 panels; no model refit",
+  "tolerance": 1e-10,
+  "keuss": {
+    "contrast_rows": 9,
+    "t_max_abs_error": 1.5987211554602254e-14,
+    "p_max_abs_error": 1.615721445524798e-14,
+    "ci_endpoints": 18,
+    "ci_tail_max_abs_error": 1.4585554986012994e-14,
+    "holm_values": 4,
+    "holm_max_abs_error": 1.0164395367051604e-19,
+    "descriptive_groups": 9,
+    "descriptive_max_abs_error": 4.884981308350689e-15,
+    "observations": 89,
+    "unique_source_cell_addresses": 89,
+    "ratio": 0.5857728216688914,
+    "ratio_error": 4.440892098500626e-16,
+    "weights": [
+      0.6919061402801515,
+      0.06005932550655248,
+      0.24803453421329608
+    ],
+    "leave_one_block_positive": 3,
+    "leave_one_block_ci_includes_zero": 2
+  },
+  "ikegami": {
+    "n": 35,
+    "p": 0.07825,
+    "monte_carlo_se": 0.0008492757944272285,
+    "adjusted_minus_pooled": -0.25698212177943414,
+    "prediction_supported": false,
+    "permutations_rerun": false
+  },
+  "source_blobs": {
+    "primary_contrasts": "3ec15828cc6ab8d00326c466479ac4632321063e",
+    "raw_scale_contrasts": "29cfe4b49bf5f6bbf530ce15bd151c8f732b5f77",
+    "leave_one_batch_out": "38ea10b8904096afd09ea94b13a4d9a52682a3da",
+    "review_posthoc_ASO_Control": "395978e86ec44206e953ed7e0692d302e82451d3",
+    "observations": "48f8941b1fa1e2d1abdf8399429452fcd0bd31b7",
+    "batch_condition_summaries": "7bb9fb4ecdf3ec7208852065eda76b73ab77895c",
+    "review_block_recovery": "42248d48f974a4cf53fcc1bcc69c4d95d8991972",
+    "review_ratio_summary": "e4423da28f76cd0458e901d75f40f36805a3c06c",
+    "model_diagnostics": "827df0fa64a804e71f79262773da8a89a4d08aa0",
+    "ikegami_results": "a7f5145ee8bc699a1205e82f18d137977dd50052",
+    "keuss_plan": "847419b59e6604cf5a98908287f75007e258b456",
+    "ikegami_plan": "79ff4d68376cbbcf3809df3e55de1bc69c50806c"
+  }
+}
