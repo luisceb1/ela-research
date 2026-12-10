@@ -1,0 +1,6 @@
+claim_id,publication_key,accession,scope,relationship,source_locator
+C003,guise,PXD042799,in_sia01_corpus,contributing_study,reports/cross-study-proteomics-audit-20261126/REPORT.md
+C003,feneberg,PXD067060,in_sia01_corpus,contributing_study,reports/cross-study-proteomics-audit-20261126/REPORT.md
+C003,aly,PXD042617,in_sia01_corpus,contributing_study,reports/cross-study-proteomics-audit-20261126/SPITERI_ALY.md
+C003,chan,PXD062725,outside_frozen_sia01_corpus,contributing_study,reports/cross-study-proteomics-audit-20261126/REPORT.md
+C003,spiteri,PXD062542,outside_frozen_sia01_corpus,contributing_study,reports/cross-study-proteomics-audit-20261126/SPITERI_ALY.md
