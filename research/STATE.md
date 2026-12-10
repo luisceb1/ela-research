@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## Sinha NMD factorial design audit — 10 December 2026
+
+[GSE307054 metadata audit](../reports/sinha-nmd-design-20261210/REPORT.md) verified all 22 library labels and tested four candidate NMD regimens separately. The TDP-43 × NMD term is identical to batch × NMD in each source design, including after both batch-2 guide controls are added. Two libraries per arm with no verified independent preparation map. Excluded for the primary factorial contrast. No target-level outcomes examined. Zeng (#114), Dattilo and Zhu remain pending concrete inputs.
+
 ## Research close — 9 December 2026
 
 [Decision ledger](decisions/2026-12-09-evidence-triage.md). PRs #116, #117, #120 and #122 merged after successful offline checks. Four distinct contributions: [conditional UNC13A circular geometry and kinetic identifiability](../reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md); [Watanabe Fig. 4H descriptive contrast](../reports/rest-unc13a-fig4h-20261209/REPORT.md); [De Santis RNA contrast](../reports/fus-p525l-rpkm-20261209/REPORT.md) (REST 0.8388898252, UNC13A 1.0536926739 mutant/WT, predicted directions not met); and [conditional support robustness](../reports/emtab15433-thinning-20261209/REPORT.md) (at 50% retention, expected STMN2 passes approximately 8/8 versus UNC13A both-edge 0.146–0.378/8, not new biological data). The [Garone protein export audit](../reports/fus-p525l-protein-table-20261209/FINAL_COVERAGE.md) completed with no exact identifier matches for the three prespecified targets; no abundance inference. PRs #83, #115, #118, #119 closed without merge; branches preserved. PR #114 remains pending source input. No independent biological replication or mechanism established. No new acquisition scheduled or public findings catalogue change.

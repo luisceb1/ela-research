@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## NMD source decision — 10 December 2026
+
+[Sinha GSE307054](../reports/sinha-nmd-design-20261210/REPORT.md) cannot separate the target interaction from batch × NMD, even when both guide controls are included. Reopen only on corrected batch metadata or eligible additional units that break the alias. Keep [Zeng #114](https://github.com/luisceb1/ela-research/pull/114) pending the factorial accession or event-level matrix with unit and batch mapping. The Dattilo and Zhu temporal-source requirements below still apply.
+
 ## End-of-day priorities and stop rules — 9 December 2026
 
 See [decision ledger](decisions/2026-12-09-evidence-triage.md). Pending concrete data only: Zeng four-arm TDP-43/NMD accession and event-level unit map (#114); Dattilo matched temporal source values and Zhu supplementary data (recorded in integrated #116). No duplicate outreach. Watanabe, GSE94888 RNA, Garone exact-identifier coverage and E-MTAB-15433 conditional retention calculations are closed. No more Garone downloads, peptide sweeps or threshold changes. Pal, Schweingruber and localization gates closed pending concrete new inputs; #83 paused executor archived without launch. Preserve contrary observations alongside supportive evidence. Publication requires separate explicit clearance. No new paid or raw processing scheduled.
