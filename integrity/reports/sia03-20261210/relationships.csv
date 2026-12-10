@@ -1,0 +1,10 @@
+left,right,level,relationship,evidence_locator,limitation
+brown,ma,accession,confirmed_shared,GSE126543,Exact analyzed subset unresolved
+brown,ma,accession,confirmed_shared,GSE137810,Exact analyzed subset unresolved
+brown,ma,accession,confirmed_shared,GSE124439,Exact analyzed subset unresolved
+brown,ma,accession,confirmed_shared,GSE116622,Exact analyzed subset unresolved
+brown,ma,accession,confirmed_shared,GSE153960,Exact analyzed subset unresolved
+guise,feneberg,tissue_bank,different_documented_source,Miami Brain Endowment Bank versus Oxford Brain Bank,Donor overlap unknown and endpoints differ
+zeng,tanaka,model,different_documented_source,GSE252892 versus PRJDB19918,Different cortical versus motor neuron models; preparation independence unresolved
+tanaka_illumina,tanaka_nanopore,BioSample,confirmed_shared,9 of 9 Nanopore BioSamples present in Illumina,Same samples not independent cultures
+zeng_rnaseq,zeng_3endseq,assay,unknown_pairing,GSE252892 six libraries per assay,Exact sample pairing unresolved
