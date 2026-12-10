@@ -1,0 +1,15 @@
+# Real-image and publication admission ledger — 10 December 2026
+
+Purpose: prevent repeated access attempts and conflation of mechanical compatibility, coverage, scientific validation and manual review. This is a bounded decision register, not a literature search or an independent review.
+
+| Source | Evidence obtained | Disposition | Concrete reopening condition |
+|---|---|---|---|
+| BioFors | Frozen metadata roster, no original pixels | blocked | lawful original pixels, verified rights and bounded access |
+| BBBC007 | 32 microscopy fields, controlled transform results, v0.2 gate failed | closed as development evidence | new disjoint validation source, not retuning on this bank |
+| BBBC001 | Six fields, v0.4 gate failed | closed negative gate | new disjoint validation source |
+| Loft (Zenodo 5810203) | First original 16-bit TIFF hash verified, second timed out, zero comparisons | incomplete | separately authorized complete lawful input with fixed conversion and controls |
+| Feneberg 2025 | Selected pages 4–7, four chart resources, 20 proposals | closed scope-negative sentinel | no further chart-only acquisition |
+| Zeng 2025 Fig. 5c | Two native resources, exact-source extraction reproducible, both render diagnostics inconclusive | not admitted for forensic screening | exact source bytes for local human review of placements and discrepancy; independent real-blot performance and rights criteria |
+| Tanaka 2025 | PDF access unresolved | blocked | concrete lawful accessible source; no challenge bypass |
+
+Current stop rule: no automated repetition of blocked or completed acquisitions. No corpus-wide or cross-paper comparisons, no negative clearance, no publication of candidate allegations. v0.6 copy-move remains restricted synthetic performance. A future benchmark must distinguish controlled reuse from authentic annotated reuse, and count structural review and abstention separately from candidates. No spending, publication or merge. Return to scientific-integrity claim/source work if concrete new inputs arrive; no forced continuation of detector engineering.

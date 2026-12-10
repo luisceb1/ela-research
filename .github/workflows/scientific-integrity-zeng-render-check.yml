@@ -1,10 +1,6 @@
 name: SIA-05 exact Zeng render correspondence
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-zeng-render-check.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
