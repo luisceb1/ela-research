@@ -4,6 +4,10 @@
 
 See [decision ledger](decisions/2026-12-09-evidence-triage.md). Pending concrete data only: Zeng four-arm TDP-43/NMD accession and event-level unit map (#114); Dattilo matched temporal source values and Zhu supplementary data (recorded in integrated #116). No duplicate outreach. Watanabe, GSE94888 RNA, Garone exact-identifier coverage and E-MTAB-15433 conditional retention calculations are closed. No more Garone downloads, peptide sweeps or threshold changes. Pal, Schweingruber and localization gates closed pending concrete new inputs; #83 paused executor archived without launch. Preserve contrary observations alongside supportive evidence. Publication requires separate explicit clearance. No new paid or raw processing scheduled.
 
+## UNC13A history contrast — prospective intake
+
+Use the [study brief](plans/2026-12-10-unc13a-history-contrast.md) to classify any Dattilo or Zhu material that arrives. A recovery-only table enables descriptive persistence review if its preparation map and assay metadata are complete. A history analysis requires the matched never-depleted arm at the fixed 24-hour checkpoint, current TDP-43 measurements and independent development and validation units. Establish assay equivalence tolerances and the minimum meaningful predictive gain before RNA outcomes are reviewed.
+
 ## E-MTAB-15433 complete — 8 December 2026
 
 Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes recovery and launch tasks below; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
