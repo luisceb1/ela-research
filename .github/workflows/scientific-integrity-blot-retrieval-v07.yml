@@ -1,10 +1,6 @@
 name: SIA-05 v0.7 synthetic blot structural retrieval
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-blot-retrieval-v07.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

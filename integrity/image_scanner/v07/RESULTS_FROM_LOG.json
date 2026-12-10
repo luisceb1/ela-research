@@ -1,0 +1,125 @@
+{
+  "run": 48585307960,
+  "job": 149289965375,
+  "executed_commit": "772857d95144b15baa3b8bd56695eb9c61bc263e",
+  "summary": {
+    "baseline_positive_queue": 39,
+    "combined_positive_queue": 96,
+    "gate": true,
+    "groups": {
+      "blank": {
+        "combined_queue": 0,
+        "n": 2,
+        "v04_candidates": 0,
+        "v04_queue": 0,
+        "v07_abstain": 2,
+        "v07_review": 0
+      },
+      "changed_strength": {
+        "combined_queue": 0,
+        "n": 12,
+        "v04_candidates": 0,
+        "v04_queue": 0,
+        "v07_abstain": 0,
+        "v07_review": 0
+      },
+      "distinct_layout": {
+        "combined_queue": 0,
+        "n": 66,
+        "v04_candidates": 0,
+        "v04_queue": 0,
+        "v07_abstain": 0,
+        "v07_review": 0
+      },
+      "exact": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 12,
+        "v04_queue": 12,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "flip": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 9,
+        "v04_queue": 9,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "intensity": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 1,
+        "v04_queue": 1,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "jpeg50": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 0,
+        "v04_queue": 0,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "jpeg70": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 0,
+        "v04_queue": 0,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "resize": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 6,
+        "v04_queue": 6,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "resize_flip_jpeg": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 0,
+        "v04_queue": 2,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "rotation": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 9,
+        "v04_queue": 9,
+        "v07_abstain": 0,
+        "v07_review": 12
+      },
+      "shared_layout": {
+        "combined_queue": 12,
+        "n": 12,
+        "v04_candidates": 0,
+        "v04_queue": 0,
+        "v07_abstain": 0,
+        "v07_review": 12
+      }
+    },
+    "illegal_candidate_outputs": 0,
+    "negative_cases": 92,
+    "positive_cases": 96,
+    "real_images_screened": 0,
+    "seed": 20270310,
+    "status": "completed",
+    "versions": {
+      "numpy": "2.2.6",
+      "opencv": "4.12.0",
+      "pillow": "12.0.0",
+      "python": "3.12.16"
+    }
+  },
+  "hashes": {
+    "summary": "f8ed2dabd80845632c2154a32b6e7ae4759f0ab66e822012643a88d5fdf8aa49",
+    "pairs": "b6672bbf7d5d26765bb8cee132d58efe2b3c11bef78703b6b7a36fea03f5ac73"
+  },
+  "scope": "log reconstruction; artifacts not independently rehashed"
+}
