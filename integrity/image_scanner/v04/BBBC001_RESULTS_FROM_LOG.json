@@ -1,0 +1,1707 @@
+{
+  "run": 48539236536,
+  "job": 149126673351,
+  "executed_commit": "fb8225b15cf83b7b0a0cace90f490f9bcb8bf11c",
+  "summary": {
+    "archive_bytes": 854168,
+    "archive_sha256": "d6d4ad4743dc8dfdec23d6c769cbbfe495563221e37353f272617838bfddcd48",
+    "attribution": "BBBC001v1; Carpenter et al. 2006; Broad Bioimage Benchmark Collection; David Root and Anne Carpenter",
+    "final_url": "https://data.broadinstitute.org/bbbc/BBBC001/BBBC001_v1_images_tif.zip",
+    "gate": false,
+    "http_status": 200,
+    "license": "CC BY-NC-SA 3.0",
+    "scores": {
+      "v01": {
+        "crop": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "crop_flip": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "distinct_file_proxy": {
+          "abstain": 0,
+          "candidate": 0,
+          "n": 15,
+          "no_candidate": 15,
+          "structural_review": 0
+        },
+        "exact": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "flip": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "intensity": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "jpeg50": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "jpeg70": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "resize": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "resize_flip_jpeg": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "rotation": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        }
+      },
+      "v02": {
+        "crop": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "crop_flip": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "distinct_file_proxy": {
+          "abstain": 0,
+          "candidate": 0,
+          "n": 15,
+          "no_candidate": 15,
+          "structural_review": 0
+        },
+        "exact": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "flip": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "intensity": {
+          "abstain": 4,
+          "candidate": 2,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "jpeg50": {
+          "abstain": 4,
+          "candidate": 1,
+          "n": 6,
+          "no_candidate": 1,
+          "structural_review": 0
+        },
+        "jpeg70": {
+          "abstain": 4,
+          "candidate": 1,
+          "n": 6,
+          "no_candidate": 1,
+          "structural_review": 0
+        },
+        "resize": {
+          "abstain": 4,
+          "candidate": 2,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "resize_flip_jpeg": {
+          "abstain": 4,
+          "candidate": 2,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "rotation": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        }
+      },
+      "v04": {
+        "crop": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "crop_flip": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "distinct_file_proxy": {
+          "abstain": 0,
+          "candidate": 0,
+          "n": 15,
+          "no_candidate": 15,
+          "structural_review": 0
+        },
+        "exact": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "flip": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        },
+        "intensity": {
+          "abstain": 0,
+          "candidate": 2,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 4
+        },
+        "jpeg50": {
+          "abstain": 0,
+          "candidate": 1,
+          "n": 6,
+          "no_candidate": 1,
+          "structural_review": 4
+        },
+        "jpeg70": {
+          "abstain": 0,
+          "candidate": 1,
+          "n": 6,
+          "no_candidate": 1,
+          "structural_review": 4
+        },
+        "resize": {
+          "abstain": 0,
+          "candidate": 2,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 4
+        },
+        "resize_flip_jpeg": {
+          "abstain": 0,
+          "candidate": 2,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 4
+        },
+        "rotation": {
+          "abstain": 0,
+          "candidate": 6,
+          "n": 6,
+          "no_candidate": 0,
+          "structural_review": 0
+        }
+      }
+    },
+    "sources": {
+      "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif": {
+        "bytes": 250032,
+        "frames": 1,
+        "mode": "L",
+        "sha256": "f71cd6ae30ba4f162671a420055dd71eec6be8cd011475fae930930cccbcf578",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif": {
+        "bytes": 249988,
+        "frames": 1,
+        "mode": "L",
+        "sha256": "f4201216eaf409affd97b54d8868da38d127f8f7d50dba3164902df6b9ad028f",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif": {
+        "bytes": 252830,
+        "frames": 1,
+        "mode": "L",
+        "sha256": "486ab75b9dbdfd25a8bc532d0a86c37b6d541ffc0946237c4516e500aafdaf61",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif": {
+        "bytes": 250564,
+        "frames": 1,
+        "mode": "L",
+        "sha256": "34541a532e5a89d1cefba57ef2764a73a6bb80d3905f785a0f1305b6e9156799",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif": {
+        "bytes": 253828,
+        "frames": 1,
+        "mode": "L",
+        "sha256": "40f8a1e2520f1547bfbd6df52f393c7c087c0b514b2dc54df81df74a131192af",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif": {
+        "bytes": 248198,
+        "frames": 1,
+        "mode": "L",
+        "sha256": "9d4ee2b2e2fb10d04be69d0469df712721fc866bc78874138e5ba0ff8e77b9fd",
+        "size": [
+          512,
+          512
+        ]
+      }
+    },
+    "status": "completed",
+    "url": "https://data.broadinstitute.org/bbbc/BBBC001/BBBC001_v1_images_tif.zip",
+    "versions": {
+      "numpy": "2.2.6",
+      "opencv": "4.12.0",
+      "pillow": "12.0.0",
+      "python": "3.14.4"
+    }
+  },
+  "pairs": [
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "exact",
+      "group": "exact",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "jpeg70",
+      "group": "jpeg70",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "jpeg50",
+      "group": "jpeg50",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "resize",
+      "group": "resize",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "flip",
+      "group": "flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "rotation",
+      "group": "rotation",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "intensity",
+      "group": "intensity",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "crop",
+      "group": "crop",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "crop_flip",
+      "group": "crop_flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "resize_flip_jpeg",
+      "group": "resize_flip_jpeg",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "exact",
+      "group": "exact",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "jpeg70",
+      "group": "jpeg70",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "jpeg50",
+      "group": "jpeg50",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "resize",
+      "group": "resize",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "flip",
+      "group": "flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "rotation",
+      "group": "rotation",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "intensity",
+      "group": "intensity",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "crop",
+      "group": "crop",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "crop_flip",
+      "group": "crop_flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "resize_flip_jpeg",
+      "group": "resize_flip_jpeg",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "exact",
+      "group": "exact",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "jpeg70",
+      "group": "jpeg70",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "residual_rejected"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "residual_rejected"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "jpeg50",
+      "group": "jpeg50",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "residual_rejected"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "residual_rejected"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "resize",
+      "group": "resize",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "flip",
+      "group": "flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "rotation",
+      "group": "rotation",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "intensity",
+      "group": "intensity",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "crop",
+      "group": "crop",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "crop_flip",
+      "group": "crop_flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "resize_flip_jpeg",
+      "group": "resize_flip_jpeg",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "exact",
+      "group": "exact",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "jpeg70",
+      "group": "jpeg70",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "jpeg50",
+      "group": "jpeg50",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "resize",
+      "group": "resize",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "flip",
+      "group": "flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "rotation",
+      "group": "rotation",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "intensity",
+      "group": "intensity",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "crop",
+      "group": "crop",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "crop_flip",
+      "group": "crop_flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "resize_flip_jpeg",
+      "group": "resize_flip_jpeg",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "exact",
+      "group": "exact",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "jpeg70",
+      "group": "jpeg70",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "jpeg50",
+      "group": "jpeg50",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "resize",
+      "group": "resize",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "flip",
+      "group": "flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "rotation",
+      "group": "rotation",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "intensity",
+      "group": "intensity",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "crop",
+      "group": "crop",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "crop_flip",
+      "group": "crop_flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "resize_flip_jpeg",
+      "group": "resize_flip_jpeg",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "exact",
+      "group": "exact",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "exact_bytes"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "jpeg70",
+      "group": "jpeg70",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "jpeg50",
+      "group": "jpeg50",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "resize",
+      "group": "resize",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "flip",
+      "group": "flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "rotation",
+      "group": "rotation",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "global_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "global_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "intensity",
+      "group": "intensity",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "crop",
+      "group": "crop",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "crop_flip",
+      "group": "crop_flip",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "crop"
+      },
+      "v02": {
+        "status": "candidate",
+        "method": "crop_verified"
+      },
+      "v04": {
+        "status": "candidate",
+        "method": "crop_verified"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "b": "resize_flip_jpeg",
+      "group": "resize_flip_jpeg",
+      "expected": true,
+      "v01": {
+        "status": "candidate",
+        "method": "global"
+      },
+      "v02": {
+        "status": "abstain",
+        "method": "residual_low_information"
+      },
+      "v04": {
+        "status": "structural_review",
+        "method": "unverified_structure"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f00d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f01d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f02d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f03d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    },
+    {
+      "a": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f04d0.tif",
+      "b": "human_ht29_colon_cancer_1_images/AS_09125_050118150001_A03f05d0.tif",
+      "group": "distinct_file_proxy",
+      "expected": false,
+      "v01": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v02": {
+        "status": "no_candidate",
+        "method": "none"
+      },
+      "v04": {
+        "status": "no_candidate",
+        "method": "none"
+      }
+    }
+  ],
+  "totals": {
+    "v01": {
+      "positive": {
+        "candidate": 60
+      },
+      "proxy": {
+        "no_candidate": 15
+      }
+    },
+    "v02": {
+      "positive": {
+        "candidate": 38,
+        "abstain": 20,
+        "no_candidate": 2
+      },
+      "proxy": {
+        "no_candidate": 15
+      }
+    },
+    "v04": {
+      "positive": {
+        "candidate": 38,
+        "structural_review": 20,
+        "no_candidate": 2
+      },
+      "proxy": {
+        "no_candidate": 15
+      }
+    }
+  },
+  "report_sha256": "78ddb90dc0cc6d6e9f26f02541bacc55e07b3eecc43e50899ddaeb9adb79f8bf",
+  "scope": "job log reconstruction; not byte-identical report"
+}
