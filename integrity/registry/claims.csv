@@ -1,0 +1,9 @@
+id,claim,publication_ids,project_source,seed_status,limitation
+C001,STMN2 cryptic support increases after TDP-43 depletion in GSE252892,zeng,reports/integrated-evidence-audit-20261126/REPORT.md,documented_technical_reproduction,Same original biological material
+C002,UNC13A low local support does not establish biological absence,zeng;tanaka,reports/integrated-evidence-audit-20261126/REPORT.md,documented_insufficient_support,Independent units unresolved
+C003,PFKP direction is not uniformly negative across inspected contexts,guise;feneberg;aly,reports/cross-study-proteomics-audit-20261126/REPORT.md,documented_mixed_evidence,Non-equivalent endpoints and additional studies outside pilot
+C004,Published Keuss Figure 4d significance band not reproduced under project assumptions,keuss,reports/k26-conditional-replay-20261111/REPORT.md,documented_partial_reproduction,Nesting unresolved
+C005,GSE304550 UNC13A direction differs under non-equivalent measures,alessandrini,reports/gse304550-factorial-20261126/REPORT.md,documented_discrepancy,Not formal contradiction
+C006,Ikegami fixed prediction not met,ikegami,reports/integrated-evidence-audit-20261126/REPORT.md,documented_failed_prediction,Same cohort and exploratory estimate
+C007,Brown correction clarifies cell line identity,brown,reports/integrated-evidence-audit-20261126/REPORT.md,documented_correction,Impact on downstream claims pending
+C008,Aly pooled statistics do not establish donor level significance,aly,reports/cross-study-proteomics-audit-20261126/SPITERI_ALY.md,documented_unit_limit,No independent donor inference
