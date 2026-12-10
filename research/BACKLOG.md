@@ -42,6 +42,10 @@ A1/C1 is closed with partial UNC13A and positive STMN2 support. [Closure and pro
 
 Only actionable or explicitly conditional work belongs here. [STATE](STATE.md) gives current evidence; [history](history/README.md) preserves earlier instructions, which authorize no executions.
 
+## Brown UPF1 factorial — design decision pending
+
+The [public source audit](../reports/brown-upf1-factorial-source-20261210/REPORT.md) verifies four libraries per arm and 166.27 GB of compressed reads. The [bounded technical-prefix screen](../reports/brown-upf1-factorial-source-20261210/TECHNICAL_PREFIX_PLAN.md) uses one fixed library per arm to check local detectability. Replicate-level estimates of the interaction require a verified map of biological differentiations and preparation batches. The released group summaries and gene counts do not substitute for per-library junction measurements.
+
 ## PFKP context audit closed — 27 November 2026
 
 [Closure and component audits](../reports/pfkp-context-audit-20261127/REPORT.md) document donor-coverage failure, new RNA/protein observations and unresolved context differences. No more PFKP source screens or re-fits scheduled. Revisit only with genuinely discriminating compatible donor-level cell-specific RNA/protein data, a corrected Krach full cohort, or the complete MAXOMOD human RNA contrasts. UNC13A is the next priority, conditional on qualifying independent source data or author/data-access clarification; no automatic reopening of closed tasks.
