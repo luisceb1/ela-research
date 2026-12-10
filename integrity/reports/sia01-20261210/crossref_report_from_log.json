@@ -1,0 +1,350 @@
+{
+  "scope": "Crossref only; manual publisher and PubMed review pending",
+  "scientific_clearance": false,
+  "retrievals": [
+    {
+      "doi": "10.1038/s41586-022-04436-3",
+      "url": "https://api.crossref.org/works/10.1038/s41586-022-04436-3",
+      "retrieved_utc": "2026-12-10T09:44:01.541171+00:00",
+      "http_status": 200,
+      "file": "01.json",
+      "sha256": "5e8aa699314412ecc8bb616911dbf72674ee9a86fbec7f34b93fb5f4ad4e4766"
+    },
+    {
+      "doi": "10.1038/s41586-022-04424-7",
+      "url": "https://api.crossref.org/works/10.1038/s41586-022-04424-7",
+      "retrieved_utc": "2026-12-10T09:44:02.933699+00:00",
+      "http_status": 200,
+      "file": "02.json",
+      "sha256": "b576aab8c28bdeb8ccca3f3e18ca41b59ddd9b3153bfe163127d857468ebc14e"
+    },
+    {
+      "doi": "10.1016/j.celrep.2023.113636",
+      "url": "https://api.crossref.org/works/10.1016/j.celrep.2023.113636",
+      "retrieved_utc": "2026-12-10T09:44:04.247841+00:00",
+      "http_status": 200,
+      "file": "03.json",
+      "sha256": "85f76cbe47f5808bc1df29feda14bcf159ea5513c219c507184d13b6fc411dbd"
+    },
+    {
+      "doi": "10.1007/s00401-023-02611-y",
+      "url": "https://api.crossref.org/works/10.1007/s00401-023-02611-y",
+      "retrieved_utc": "2026-12-10T09:44:05.571862+00:00",
+      "http_status": 200,
+      "file": "04.json",
+      "sha256": "6ce2e70cbb5d3d15d53efbf3a3fc134f0858c84882c6d9f3a3034d141f649974"
+    },
+    {
+      "doi": "10.1038/s41593-025-02049-3",
+      "url": "https://api.crossref.org/works/10.1038/s41593-025-02049-3",
+      "retrieved_utc": "2026-12-10T09:44:06.896469+00:00",
+      "http_status": 200,
+      "file": "05.json",
+      "sha256": "87927b2b2b3e1f662c9aa467ea39895a2b44fbfc46314eec497e502e0254e2ab"
+    },
+    {
+      "doi": "10.1038/s42003-025-08463-4",
+      "url": "https://api.crossref.org/works/10.1038/s42003-025-08463-4",
+      "retrieved_utc": "2026-12-10T09:44:08.230720+00:00",
+      "http_status": 200,
+      "file": "06.json",
+      "sha256": "139e3be5e261264f8573969eab42605c514e0d80297ffd767c97a300c8b5c2cf"
+    },
+    {
+      "doi": "10.1186/s40478-025-02084-y",
+      "url": "https://api.crossref.org/works/10.1186/s40478-025-02084-y",
+      "retrieved_utc": "2026-12-10T09:44:09.548381+00:00",
+      "http_status": 200,
+      "file": "07.json",
+      "sha256": "f57ae3f7b5b96291931e1b60ee8680321a4df1cd4f93542abbb8020e3b5b6292"
+    },
+    {
+      "doi": "10.1038/s41586-026-11256-2",
+      "url": "https://api.crossref.org/works/10.1038/s41586-026-11256-2",
+      "retrieved_utc": "2026-12-10T09:44:10.847082+00:00",
+      "http_status": 200,
+      "file": "08.json",
+      "sha256": "10f6a6213cd2b11d0384ef439939af6ae1fa98548e63a1913a7b40698d32dea1"
+    },
+    {
+      "doi": "10.1016/j.neuron.2025.11.001",
+      "url": "https://api.crossref.org/works/10.1016/j.neuron.2025.11.001",
+      "retrieved_utc": "2026-12-10T09:44:12.122192+00:00",
+      "http_status": 200,
+      "file": "09.json",
+      "sha256": "d054b17dff8f4fce0b094c7098037dfcf45329748bd427b7f70fc19421bd470e"
+    },
+    {
+      "doi": "10.1186/s40478-026-02400-0",
+      "url": "https://api.crossref.org/works/10.1186/s40478-026-02400-0",
+      "retrieved_utc": "2026-12-10T09:44:13.493274+00:00",
+      "http_status": 200,
+      "file": "10.json",
+      "sha256": "379593b00457e2efc1f209767cfe66bb74051440b05407bb8316d8ca74800d63"
+    },
+    {
+      "doi": "10.1038/s41586-024-07577-9",
+      "url": "https://api.crossref.org/works/10.1038/s41586-024-07577-9",
+      "retrieved_utc": "2026-12-10T09:44:14.769704+00:00",
+      "http_status": 200,
+      "file": "11.json",
+      "sha256": "a1118c16e2c2c75d2de031ba8427a62e732943d4348ca610a74a522b5fb15946"
+    },
+    {
+      "doi": "10.1007/s00401-023-02630-9",
+      "url": "https://api.crossref.org/works/10.1007/s00401-023-02630-9",
+      "retrieved_utc": "2026-12-10T09:44:16.107814+00:00",
+      "http_status": 200,
+      "file": "12.json",
+      "sha256": "a65c719ee55a53d774e6e39224b7e0030812b1bf61f9c3f8eb106e4c9badc2df"
+    }
+  ],
+  "publications": [
+    {
+      "id": "brown",
+      "doi": "10.1038/s41586-022-04436-3",
+      "identity_matches": true,
+      "title": [
+        "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            2,
+            23
+          ]
+        ]
+      },
+      "updated_by": [
+        {
+          "DOI": "10.1038/s41586-024-07577-9",
+          "type": "correction",
+          "label": "Correction",
+          "source": "publisher",
+          "updated": {
+            "date-parts": [
+              [
+                2024,
+                6,
+                18
+              ]
+            ],
+            "date-time": "2024-06-18T00:00:00Z",
+            "timestamp": 1718668800000
+          }
+        }
+      ],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "ma",
+      "doi": "10.1038/s41586-022-04424-7",
+      "identity_matches": true,
+      "title": [
+        "TDP-43 represses cryptic exon inclusion in the FTD–ALS gene UNC13A"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            2,
+            23
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "guise",
+      "doi": "10.1016/j.celrep.2023.113636",
+      "identity_matches": true,
+      "title": [
+        "TDP-43-stratified single-cell proteomics of postmortem human spinal motor neurons reveals protein dynamics in amyotrophic lateral sclerosis"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            1
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "aly",
+      "doi": "10.1007/s00401-023-02611-y",
+      "identity_matches": true,
+      "title": [
+        "Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            7,
+            24
+          ]
+        ]
+      },
+      "updated_by": [
+        {
+          "DOI": "10.1007/s00401-023-02630-9",
+          "type": "correction",
+          "label": "Correction",
+          "source": "publisher",
+          "updated": {
+            "date-parts": [
+              [
+                2023,
+                9,
+                12
+              ]
+            ],
+            "date-time": "2023-09-12T00:00:00Z",
+            "timestamp": 1694476800000
+          }
+        }
+      ],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "zeng",
+      "doi": "10.1038/s41593-025-02049-3",
+      "identity_matches": true,
+      "title": [
+        "TDP-43 nuclear loss in FTD/ALS causes widespread alternative polyadenylation changes"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            21
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "tanaka",
+      "doi": "10.1038/s42003-025-08463-4",
+      "identity_matches": true,
+      "title": [
+        "Long-read RNA sequencing unveils a novel cryptic exon in MNAT1 along with its full-length transcript structure in TDP-43 proteinopathy"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            16
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "feneberg",
+      "doi": "10.1186/s40478-025-02084-y",
+      "identity_matches": true,
+      "title": [
+        "TDP-43 pathology is associated with divergent protein profiles in ALS brain and spinal cord"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            8,
+            18
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "keuss",
+      "doi": "10.1038/s41586-026-11256-2",
+      "identity_matches": true,
+      "title": [
+        "UNC13A splice correction rescues synaptic dysfunction induced by TDP-43 loss"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            11
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "alessandrini",
+      "doi": "10.1016/j.neuron.2025.11.001",
+      "identity_matches": true,
+      "title": [
+        "TDP-43 dysfunction compromises UPF1-dependent mRNA metabolism in ALS"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            2
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    },
+    {
+      "id": "ikegami",
+      "doi": "10.1186/s40478-026-02400-0",
+      "identity_matches": true,
+      "title": [
+        "TDP-43-related cryptic splicing reflects pathological heterogeneity in amyotrophic lateral sclerosis"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            8,
+            8
+          ]
+        ]
+      },
+      "updated_by": [],
+      "update_to": [],
+      "status": "manual_review_required"
+    }
+  ],
+  "positive_controls": [
+    {
+      "publication_id": "brown",
+      "notice_doi": "10.1038/s41586-024-07577-9",
+      "status": "metadata_link_detected"
+    },
+    {
+      "publication_id": "aly",
+      "notice_doi": "10.1007/s00401-023-02630-9",
+      "status": "metadata_link_detected"
+    }
+  ]
+}
