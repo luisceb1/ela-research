@@ -23,7 +23,7 @@ Before execution require the exact paired inputs, complete size/MD5/SHA-256 iden
 4. Apply exactly the same raw pair mask to eligible query groups of the corresponding full-depth alignment, then use the unchanged counter. Do not substitute independent Bernoulli draws on aggregate counts.
 5. Report reduced-pipeline count minus masked-full-alignment count for STMN2 canonical/cryptic and UNC13A canonical/left/right, separately by library and seed. Also record each event's threshold classification and all declared QC fields.
 
-Raw pairs and post-alignment eligible groups are different units. Identical masks, traceable name handling and a full-depth baseline distinguish this comparison from the existing binomial calculation. The downsampler, baseline-mask integration and full executor still need implementation/review after admission; this protocol is not an end-to-end runnable pipeline.
+Raw pairs and post-alignment eligible groups are different units. Identical masks, traceable name handling and a full-depth baseline distinguish this comparison from the existing binomial calculation. The pair sampler, baseline-mask adapter and count comparator are implemented in [depth_pair_mask.py](../../scripts/depth_pair_mask.py), with [component instructions](SOFTWARE.md). The resource-bounded fastp/HISAT2 executor, input admission and real-data run remain pending; this is not yet an end-to-end runnable pilot.
 
 ## Interpretation and stop
 
@@ -35,4 +35,4 @@ If a complete, verified run reproduces full-depth baselines and no pipeline disc
 
 ## Execution status
 
-Protocol defined; acquisition, runtime, disk, executable versions/hashes and compute ceiling unresolved. No raw-data execution scheduled. Existing aggregate probabilities remain mathematical results. The [scientific decision](REPORT.md) explains why this optional pilot must not displace a collaborator-enabled biological study.
+Protocol and offline mask/count/compare components defined; 26 synthetic controls pass, including original-counter integration on generated BAM fixtures. The fixtures were not aligned from FASTQ and are not biological measurements. Acquisition, full executor, runtime, disk, executable versions/hashes and compute ceiling remain unresolved. No raw-data execution scheduled. Existing aggregate probabilities remain mathematical results. The [scientific decision](REPORT.md) explains why this optional pilot must not displace a collaborator-enabled biological study.
