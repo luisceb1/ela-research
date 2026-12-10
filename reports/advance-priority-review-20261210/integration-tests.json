@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "python": "3.12.16",
+  "patterns": {
+    "test_depth_pair_mask.py": 26,
+    "test_depth_pipeline.py": 13
+  },
+  "discovered": 39,
+  "run": 39,
+  "executed": 39,
+  "passed": 39,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "expected_failures": [],
+  "unexpected_successes": [],
+  "missing_patterns": [],
+  "fail_on_skip": true
+}

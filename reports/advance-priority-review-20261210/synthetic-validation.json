@@ -1,0 +1,452 @@
+{
+  "scope": "Artificial software control, not experimental or human reference sequence",
+  "generator_sha256": "e63bfd21a29bf656299700507c1750b3bee4ea220fac3d5312b61fa2bb9d3cd8",
+  "plan_sha256": "c2fc5cc366a9245e171cb34c0d3fb31d5d613e499833a077744354d7bef9884b",
+  "negative_plan_sha256": "85abfc09d4e5172831b52dd6c00bb660cf4e383f64388f215870944efc4d609c",
+  "baseline": {
+    "counts": {
+      "UNC13A": {
+        "canonical": 60,
+        "cryptic_left": 60,
+        "cryptic_right": 60
+      },
+      "STMN2": {
+        "canonical": 60,
+        "cryptic": 60
+      }
+    },
+    "qc": {
+      "sam_records": 600,
+      "alignment_groups": 300,
+      "eligible_groups": 300,
+      "marked_duplicate_records": 0,
+      "rejected_groups": 0
+    },
+    "unit": "contiguous paired query group/event/library; anchor 15"
+  },
+  "result": {
+    "schema": "ela-depth-pipeline-result-v1",
+    "mode": "synthetic",
+    "plan_sha256": "c2fc5cc366a9245e171cb34c0d3fb31d5d613e499833a077744354d7bef9884b",
+    "library": "synthetic_only",
+    "comparisons": [
+      {
+        "schema": "ela-depth-comparison-v1",
+        "library": "synthetic_only",
+        "mask_receipt_sha256": "430215fca8dd81123475e02b0fecfa5e16ba0c6ef0117ef25c33e46170aa5b88",
+        "events": [
+          {
+            "gene": "STMN2",
+            "event": "canonical",
+            "masked_full": 31,
+            "reduced_pipeline": 31,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "STMN2",
+            "event": "cryptic",
+            "masked_full": 28,
+            "reduced_pipeline": 28,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "canonical",
+            "masked_full": 28,
+            "reduced_pipeline": 28,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_left",
+            "masked_full": 28,
+            "reduced_pipeline": 28,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_right",
+            "masked_full": 22,
+            "reduced_pipeline": 22,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          }
+        ],
+        "status": "exact_event_agreement",
+        "interpretation": "Technical comparison only; canonical thresholds are coverage diagnostics, not cryptic detections",
+        "seed": 101
+      },
+      {
+        "schema": "ela-depth-comparison-v1",
+        "library": "synthetic_only",
+        "mask_receipt_sha256": "36deb702c04afabfb2f432582f03f55d8a5a5e2f4e581d0bcae206d6f7b2f4a0",
+        "events": [
+          {
+            "gene": "STMN2",
+            "event": "canonical",
+            "masked_full": 34,
+            "reduced_pipeline": 34,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "STMN2",
+            "event": "cryptic",
+            "masked_full": 31,
+            "reduced_pipeline": 31,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "canonical",
+            "masked_full": 23,
+            "reduced_pipeline": 23,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_left",
+            "masked_full": 31,
+            "reduced_pipeline": 31,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_right",
+            "masked_full": 28,
+            "reduced_pipeline": 28,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          }
+        ],
+        "status": "exact_event_agreement",
+        "interpretation": "Technical comparison only; canonical thresholds are coverage diagnostics, not cryptic detections",
+        "seed": 102
+      },
+      {
+        "schema": "ela-depth-comparison-v1",
+        "library": "synthetic_only",
+        "mask_receipt_sha256": "92d55ea3f6e68b52bdf9aba03491cef7a7e14d218ba577324ee3f3da808ad742",
+        "events": [
+          {
+            "gene": "STMN2",
+            "event": "canonical",
+            "masked_full": 30,
+            "reduced_pipeline": 30,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "STMN2",
+            "event": "cryptic",
+            "masked_full": 28,
+            "reduced_pipeline": 28,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "canonical",
+            "masked_full": 25,
+            "reduced_pipeline": 25,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_left",
+            "masked_full": 30,
+            "reduced_pipeline": 30,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_right",
+            "masked_full": 34,
+            "reduced_pipeline": 34,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          }
+        ],
+        "status": "exact_event_agreement",
+        "interpretation": "Technical comparison only; canonical thresholds are coverage diagnostics, not cryptic detections",
+        "seed": 103
+      },
+      {
+        "schema": "ela-depth-comparison-v1",
+        "library": "synthetic_only",
+        "mask_receipt_sha256": "69aecbd20fff10d97a5185ed42a33042c885479a62b15f74f96a4de5f3bbed84",
+        "events": [
+          {
+            "gene": "STMN2",
+            "event": "canonical",
+            "masked_full": 29,
+            "reduced_pipeline": 29,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "STMN2",
+            "event": "cryptic",
+            "masked_full": 31,
+            "reduced_pipeline": 31,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "canonical",
+            "masked_full": 35,
+            "reduced_pipeline": 35,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_left",
+            "masked_full": 31,
+            "reduced_pipeline": 31,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_right",
+            "masked_full": 24,
+            "reduced_pipeline": 24,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          }
+        ],
+        "status": "exact_event_agreement",
+        "interpretation": "Technical comparison only; canonical thresholds are coverage diagnostics, not cryptic detections",
+        "seed": 104
+      },
+      {
+        "schema": "ela-depth-comparison-v1",
+        "library": "synthetic_only",
+        "mask_receipt_sha256": "271637d08060bcbfea5764cdd32b42e6ca8021a5b223b7708626c29a6de930a5",
+        "events": [
+          {
+            "gene": "STMN2",
+            "event": "canonical",
+            "masked_full": 32,
+            "reduced_pipeline": 32,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "STMN2",
+            "event": "cryptic",
+            "masked_full": 26,
+            "reduced_pipeline": 26,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "canonical",
+            "masked_full": 35,
+            "reduced_pipeline": 35,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_left",
+            "masked_full": 30,
+            "reduced_pipeline": 30,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          },
+          {
+            "gene": "UNC13A",
+            "event": "cryptic_right",
+            "masked_full": 32,
+            "reduced_pipeline": 32,
+            "reduced_minus_masked_full": 0,
+            "masked_full_at_least_20": true,
+            "reduced_at_least_20": true,
+            "threshold_discordant": false
+          }
+        ],
+        "status": "exact_event_agreement",
+        "interpretation": "Technical comparison only; canonical thresholds are coverage diagnostics, not cryptic detections",
+        "seed": 105
+      }
+    ],
+    "interpretation": "Technical pipeline comparison only"
+  },
+  "supervision": {
+    "status": "completed",
+    "error": null,
+    "cleanup_error": null,
+    "wall_seconds": 1.6231827650001378,
+    "sampled_peak_group_rss_bytes": 62971904,
+    "sampled_peak_root_bytes": 3597516,
+    "limits": {
+      "cpus": 2,
+      "wall_seconds": 180,
+      "rss_bytes": 2147483648,
+      "address_space_bytes": 4294967296,
+      "output_bytes": 1073741824,
+      "reserve_bytes": 268435456
+    },
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "guards": "CPU affinity and per-process AS hard limits; RSS/disk/free-space sampled at 0.1s"
+  },
+  "versions": {
+    "fastp": "fastp 0.23.4\n",
+    "hisat2": "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2-align-s version 2.2.3\n64-bit\nBuilt on 881a3010b581\nThu Dec 10 17:51:48 CET 2026\nCompiler: gcc version 14.2.0 (Debian 14.2.0-19) \nOptions: -O3 -m64 -msse2 -funroll-loops -g3 -std=c++11 -DPOPCNT_CAPABILITY\nSizeof {int, long, long long, void*, size_t, off_t}: {4, 8, 8, 8, 8, 8}\n"
+  },
+  "fixture": {
+    "scope": "Artificial software-control data, not experimental or human reference sequence",
+    "generator_sha256": "e63bfd21a29bf656299700507c1750b3bee4ea220fac3d5312b61fa2bb9d3cd8",
+    "fasta": {
+      "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.fa",
+      "bytes": 203756528,
+      "sha256": "305f04fcedb706d0943f94e4f0a8c10a4c12b4060a20d347ed466acd3e168035"
+    },
+    "builder": {
+      "path": "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2-build",
+      "bytes": 2807,
+      "sha256": "8d5b7e4b3c70d474a95149580cd7b73428b73d9070f7e1ce9f626f1448088c7a"
+    },
+    "builder_native": {
+      "path": "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2-build-s",
+      "bytes": 7571240,
+      "sha256": "0e4d5ef1c9b6fec0e3e8280f4d9b60d9252b57d05359e2a288150dfa20d2f71e"
+    },
+    "build_command": [
+      "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2-build",
+      "-p",
+      "2",
+      "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.fa",
+      "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial"
+    ],
+    "expected_baseline": {
+      "counts": {
+        "STMN2": {
+          "canonical": 60,
+          "cryptic": 60
+        },
+        "UNC13A": {
+          "canonical": 60,
+          "cryptic_left": 60,
+          "cryptic_right": 60
+        }
+      },
+      "qc": {
+        "sam_records": 600,
+        "alignment_groups": 300,
+        "eligible_groups": 300,
+        "marked_duplicate_records": 0,
+        "rejected_groups": 0
+      }
+    }
+  },
+  "official_tools": {
+    "fastp": {
+      "url": "https://opengene.org/fastp/fastp.0.23.4",
+      "sha256": "4037508afcfa41e85586d4f06bb001bb73d9f29f159fb264c59b98deff27d377"
+    },
+    "hisat2": {
+      "source_url": "https://api.github.com/repos/DaehwanKimLab/hisat2/tarball/v2.2.3",
+      "source_commit": "0d244324f98de541bce04d45c75e83bc3522f7f4",
+      "download_sha256": "a4349dcd831d889de48414ba5b3eb7d8be099cbf5bbcd595e6874b277622ff85",
+      "build_command": [
+        "make",
+        "-j2",
+        "hisat2-align-s",
+        "hisat2-build-s"
+      ]
+    }
+  },
+  "negative_baseline_control": {
+    "requested_stmn2_cryptic": 61,
+    "observed_stmn2_cryptic": 60,
+    "supervision": {
+      "status": "failed",
+      "error": "ValueError: Worker failed or left live descendants",
+      "cleanup_error": null,
+      "wall_seconds": 0.40945638199991663,
+      "sampled_peak_group_rss_bytes": 61177856,
+      "sampled_peak_root_bytes": 621592,
+      "limits": {
+        "cpus": 2,
+        "wall_seconds": 180,
+        "rss_bytes": 2147483648,
+        "address_space_bytes": 4294967296,
+        "output_bytes": 1073741824,
+        "reserve_bytes": 268435456
+      },
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "guards": "CPU affinity and per-process AS hard limits; RSS/disk/free-space sampled at 0.1s"
+    },
+    "worker_last_line": "ValueError: Full-depth baseline mismatch; reduced analysis blocked",
+    "seed_directories_created": 0,
+    "completed_result_exists": false
+  }
+}
