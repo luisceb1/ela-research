@@ -1,0 +1,41 @@
+{
+  "run": 48540452941,
+  "job": 149130886535,
+  "summary": {
+    "attribution": "Anne Loft (2021), original western blot images, Zenodo 5810203",
+    "error": "The read operation timed out",
+    "error_type": "TimeoutError",
+    "license": "CC BY 4.0",
+    "source": "https://doi.org/10.5281/zenodo.5810203",
+    "sources": {
+      "Figure_S6C_PPARA_gel1_new.tif": {
+        "bits": [
+          16
+        ],
+        "bytes": 2892038,
+        "dimensions": [
+          1024,
+          1408
+        ],
+        "final_url": "https://zenodo.org/records/5810203/files/Figure_S6C_PPARA_gel1_new.tif?download=1",
+        "frames": 1,
+        "http_status": 200,
+        "md5": "77445ed7c7a2586925786fcfd80f6319",
+        "mode": "I;16B",
+        "proxy_dimensions": [
+          745,
+          1024
+        ],
+        "proxy_highpass_sd": 1.351663589477539,
+        "proxy_sd": 10.547427183957126,
+        "proxy_sha256": "3e39d99a15b73ddd58b342708f3e2e5555398ec8a3e19a4e60cbd3babcda0864",
+        "sha256": "8bc4b0920f2306d9783860cf6aa02716ef03ba8fc64e0ce4f0ed1a7302b27d22",
+        "url": "https://zenodo.org/records/5810203/files/Figure_S6C_PPARA_gel1_new.tif?download=1"
+      }
+    },
+    "status": "unresolved"
+  },
+  "report_sha256": "ae2fcf8855689237e098d6cecd457ba6a5c85f8c8e4da3b23a643106185fbe65",
+  "pairs_evaluated": 0,
+  "scope": "log reconstruction"
+}
