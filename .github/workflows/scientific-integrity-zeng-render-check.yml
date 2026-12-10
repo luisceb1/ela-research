@@ -1,0 +1,32 @@
+name: SIA-05 exact Zeng render correspondence
+on:
+  push:
+    branches:
+      - research/scientific-integrity-pilot-20261210
+    paths:
+      - '.github/workflows/scientific-integrity-zeng-render-check.yml'
+permissions:
+  contents: read
+jobs:
+  render-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r integrity/image_scanner/pdf_intake/requirements.txt
+      - name: Require strict software controls
+        run: python -m unittest discover -s integrity/image_scanner/pdf_intake -v
+      - name: Bounded exact-source rendering diagnostic
+        run: python integrity/image_scanner/pdf_intake/pilot/zeng/run_render_check.py "${RUNNER_TEMP}/sia05-zeng-render"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zeng-render-diagnostic-metadata
+          path: ${{ runner.temp }}/sia05-zeng-render/report.json
+          retention-days: 30
+          if-no-files-found: error

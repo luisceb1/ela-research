@@ -1,0 +1,195 @@
+{
+  "run": 48552402232,
+  "job": 149172585273,
+  "executed_commit": "bc2a9119914908be0d6814f6bdc77900abebde03",
+  "summary": {
+    "attribution": "Zeng et al. (2025), Nature Neuroscience 28:2180–2189",
+    "detector_calls": 0,
+    "doi": "10.1038/s41593-025-02049-3",
+    "figure": "Source Data Fig. 5c",
+    "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41593-025-02049-3/MediaObjects/41593_2025_2049_MOESM7_ESM.pdf",
+    "geometric_proposals": 0,
+    "http_status": 200,
+    "manual_mapping_verified": false,
+    "mechanically_eligible_proposals": 0,
+    "mechanically_eligible_whole_resources": 2,
+    "misconduct_inference": false,
+    "pdf_bytes": 53293,
+    "pdf_sha256": "c24736ef700174906839ac95e9ba463d4920e0700f1ed1af4bc2d5f7c3e19f65",
+    "pixel_redistribution": false,
+    "raster_occurrences": 2,
+    "resource_count": 2,
+    "rights": "article CC BY-NC-ND 4.0; no broader separate source-data license verified; metadata only",
+    "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41593-025-02049-3/MediaObjects/41593_2025_2049_MOESM7_ESM.pdf",
+    "status": "completed",
+    "visible_reference_fields": [
+      "upper SFPQ/GAPDH",
+      "lower TDP-43/GAPDH"
+    ]
+  },
+  "occurrences": [
+    {
+      "bbox": [
+        24.75,
+        407.25,
+        474,
+        741.75
+      ],
+      "form_depth": 0,
+      "id": 1,
+      "matrix": [
+        449.25,
+        0,
+        0,
+        334.5,
+        24.75,
+        407.25
+      ],
+      "native_size": [
+        464,
+        346
+      ],
+      "page": 1,
+      "reason": null,
+      "resource": "7243714b5aaca35dc715d2a8b06e766d9e16e6195a071da4124027677adc4d46",
+      "status": "extracted"
+    },
+    {
+      "bbox": [
+        96.75,
+        101.25,
+        495.75,
+        399
+      ],
+      "form_depth": 0,
+      "id": 2,
+      "matrix": [
+        399,
+        0,
+        0,
+        297.75,
+        96.75,
+        101.25
+      ],
+      "native_size": [
+        464,
+        346
+      ],
+      "page": 1,
+      "reason": null,
+      "resource": "8576cdd81bc1ea3f23bc10857ce9bc2e8dac6d05e22b7adc59fd24da8eefb1b3",
+      "status": "extracted"
+    }
+  ],
+  "resources": [
+    {
+      "bytes": 9615,
+      "file": "7243714b5aaca35dc715d2a8b06e766d9e16e6195a071da4124027677adc4d46.png",
+      "native_size": [
+        464,
+        346
+      ],
+      "occurrence_ids": [
+        1
+      ],
+      "png_sha256": "8a3a65c5070a774895a66bc31fb8bb0dd5ad54ec45d729a906114219b3130ab0",
+      "resource": "7243714b5aaca35dc715d2a8b06e766d9e16e6195a071da4124027677adc4d46",
+      "scanner_bytes_eligible": true,
+      "scanner_size_eligible": true
+    },
+    {
+      "bytes": 9553,
+      "file": "8576cdd81bc1ea3f23bc10857ce9bc2e8dac6d05e22b7adc59fd24da8eefb1b3.png",
+      "native_size": [
+        464,
+        346
+      ],
+      "occurrence_ids": [
+        2
+      ],
+      "png_sha256": "ce96bf9fdcd17c2a2cebb7621ef221faabd037d0f594239aa2b1c568976f9328",
+      "resource": "8576cdd81bc1ea3f23bc10857ce9bc2e8dac6d05e22b7adc59fd24da8eefb1b3",
+      "scanner_bytes_eligible": true,
+      "scanner_size_eligible": true
+    }
+  ],
+  "segmentation": [
+    {
+      "manifest": {
+        "boxes": [
+          [
+            0,
+            0,
+            464,
+            346
+          ]
+        ],
+        "coordinate_system": "native RGB pixels, top-left, half-open xyxy",
+        "cuts": [],
+        "full_coverage_claim": false,
+        "manual_review_required": true,
+        "panels": [],
+        "parameters": {
+          "max_depth": 4,
+          "min_gutter": 12,
+          "min_side": 64,
+          "white": 248
+        },
+        "semantic_panel_identity_verified": false,
+        "source_retained": true,
+        "source_sha256": "8a3a65c5070a774895a66bc31fb8bb0dd5ad54ec45d729a906114219b3130ab0",
+        "source_size": [
+          464,
+          346
+        ],
+        "status": "unsplit",
+        "unresolved": []
+      },
+      "resource": "7243714b5aaca35dc715d2a8b06e766d9e16e6195a071da4124027677adc4d46",
+      "status": "completed"
+    },
+    {
+      "manifest": {
+        "boxes": [
+          [
+            0,
+            0,
+            464,
+            346
+          ]
+        ],
+        "coordinate_system": "native RGB pixels, top-left, half-open xyxy",
+        "cuts": [],
+        "full_coverage_claim": false,
+        "manual_review_required": true,
+        "panels": [],
+        "parameters": {
+          "max_depth": 4,
+          "min_gutter": 12,
+          "min_side": 64,
+          "white": 248
+        },
+        "semantic_panel_identity_verified": false,
+        "source_retained": true,
+        "source_sha256": "ce96bf9fdcd17c2a2cebb7621ef221faabd037d0f594239aa2b1c568976f9328",
+        "source_size": [
+          464,
+          346
+        ],
+        "status": "unsplit",
+        "unresolved": []
+      },
+      "resource": "8576cdd81bc1ea3f23bc10857ce9bc2e8dac6d05e22b7adc59fd24da8eefb1b3",
+      "status": "completed"
+    }
+  ],
+  "artifact": {
+    "id": 16407559748,
+    "zip_bytes": 1852,
+    "zip_sha256": "d6f3a5ac140ca62a3a5eb0996bc125f6d81b4299b113b0f5c55fb8bb15548729",
+    "report_sha256": "b5b53d6db4103f0ef2a99509011234ab50ab6053e9e4e08512ccba9756eb8248",
+    "crc_verified": true,
+    "hashes_independently_verified": true
+  },
+  "scope": "log reconstruction and verified metadata artifact receipt"
+}

@@ -1,10 +1,6 @@
 name: SIA-05 Zeng source-data blot coverage
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-zeng-blot-coverage.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
