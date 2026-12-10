@@ -1,0 +1,3 @@
+# v0.6 within-panel grid translation — synthetic pilot passed
+
+10 December 2026. Run [48541898497](https://github.com/luisceb1/ela-research/actions/runs/48541898497), job 149135886134, frozen commit 91f9dd088dfe50658e2b9ac31bd735b35c1403e8. 36/36 localized controlled positives, all 12 per transform group, 0/30 negative candidates, 2 blank abstentions. Gate passed. All 66 outcomes and log-reported digests retained in RESULTS_FROM_LOG.json, not independent artifact rehash. Only synthetic grid-aligned translations at one known displacement, source/target boxes of fixed size. No held-out real data or authentic publication manipulation inference. Preserve earlier failures of other modules. No new acquisition, no further experimental expansion pending CI review.
