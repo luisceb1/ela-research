@@ -1,6 +1,6 @@
 # Brown TDP-43 × UPF1 factorial source audit
 
-**10 December 2026 · Metadata eligibility decision.** The 16-library roster is public and the four intervention arms are verified. Sampled FASTQ headers show a shared sequencing run, flow cell and lane. Admission for the replicate-level UNC13A versus STMN2 interaction remains pending verified biological differentiation and library-preparation assignments. The bounded FASTQ check extracted sequencing identifiers only. No alignment or RNA outcomes were computed.
+**10 December 2026 · Metadata eligibility decision.** The 16-library roster is public and the four intervention arms are verified. Sampled FASTQ headers show a shared sequencing run, flow cell and lane. Admission for the replicate-level UNC13A versus STMN2 interaction remains pending verified biological differentiation and library-preparation assignments. The roster check extracted sequencing identifiers. See the separate [technical-prefix plan](TECHNICAL_PREFIX_PLAN.md) for a library-level screen.
 
 ## The comparison
 
@@ -43,6 +43,8 @@ Digest of the 16 experiment XML SHA-256 strings, one per line in ascending SRX o
 
 For the header check, run `python reports/brown-upf1-factorial-source-20261210/audit_fastq_headers.py reports/brown-upf1-factorial-source-20261210/fastq_urls.tsv`. The headerless input TSV pins the two public ENA mate URLs for each roster run. The script extracts the instrument, run, flow cell and lane fields and discards the sequence and quality lines. The digest of the 16 RUN XML SHA-256 strings, in ascending SRR order and newline terminated, is `679288868c84a331ba2f6a503edfef555d4ba6feddd59881d8c00bd7cfdf6c2a`.
 
-## Decision before a pilot
+## Decision by objective
 
-Require a run-to-differentiation and preparation map with `run_accession`, `independent_differentiation_id` and `library_preparation_batch`, plus confirmation of what the labels 1–4 denote within and across arms. Ask whether any other sequencing runs or lanes contributed. Check whether the documented design identifies the interaction after allowing for batch-dependent UPF1 effects. If the design passes, select one library per arm within a verified common block when available and fix the counting and coverage criteria before any downselection by target outcomes. Use the existing sealed junction definitions and assess the two UNC13A cryptic edges separately. That quartet would check detectability only. An interaction analysis needs the eligible independent preparations and a prospective estimate and uncertainty plan. The four-sample pilot remains on hold.
+For library-level detectability, the deposited treatment assignments and verified run accessions are sufficient to select one library per arm prospectively. Follow the [fixed technical-prefix plan](TECHNICAL_PREFIX_PLAN.md), preserve the sealed junction definitions and keep the two UNC13A cryptic edges separate.
+
+For the factorial interaction, require a run-to-differentiation and library-preparation map and confirmation of what replicate labels denote within and across arms. Check whether the documented design identifies the interaction after allowing for batch-dependent UPF1 effects. The labels in the public roster alone do not define biological replicates or pairing.

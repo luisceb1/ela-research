@@ -10,7 +10,7 @@ All sixteen libraries measured, 80 event counts; 737,407,030 eligible groups. ST
 
 ## Brown UPF1 factorial source audit — 10 December 2026
 
-[Source audit and roster](../reports/brown-upf1-factorial-source-20261210/REPORT.md) reconcile 16 WTC11 cortical-neuron libraries in a TDP-43 × UPF1 experiment. Four control libraries have duplicate GEO aliases; the combined arm is available in SRA/ENA. Four libraries per arm with no verified differentiation or batch map. The audited processed exports have gene counts or group summaries. The coverage pilot remains pending a documented design. No target-level outcomes computed.
+[Source audit and roster](../reports/brown-upf1-factorial-source-20261210/REPORT.md) reconcile 16 WTC11 cortical-neuron libraries in a TDP-43 × UPF1 experiment. Four control libraries have duplicate GEO aliases; the combined arm is available in SRA/ENA. The [technical-prefix plan](../reports/brown-upf1-factorial-source-20261210/TECHNICAL_PREFIX_PLAN.md) limits measurement to detectability in one selected library per arm. Factorial uncertainty remains dependent on verified differentiation and library-preparation assignments.
 
 ## E-MTAB-15433: fifteen of sixteen measured — 7 December 2026
 

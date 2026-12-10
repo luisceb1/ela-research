@@ -36,7 +36,7 @@ Only actionable or explicitly conditional work belongs here. [STATE](STATE.md) g
 
 ## Brown UPF1 factorial — design decision pending
 
-The [public source audit](../reports/brown-upf1-factorial-source-20261210/REPORT.md) verifies four libraries per arm and 166.27 GB of compressed reads. Admit the proposed four-library coverage pilot once a technical preparation/batch map resolves whether the intended interaction can be identified. Hold raw downloads until that decision. The released group summaries and gene counts do not substitute for per-library junction measurements.
+The [public source audit](../reports/brown-upf1-factorial-source-20261210/REPORT.md) verifies four libraries per arm and 166.27 GB of compressed reads. The [bounded technical-prefix screen](../reports/brown-upf1-factorial-source-20261210/TECHNICAL_PREFIX_PLAN.md) uses one fixed library per arm to check local detectability. Replicate-level estimates of the interaction require a verified map of biological differentiations and preparation batches. The released group summaries and gene counts do not substitute for per-library junction measurements.
 
 ## PFKP context audit closed — 27 November 2026
 
