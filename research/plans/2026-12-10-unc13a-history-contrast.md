@@ -2,6 +2,10 @@
 
 **10 December 2026 · Prospective collaboration brief.** Analysis requires eligible preparation-level data and agreement on the assay and decision margins. This brief records a proposed study design.
 
+## Originality correction — 10 December 2026
+
+Dattilo et al. already propose a temporal footprint in their Discussion ([page 11](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596441/pdf/#page=11)). The broad historical-readout idea is prior art. This brief proposes an empirical validation extension; exact experimental novelty remains unconfirmed. The [originality and feasibility review](../../reports/advance-priority-review-20261210/REPORT.md) supersedes any broader conceptual-originality interpretation. No eligible matched-history dataset is currently admitted.
+
 ## The comparison
 
 At a single prespecified checkpoint, **24 hours after restoration begins**, compare human neuronal cultures recovering from a documented period of TDP-43 depletion with age-matched sister cultures from the same independent differentiation that were never depleted. Both arms should undergo comparable handling. Assign and process both arms within each preparation and batch. Collect nuclear TDP-43 abundance and an independent TDP-43 functional readout, plus circUNC13A and the linear UNC13A cryptic transcript, in both arms. Verify prior depletion on matched material. Continuous depletion, if available, serves as an assay control. The proposed endpoint is specific to this model, perturbation and checkpoint.
