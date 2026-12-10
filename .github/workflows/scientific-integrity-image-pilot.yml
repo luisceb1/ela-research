@@ -1,10 +1,6 @@
 name: SIA-05 synthetic image benchmark
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-image-pilot.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,7 +12,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install -r integrity/image_scanner/requirements.txt
-      - run: python integrity/image_scanner/benchmark.py "${RUNNER_TEMP}/sia05"
+      - name: Record experiment execution and scientific gate separately
+        run: python integrity/scripts/run_experiment.py --profile synthetic-v01 --report "${RUNNER_TEMP}/sia05/summary.json" -- python integrity/image_scanner/benchmark.py "${RUNNER_TEMP}/sia05"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

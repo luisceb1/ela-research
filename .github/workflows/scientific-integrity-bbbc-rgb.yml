@@ -1,10 +1,6 @@
 name: SIA-05 BBBC007 RGB admission bridge
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-bbbc-rgb.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -19,10 +15,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install -r integrity/image_scanner/requirements.txt
-      - run: python integrity/image_scanner/bridge_rgb.py "${RUNNER_TEMP}/sia05-rgb"
+      - name: Record experiment execution and scientific gate separately
+        run: python integrity/scripts/run_experiment.py --profile bbbc007 --report "${RUNNER_TEMP}/sia05-rgb/report.json" -- python integrity/image_scanner/bridge_rgb.py "${RUNNER_TEMP}/sia05-rgb"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sia05-bbbc007-rgb-results
-          path: ${{ runner.temp }}/sia05-rgb/report.json
+          path: ${{ runner.temp }}/sia05-rgb/
           retention-days: 30
+          if-no-files-found: error

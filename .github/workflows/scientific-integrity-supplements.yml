@@ -1,10 +1,6 @@
 name: SIA-02 bounded supplement verification
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-supplements.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

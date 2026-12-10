@@ -1,10 +1,6 @@
 name: SIA-05 two blot feasibility
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-blot-feasibility.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

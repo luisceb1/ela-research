@@ -1,10 +1,6 @@
 name: SIA-02 exact Guise manuscript attachments
 on:
-  push:
-    branches:
-      - research/scientific-integrity-pilot-20261210
-    paths:
-      - '.github/workflows/scientific-integrity-guise-final.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
