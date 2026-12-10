@@ -4,10 +4,6 @@
 
 See [decision ledger](decisions/2026-12-09-evidence-triage.md). Pending concrete data only: Zeng four-arm TDP-43/NMD accession and event-level unit map (#114); Dattilo matched temporal source values and Zhu supplementary data (recorded in integrated #116). No duplicate outreach. Watanabe, GSE94888 RNA, Garone exact-identifier coverage and E-MTAB-15433 conditional retention calculations are closed. No more Garone downloads, peptide sweeps or threshold changes. Pal, Schweingruber and localization gates closed pending concrete new inputs; #83 paused executor archived without launch. Preserve contrary observations alongside supportive evidence. Publication requires separate explicit clearance. No new paid or raw processing scheduled.
 
-## Brown UPF1 factorial — design decision pending
-
-The [public source audit](../reports/brown-upf1-factorial-source-20261210/REPORT.md) verifies four libraries per arm and 166.27 GB of compressed reads. Admit the proposed four-library coverage pilot once a technical preparation/batch map resolves whether the intended interaction can be identified. Hold raw downloads until that decision. The released group summaries and gene counts do not substitute for per-library junction measurements.
-
 ## E-MTAB-15433 complete — 8 December 2026
 
 Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes recovery and launch tasks below; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
@@ -37,6 +33,10 @@ B1/D1 closed with positive descriptive D1 diagnostic. Process remaining twelve o
 A1/C1 is closed with partial UNC13A and positive STMN2 support. [Closure and prospective follow-up](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md). Fixed B1/D1, EUR 2 nominal allocation approved; ENA manifest validated and separate launch contract tested; execution requires its one-time launch marker. Preserve identical event definitions and thresholds; no automatic expansion or biological inference. Stop on failure or insufficient follow-up support.
 
 Only actionable or explicitly conditional work belongs here. [STATE](STATE.md) gives current evidence; [history](history/README.md) preserves earlier instructions, which authorize no executions.
+
+## Brown UPF1 factorial — design decision pending
+
+The [public source audit](../reports/brown-upf1-factorial-source-20261210/REPORT.md) verifies four libraries per arm and 166.27 GB of compressed reads. Admit the proposed four-library coverage pilot once a technical preparation/batch map resolves whether the intended interaction can be identified. Hold raw downloads until that decision. The released group summaries and gene counts do not substitute for per-library junction measurements.
 
 ## PFKP context audit closed — 27 November 2026
 

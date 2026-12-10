@@ -4,13 +4,13 @@
 
 [Decision ledger](decisions/2026-12-09-evidence-triage.md). PRs #116, #117, #120 and #122 merged after successful offline checks. Four distinct contributions: [conditional UNC13A circular geometry and kinetic identifiability](../reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md); [Watanabe Fig. 4H descriptive contrast](../reports/rest-unc13a-fig4h-20261209/REPORT.md); [De Santis RNA contrast](../reports/fus-p525l-rpkm-20261209/REPORT.md) (REST 0.8388898252, UNC13A 1.0536926739 mutant/WT, predicted directions not met); and [conditional support robustness](../reports/emtab15433-thinning-20261209/REPORT.md) (at 50% retention, expected STMN2 passes approximately 8/8 versus UNC13A both-edge 0.146–0.378/8, not new biological data). The [Garone protein export audit](../reports/fus-p525l-protein-table-20261209/FINAL_COVERAGE.md) completed with no exact identifier matches for the three prespecified targets; no abundance inference. PRs #83, #115, #118, #119 closed without merge; branches preserved. PR #114 remains pending source input. No independent biological replication or mechanism established. No new acquisition scheduled or public findings catalogue change.
 
-## Brown UPF1 factorial source audit — 10 December 2026
-
-[Source audit and roster](../reports/brown-upf1-factorial-source-20261210/REPORT.md) reconcile 16 WTC11 cortical-neuron libraries in a TDP-43 × UPF1 experiment. Four control libraries have duplicate GEO aliases; the combined arm is available in SRA/ENA. Four libraries per arm with no verified differentiation or batch map. The audited processed exports have gene counts or group summaries. The coverage pilot remains pending a documented design. No target-level outcomes computed.
-
 ## E-MTAB-15433: complete sixteen-library audit — 8 December 2026
 
 All sixteen libraries measured, 80 event counts; 737,407,030 eligible groups. STMN2 cryptic 0–4 in controls versus 1,501–2,199 in KD; all eight KD exceed the predeclared threshold. UNC13A cryptic both edges zero in controls; seven of eight KD meet both thresholds; C1 left=17 is partial. All artifact ZIP hashes/CRC, input receipts, parameters and QC checked; no independent raw rehash or independent biological units established. [Final report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Final cleanup verified, conservative nominal completion-phase ledger EUR 7.814543 within EUR 8.50. No pending library or paid retry.
+
+## Brown UPF1 factorial source audit — 10 December 2026
+
+[Source audit and roster](../reports/brown-upf1-factorial-source-20261210/REPORT.md) reconcile 16 WTC11 cortical-neuron libraries in a TDP-43 × UPF1 experiment. Four control libraries have duplicate GEO aliases; the combined arm is available in SRA/ENA. Four libraries per arm with no verified differentiation or batch map. The audited processed exports have gene counts or group summaries. The coverage pilot remains pending a documented design. No target-level outcomes computed.
 
 ## E-MTAB-15433: fifteen of sixteen measured — 7 December 2026
 
