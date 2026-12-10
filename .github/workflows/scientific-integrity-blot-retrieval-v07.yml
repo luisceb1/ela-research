@@ -1,0 +1,54 @@
+name: SIA-05 v0.7 synthetic blot structural retrieval
+on:
+  push:
+    branches:
+      - research/scientific-integrity-pilot-20261210
+    paths:
+      - '.github/workflows/scientific-integrity-blot-retrieval-v07.yml'
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r integrity/image_scanner/requirements.txt
+      - name: Run bounded synthetic retrieval feasibility
+        run: python integrity/image_scanner/benchmark_v07_blot.py "${RUNNER_TEMP}/sia05-blot-retrieval"
+      - name: Recompute roster and gate from case records
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"sia05-blot-retrieval"
+          s=json.loads((p/"summary.json").read_text())
+          rows=json.loads((p/"pairs.json").read_text())
+          assert len(rows)==188 and len({r["case"] for r in rows})==188
+          assert sum(r["expected"] for r in rows)==96
+          assert all(r["v07"]["status"] in ("structural_review","no_candidate","abstain") for r in rows)
+          old=sum(r["expected"] and r["v04"]["status"] in ("candidate","structural_review") for r in rows)
+          def queue(r): return r["v04"]["status"] in ("candidate","structural_review") or r["v07"]["status"]=="structural_review"
+          new=sum(r["expected"] and queue(r) for r in rows)
+          distinct=[r for r in rows if r["group"]=="distinct_layout"]
+          assert len(distinct)==66
+          f=sum(queue(r) for r in distinct)
+          assert (old,new)==(s["baseline_positive_queue"],s["combined_positive_queue"])
+          assert s["gate"]==(new>=86 and new>old and f<=6)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              out.write("Scientific gate: **"+("PASSED" if s["gate"] else "NOT MET")+"**. Synthetic review retrieval only; not forensic validation.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sia05-blot-retrieval-v07
+          path: ${{ runner.temp }}/sia05-blot-retrieval/
+          if-no-files-found: error
+          retention-days: 30

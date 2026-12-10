@@ -15,3 +15,5 @@ Purpose: prevent repeated access attempts and conflation of mechanical compatibi
 Current stop rule: no automated repetition of blocked or completed acquisitions. No corpus-wide or cross-paper comparisons, no negative clearance, no publication of candidate allegations. v0.6 copy-move remains restricted synthetic performance. A future benchmark must distinguish controlled reuse from authentic annotated reuse, and count structural review and abstention separately from candidates. No spending, publication or merge. Return to scientific-integrity claim/source work if concrete new inputs arrive; no forced continuation of detector engineering.
 
 Local overlay diagnosis: see pdf_intake/pilot/zeng/LOCAL_OVERLAY_REPORT.md. Prior full-region negative diagnostic preserved. No automatic source retry or forensic screening.
+
+Zeng local controlled feasibility failed 10/20 vs required 18; no comparison of distinct scientific originals. Do not tune on this bank. v0.7 separate synthetic structural-review retrieval does not reopen forensic admission.
