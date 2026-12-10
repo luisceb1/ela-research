@@ -1,0 +1,937 @@
+{
+  "run": 48551039208,
+  "job": 149167810679,
+  "executed_commit": "01556f99ea95131fdfaac218f70fdad3124d7b79",
+  "summary": {
+    "attribution": "Feneberg et al. (2025), Acta Neuropathologica Communications 13:175",
+    "biological_image_coverage": null,
+    "biological_image_eligible_reference_figures": 0,
+    "detector_calls": 0,
+    "doi": "10.1186/s40478-025-02084-y",
+    "final_url": "https://link.springer.com/content/pdf/10.1186/s40478-025-02084-y.pdf?error=cookies_not_supported&code=39937c62-9f7a-4182-a284-62ef6f810693",
+    "http_status": 200,
+    "license": "CC BY 4.0; third-party exclusions may apply",
+    "manual_mapping_verified": false,
+    "misconduct_inference": false,
+    "page_counts": [
+      {
+        "extracted": 1,
+        "occurrences": 1,
+        "page": 4
+      },
+      {
+        "extracted": 1,
+        "occurrences": 1,
+        "page": 5
+      },
+      {
+        "extracted": 1,
+        "occurrences": 1,
+        "page": 6
+      },
+      {
+        "extracted": 1,
+        "occurrences": 1,
+        "page": 7
+      }
+    ],
+    "pdf_bytes": 3000842,
+    "pdf_sha256": "2c421cd95c2e1dbbbe7f1904f4767c501a71ea228493adf8de4ab1162d1d6dc4",
+    "proposal_count": 20,
+    "reference_page_resource_count": 4,
+    "selected_scope_only": true,
+    "source": "https://actaneurocomms.biomedcentral.com/counter/pdf/10.1186/s40478-025-02084-y.pdf",
+    "status": "completed"
+  },
+  "intake": {
+    "coverage_limited": true,
+    "error": null,
+    "excluded_pages": [
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "objects_visited": 1006,
+    "page_scope_complete": false,
+    "selected_pages": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "status": "completed"
+  },
+  "occurrences": [
+    {
+      "bbox": [
+        56.69288635253906,
+        127.99905395507812,
+        538.6128692626953,
+        329.83905029296875
+      ],
+      "form_depth": 0,
+      "id": 1,
+      "matrix": [
+        481.91998291015625,
+        0,
+        0,
+        201.83999633789062,
+        56.69288635253906,
+        127.99905395507812
+      ],
+      "native_size": [
+        2008,
+        841
+      ],
+      "page": 4,
+      "reason": null,
+      "resource": "61c503ac54249e4d6b5efeee95d1f01db72155194067d4b9e8d06569091ccab4",
+      "status": "extracted"
+    },
+    {
+      "bbox": [
+        56.69288635253906,
+        87.99906158447266,
+        538.6128692626953,
+        292.7190628051758
+      ],
+      "form_depth": 0,
+      "id": 2,
+      "matrix": [
+        481.91998291015625,
+        0,
+        0,
+        204.72000122070312,
+        56.69288635253906,
+        87.99906158447266
+      ],
+      "native_size": [
+        2008,
+        853
+      ],
+      "page": 5,
+      "reason": null,
+      "resource": "02032226a2b0c87f2bc58134c0161e6c8d3b91d19d6a0de3bea21849957b30f3",
+      "status": "extracted"
+    },
+    {
+      "bbox": [
+        56.69288635253906,
+        310.82080078125,
+        538.6128692626953,
+        709.7008056640625
+      ],
+      "form_depth": 0,
+      "id": 3,
+      "matrix": [
+        481.91998291015625,
+        0,
+        0,
+        398.8800048828125,
+        56.69288635253906,
+        310.82080078125
+      ],
+      "native_size": [
+        2008,
+        1662
+      ],
+      "page": 6,
+      "reason": null,
+      "resource": "25354f2828e1e9c0b71b66592a1426c55067b9628b75c569fb3f41603fd0ebbe",
+      "status": "extracted"
+    },
+    {
+      "bbox": [
+        56.69288635253906,
+        532.3408203125,
+        538.6128692626953,
+        709.7008209228516
+      ],
+      "form_depth": 0,
+      "id": 4,
+      "matrix": [
+        481.91998291015625,
+        0,
+        0,
+        177.36000061035156,
+        56.69288635253906,
+        532.3408203125
+      ],
+      "native_size": [
+        2008,
+        739
+      ],
+      "page": 7,
+      "reason": null,
+      "resource": "8414eaa0a4b82f8c4ee2504e2354b01bc6b4856129363116dc12492bcead4beb",
+      "status": "extracted"
+    }
+  ],
+  "segmentation": [
+    {
+      "manifest": {
+        "boxes": [
+          [
+            0,
+            0,
+            984,
+            423
+          ],
+          [
+            1032,
+            0,
+            2008,
+            423
+          ],
+          [
+            0,
+            440,
+            984,
+            853
+          ],
+          [
+            1032,
+            440,
+            1460,
+            853
+          ],
+          [
+            1472,
+            440,
+            2008,
+            853
+          ]
+        ],
+        "coordinate_system": "native RGB pixels, top-left, half-open xyxy",
+        "cuts": [
+          {
+            "axis": "x",
+            "gutter": [
+              984,
+              0,
+              1032,
+              853
+            ],
+            "parent": [
+              0,
+              0,
+              2008,
+              853
+            ]
+          },
+          {
+            "axis": "y",
+            "gutter": [
+              0,
+              423,
+              984,
+              440
+            ],
+            "parent": [
+              0,
+              0,
+              984,
+              853
+            ]
+          },
+          {
+            "axis": "y",
+            "gutter": [
+              1032,
+              423,
+              2008,
+              440
+            ],
+            "parent": [
+              1032,
+              0,
+              2008,
+              853
+            ]
+          },
+          {
+            "axis": "x",
+            "gutter": [
+              1460,
+              440,
+              1472,
+              853
+            ],
+            "parent": [
+              1032,
+              440,
+              2008,
+              853
+            ]
+          }
+        ],
+        "full_coverage_claim": false,
+        "manual_review_required": true,
+        "panels": [
+          {
+            "box": [
+              0,
+              0,
+              984,
+              423
+            ],
+            "file": "proposal_01.png",
+            "scanner_eligible": true,
+            "sha256": "2c3b6267150b590bd319a3efadf25360aa9cedc935f16089fcdbeee7588bc354"
+          },
+          {
+            "box": [
+              1032,
+              0,
+              2008,
+              423
+            ],
+            "file": "proposal_02.png",
+            "scanner_eligible": true,
+            "sha256": "08ca8a455bf6d09c212bb0c5968d91d8df8c1e04e96c0706e354621ebadcb395"
+          },
+          {
+            "box": [
+              0,
+              440,
+              984,
+              853
+            ],
+            "file": "proposal_03.png",
+            "scanner_eligible": true,
+            "sha256": "242d3f75c4e955527e92d2123bba109d8ae3aedeb8e7332e46a8137c3c129051"
+          },
+          {
+            "box": [
+              1032,
+              440,
+              1460,
+              853
+            ],
+            "file": "proposal_04.png",
+            "scanner_eligible": true,
+            "sha256": "faecd254177e76f7385d36ff5cfd37911a631d5cbc6613c7df83bc27f1daf082"
+          },
+          {
+            "box": [
+              1472,
+              440,
+              2008,
+              853
+            ],
+            "file": "proposal_05.png",
+            "scanner_eligible": true,
+            "sha256": "27ad13c84297e9630818d06cb8ad7f4094a2c19749ecf6a11d74af40ca86f606"
+          }
+        ],
+        "parameters": {
+          "max_depth": 4,
+          "min_gutter": 12,
+          "min_side": 64,
+          "white": 248
+        },
+        "semantic_panel_identity_verified": false,
+        "source_retained": true,
+        "source_sha256": "f65969acf1b099ca53aef4794175ae7f2ec6e4ce33f2d56d1a6fa44ce9d208dd",
+        "source_size": [
+          2008,
+          853
+        ],
+        "status": "proposals",
+        "unresolved": []
+      },
+      "reason": null,
+      "resource": "02032226a2b0c87f2bc58134c0161e6c8d3b91d19d6a0de3bea21849957b30f3",
+      "status": "completed"
+    },
+    {
+      "manifest": {
+        "boxes": [
+          [
+            0,
+            0,
+            504,
+            1248
+          ],
+          [
+            520,
+            0,
+            1040,
+            416
+          ],
+          [
+            1088,
+            0,
+            2008,
+            1248
+          ],
+          [
+            520,
+            440,
+            1040,
+            832
+          ],
+          [
+            520,
+            848,
+            1040,
+            1662
+          ],
+          [
+            0,
+            1264,
+            504,
+            1662
+          ],
+          [
+            1088,
+            1264,
+            2008,
+            1662
+          ]
+        ],
+        "coordinate_system": "native RGB pixels, top-left, half-open xyxy",
+        "cuts": [
+          {
+            "axis": "x",
+            "gutter": [
+              1040,
+              0,
+              1088,
+              1662
+            ],
+            "parent": [
+              0,
+              0,
+              2008,
+              1662
+            ]
+          },
+          {
+            "axis": "x",
+            "gutter": [
+              504,
+              0,
+              520,
+              1662
+            ],
+            "parent": [
+              0,
+              0,
+              1040,
+              1662
+            ]
+          },
+          {
+            "axis": "y",
+            "gutter": [
+              0,
+              1248,
+              504,
+              1264
+            ],
+            "parent": [
+              0,
+              0,
+              504,
+              1662
+            ]
+          },
+          {
+            "axis": "y",
+            "gutter": [
+              520,
+              416,
+              1040,
+              440
+            ],
+            "parent": [
+              520,
+              0,
+              1040,
+              1662
+            ]
+          },
+          {
+            "axis": "y",
+            "gutter": [
+              520,
+              832,
+              1040,
+              848
+            ],
+            "parent": [
+              520,
+              440,
+              1040,
+              1662
+            ]
+          },
+          {
+            "axis": "y",
+            "gutter": [
+              1088,
+              1248,
+              2008,
+              1264
+            ],
+            "parent": [
+              1088,
+              0,
+              2008,
+              1662
+            ]
+          }
+        ],
+        "full_coverage_claim": false,
+        "manual_review_required": true,
+        "panels": [
+          {
+            "box": [
+              0,
+              0,
+              504,
+              1248
+            ],
+            "file": "proposal_01.png",
+            "scanner_eligible": false,
+            "sha256": "1f83f0342bd2f952511b375a326467bb8d8832c8e8d28bf7665fbf406b1ad5da"
+          },
+          {
+            "box": [
+              520,
+              0,
+              1040,
+              416
+            ],
+            "file": "proposal_02.png",
+            "scanner_eligible": true,
+            "sha256": "2c70022348b1e3e113e0ad4ad63658a46af0986926cb4e624fb715f005123682"
+          },
+          {
+            "box": [
+              1088,
+              0,
+              2008,
+              1248
+            ],
+            "file": "proposal_03.png",
+            "scanner_eligible": false,
+            "sha256": "d3e686b9b2004fb042016fd91df67e8dca7557150eedd7a9d991f1fa9e228441"
+          },
+          {
+            "box": [
+              520,
+              440,
+              1040,
+              832
+            ],
+            "file": "proposal_04.png",
+            "scanner_eligible": true,
+            "sha256": "b02ae4cfba389f4cceefa29a16f03e9dbc49f3ca2bd05e5fa42a537a445daf98"
+          },
+          {
+            "box": [
+              520,
+              848,
+              1040,
+              1662
+            ],
+            "file": "proposal_05.png",
+            "scanner_eligible": true,
+            "sha256": "c735eb0146e3bf8e933b50e054797ca31af19560d1647147c2ffbdf77f84ed46"
+          },
+          {
+            "box": [
+              0,
+              1264,
+              504,
+              1662
+            ],
+            "file": "proposal_06.png",
+            "scanner_eligible": true,
+            "sha256": "4454018c029716b9749a5a6e637d22c407e3ea05712fa744213e32408d7be1ba"
+          },
+          {
+            "box": [
+              1088,
+              1264,
+              2008,
+              1662
+            ],
+            "file": "proposal_07.png",
+            "scanner_eligible": true,
+            "sha256": "a2d3131771348ed98a4439ed1472228f8443fdaaa9531c08ce0823c1a13eb7d9"
+          }
+        ],
+        "parameters": {
+          "max_depth": 4,
+          "min_gutter": 12,
+          "min_side": 64,
+          "white": 248
+        },
+        "semantic_panel_identity_verified": false,
+        "source_retained": true,
+        "source_sha256": "21b41001baf2742ea6d72be5e2fbdcd6cf15011c520d1f8e6031d1b3cf930a55",
+        "source_size": [
+          2008,
+          1662
+        ],
+        "status": "proposals",
+        "unresolved": [
+          {
+            "box": [
+              520,
+              848,
+              1040,
+              1662
+            ],
+            "reason": "depth_cap"
+          }
+        ]
+      },
+      "reason": null,
+      "resource": "25354f2828e1e9c0b71b66592a1426c55067b9628b75c569fb3f41603fd0ebbe",
+      "status": "completed"
+    },
+    {
+      "manifest": {
+        "boxes": [
+          [
+            0,
+            0,
+            480,
+            841
+          ],
+          [
+            497,
+            0,
+            884,
+            841
+          ],
+          [
+            929,
+            0,
+            1222,
+            841
+          ],
+          [
+            1240,
+            0,
+            1440,
+            841
+          ],
+          [
+            1488,
+            0,
+            1784,
+            841
+          ],
+          [
+            1800,
+            0,
+            2008,
+            841
+          ]
+        ],
+        "coordinate_system": "native RGB pixels, top-left, half-open xyxy",
+        "cuts": [
+          {
+            "axis": "x",
+            "gutter": [
+              1440,
+              0,
+              1488,
+              841
+            ],
+            "parent": [
+              0,
+              0,
+              2008,
+              841
+            ]
+          },
+          {
+            "axis": "x",
+            "gutter": [
+              884,
+              0,
+              929,
+              841
+            ],
+            "parent": [
+              0,
+              0,
+              1440,
+              841
+            ]
+          },
+          {
+            "axis": "x",
+            "gutter": [
+              480,
+              0,
+              497,
+              841
+            ],
+            "parent": [
+              0,
+              0,
+              884,
+              841
+            ]
+          },
+          {
+            "axis": "x",
+            "gutter": [
+              1222,
+              0,
+              1240,
+              841
+            ],
+            "parent": [
+              929,
+              0,
+              1440,
+              841
+            ]
+          },
+          {
+            "axis": "x",
+            "gutter": [
+              1784,
+              0,
+              1800,
+              841
+            ],
+            "parent": [
+              1488,
+              0,
+              2008,
+              841
+            ]
+          }
+        ],
+        "full_coverage_claim": false,
+        "manual_review_required": true,
+        "panels": [
+          {
+            "box": [
+              0,
+              0,
+              480,
+              841
+            ],
+            "file": "proposal_01.png",
+            "scanner_eligible": true,
+            "sha256": "44176967cb7dd47aacfaff8b8aafe2d1b537b48e60342bbd19b566e40d208270"
+          },
+          {
+            "box": [
+              497,
+              0,
+              884,
+              841
+            ],
+            "file": "proposal_02.png",
+            "scanner_eligible": true,
+            "sha256": "bed74b0532a357891eed32c45507ce984198c3143159f9d4a0e0d5675118474e"
+          },
+          {
+            "box": [
+              929,
+              0,
+              1222,
+              841
+            ],
+            "file": "proposal_03.png",
+            "scanner_eligible": true,
+            "sha256": "0a2e804f126f3b9abc7e0d0c9b8fa652b79d802c4efb607a00cc99213abb5974"
+          },
+          {
+            "box": [
+              1240,
+              0,
+              1440,
+              841
+            ],
+            "file": "proposal_04.png",
+            "scanner_eligible": true,
+            "sha256": "ee31767d2e30965d28f0ca6fac3ee40459f00d870b39c9e0bcbcecc57a4d6a4d"
+          },
+          {
+            "box": [
+              1488,
+              0,
+              1784,
+              841
+            ],
+            "file": "proposal_05.png",
+            "scanner_eligible": true,
+            "sha256": "1fd9d8ae4c73831345ad0e60552cc3804a3cc9e8e8bee295e1432fa21dd78097"
+          },
+          {
+            "box": [
+              1800,
+              0,
+              2008,
+              841
+            ],
+            "file": "proposal_06.png",
+            "scanner_eligible": true,
+            "sha256": "b7cbdcdb207379e4501b7a3cd84cf32ced479929b449a968465768c825dc09d4"
+          }
+        ],
+        "parameters": {
+          "max_depth": 4,
+          "min_gutter": 12,
+          "min_side": 64,
+          "white": 248
+        },
+        "semantic_panel_identity_verified": false,
+        "source_retained": true,
+        "source_sha256": "6b58fbccdc09b6b7dce1837fc53888f00b988dce53bf1ec135291929d4250a68",
+        "source_size": [
+          2008,
+          841
+        ],
+        "status": "proposals",
+        "unresolved": []
+      },
+      "reason": null,
+      "resource": "61c503ac54249e4d6b5efeee95d1f01db72155194067d4b9e8d06569091ccab4",
+      "status": "completed"
+    },
+    {
+      "manifest": {
+        "boxes": [
+          [
+            0,
+            0,
+            814,
+            739
+          ],
+          [
+            859,
+            0,
+            2008,
+            739
+          ]
+        ],
+        "coordinate_system": "native RGB pixels, top-left, half-open xyxy",
+        "cuts": [
+          {
+            "axis": "x",
+            "gutter": [
+              814,
+              0,
+              859,
+              739
+            ],
+            "parent": [
+              0,
+              0,
+              2008,
+              739
+            ]
+          }
+        ],
+        "full_coverage_claim": false,
+        "manual_review_required": true,
+        "panels": [
+          {
+            "box": [
+              0,
+              0,
+              814,
+              739
+            ],
+            "file": "proposal_01.png",
+            "scanner_eligible": true,
+            "sha256": "93e96e186fb5cb5eaf2d14da2946c300983010090fd9361d9dcd99eb7940c4ac"
+          },
+          {
+            "box": [
+              859,
+              0,
+              2008,
+              739
+            ],
+            "file": "proposal_02.png",
+            "scanner_eligible": false,
+            "sha256": "dcb41d0bb901a1ad5e20739da46c734d775c3266f4d9f29b1b6928a19324b711"
+          }
+        ],
+        "parameters": {
+          "max_depth": 4,
+          "min_gutter": 12,
+          "min_side": 64,
+          "white": 248
+        },
+        "semantic_panel_identity_verified": false,
+        "source_retained": true,
+        "source_sha256": "39c3cf0c7d152d478c52fb584af2d9529446a52665b4f6d8d66fa3acb32e68af",
+        "source_size": [
+          2008,
+          739
+        ],
+        "status": "proposals",
+        "unresolved": []
+      },
+      "reason": null,
+      "resource": "8414eaa0a4b82f8c4ee2504e2354b01bc6b4856129363116dc12492bcead4beb",
+      "status": "completed"
+    }
+  ],
+  "counts": [
+    {
+      "page": 4,
+      "native_size": [
+        2008,
+        841
+      ],
+      "proposals": 6,
+      "mechanically_eligible": 6
+    },
+    {
+      "page": 5,
+      "native_size": [
+        2008,
+        853
+      ],
+      "proposals": 5,
+      "mechanically_eligible": 5
+    },
+    {
+      "page": 6,
+      "native_size": [
+        2008,
+        1662
+      ],
+      "proposals": 7,
+      "mechanically_eligible": 5
+    },
+    {
+      "page": 7,
+      "native_size": [
+        2008,
+        739
+      ],
+      "proposals": 2,
+      "mechanically_eligible": 1
+    }
+  ],
+  "artifact": {
+    "id": 16408329129,
+    "zip_bytes": 4430,
+    "zip_sha256": "e9b7ef5bcedbf4126a260f3012067d1056339ed53e4030da539bd73de23958db",
+    "report_sha256": "161af6b68a0c0fc5c6f0935ef7f216c68b62f32779c316506f5d9e0126b00e91",
+    "crc_verified": true,
+    "hashes_independently_verified": true
+  },
+  "scope": "log reconstruction and verified artifact receipt"
+}
