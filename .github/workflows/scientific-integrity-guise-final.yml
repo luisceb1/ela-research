@@ -1,0 +1,26 @@
+name: SIA-02 exact Guise manuscript attachments
+on:
+  push:
+    branches:
+      - research/scientific-integrity-pilot-20261210
+    paths:
+      - '.github/workflows/scientific-integrity-guise-final.yml'
+permissions:
+  contents: read
+jobs:
+  guise-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install openpyxl==3.1.5
+      - run: python3 integrity/scripts/check_guise_final.py "${RUNNER_TEMP}/sia02-guise"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sia02-guise-final-evidence
+          path: ${{ runner.temp }}/sia02-guise/report.json
+          retention-days: 30
+          if-no-files-found: error
