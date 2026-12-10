@@ -1,0 +1,7 @@
+case,group,method,correlation,hamming
+0_same_layout,micro_shared_layout,global,0.9868749442997047,2
+1_same_layout,micro_shared_layout,global,0.9870706302348244,3
+2_same_layout,micro_shared_layout,global,0.9868598569048674,5
+3_same_layout,micro_shared_layout,global,0.98578293348549,2
+4_same_layout,micro_shared_layout,global,0.9825706105561224,3
+5_same_layout,micro_shared_layout,global,0.9858709136231814,0
