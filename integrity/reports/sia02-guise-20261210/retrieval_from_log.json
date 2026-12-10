@@ -1,0 +1,24 @@
+{
+  "guise6": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10926001/bin/NIHMS1961509-supplement-6.xlsx",
+    "retrieved_utc": "2026-12-10T10:18:52.807333+00:00",
+    "http_status": 200,
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10926001/bin/NIHMS1961509-supplement-6.xlsx",
+    "bytes": 1817,
+    "sha256": "e765a417149d8c834ec6ba38e1ab731351a930e2925fa1cc7e51a2d5dc9bc2ba",
+    "status": "unresolved",
+    "error_type": "ValueError",
+    "error": "Not XLSX ZIP"
+  },
+  "guise7": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10926001/bin/NIHMS1961509-supplement-7.xlsx",
+    "retrieved_utc": "2026-12-10T10:18:52.937829+00:00",
+    "http_status": 200,
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10926001/bin/NIHMS1961509-supplement-7.xlsx",
+    "bytes": 1816,
+    "sha256": "55d0d4a259dfc9e1a6797622a370816af2fff99557c48b4466f7b7e6ad574ba5",
+    "status": "unresolved",
+    "error_type": "ValueError",
+    "error": "Not XLSX ZIP"
+  }
+}
