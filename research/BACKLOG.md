@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## Brown and integrity decisions — 11 December 2026
+
+[Brown design-only check](../reports/brown-upf1-factorial-source-20261210/DESIGN_DECISION_20261211.md) leaves the biological contrast pending a verified unit/batch map. The optional prefix screen cannot resolve that blocker; retain but do not launch without a separate decision-changing technical question. SIA archive integrated in #127; keep incomplete notice/source checks conditional, and do not resume image engineering or real-paper forensic screening without independent annotated real-blot validation and rights review. No paid processing or outreach authorized.
+
 ## Next scientific decision — 10 December 2026
 
 Use the [originality/feasibility decision](../reports/advance-priority-review-20261210/REPORT.md). The broad circUNC13A temporal interpretation is explicit prior art. Prioritize a collaborator's assessment of existing matched-history data, using the [unsent brief](../reports/advance-priority-review-20261210/COLLABORATION_BRIEF.md); no outreach by this change. Recovery-only data do not admit the primary contrast. The optional [detectability pilot](../reports/advance-priority-review-20261210/DETECTABILITY_PILOT.md) now has tested mask/count/compare components. The [integrated executor](../reports/advance-priority-review-20261210/PIPELINE.md) is now verified on artificial FASTQs. It still requires exact study inputs and a justified resource allocation on a host with sufficient capacity; no reacquisition or paid execution scheduled. Do not expand audits or closed candidate screens without decision-changing input.
