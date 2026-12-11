@@ -1,4 +1,10 @@
-# Current research state — 27 November 2026
+# Current research state — 11 December 2026
+
+## Detectability originality decision — 11 December 2026
+
+[Bounded literature review](../reports/advance-priority-review-20261210/DETECTABILITY_ORIGINALITY_20261211.md): differential RNA-seq detectability is established prior art, including RT-qPCR confirmation in 2022. Depth subsampling and alignment-order sensitivity are also known. Keep the A1/C1 real-read pilot paused pending a material decision-changing technical question; no new execution. Evidence-lineage mapping is a candidate only if overlap changes a defined claim. The matched-history circUNC13A contrast remains the collaborator-dependent biological priority.
+
+Superseded E-MTAB recovery instructions are preserved in the [immutable pre-condensation version](https://github.com/luisceb1/ela-research/blob/2a70448b3dd5ba80faf35fd9dec44c13554c7dc4/research/STATE.md); the sixteen-library audit is complete and no recovery is authorized.
 
 ## Integrity archive and Brown design decision — 11 December 2026
 
@@ -27,30 +33,6 @@ All sixteen libraries measured, 80 event counts; 737,407,030 eligible groups. ST
 ## Brown UPF1 factorial source audit — 10 December 2026
 
 [Source audit and roster](../reports/brown-upf1-factorial-source-20261210/REPORT.md) reconcile 16 WTC11 cortical-neuron libraries in a TDP-43 × UPF1 experiment. Four control libraries have duplicate GEO aliases; the combined arm is available in SRA/ENA. The [technical-prefix plan](../reports/brown-upf1-factorial-source-20261210/TECHNICAL_PREFIX_PLAN.md) limits measurement to detectability in one selected library per arm. Factorial uncertainty remains dependent on verified differentiation and library-preparation assignments.
-
-## E-MTAB-15433: fifteen of sixteen measured — 7 December 2026
-
-C4 completed (UNC13A 8/20/23, STMN2 421/1763); D4 failed free acquisition, no paid lease. Final deletion verified. Only D4 remains outstanding. [D4-only recovery](../reports/emtab15433-metadata-intake-20261126/D4_ONLY_RECOVERY.md), 83/83 offline tests, EUR 7.275609 cumulative estimate carried forward under unchanged EUR 8.50 nominal completion-phase cap. No independent biological units established. Publication pending complete audited results.
-
-## E-MTAB-15433: fourteen of sixteen measured — 7 December 2026
-
-D2/D3 staged recovery succeeded; D4/C4 free acquisition failed with curl 56, no paid resources, final cleanup verified. D2 UNC13A 7/37/44, STMN2 370/1582; D3 8/21/35 and 376/1646. Eight controls zero both cryptic UNC13A edges; five of six KD pass both diagnostics; C1 partial. No verified biological units. [Last two recovery](../reports/emtab15433-metadata-intake-20261126/LAST_TWO_RECOVERY.md), 65/65 offline tests, EUR 6.736675 carried forward within approved EUR 8.50 nominal completion-phase cap. Only D4/C4 authorized, staged acquisition before paid compute. Final study publication pending full audit.
-
-## E-MTAB-15433 staged final four — 7 December 2026
-
-Twelve of sixteen remain measured; C4 failed again at ENA transfer, independent cleanup passed. [Staged recovery](../reports/emtab15433-metadata-intake-20261126/STAGED_RECOVERY.md) records EUR 5.658807 carried forward within EUR 8 nominal completion-phase cap. D2/D3/D4/C4 order; preverified public-runner staging before Hetzner; 47/47 offline tests passed. No new scientific result. Publication pending actual completion/audit.
-
-## E-MTAB-15433: twelve of sixteen measured — 7 December 2026
-
-Eight control libraries and four KD libraries completed; all eight controls have zero detected UNC13A cryptic groups on both edges. Three of four KD meet both 20-group diagnostics; C1 remains partial. No verified independent biological units. C4 failed during its second mate transfer; cleanup verified. [Third interruption and final four recovery](../reports/emtab15433-metadata-intake-20261126/COMPLETION_INTERRUPTION_3.md). Remaining fixed roster C4/D2/D3/D4 only, authorized cumulative completion-phase EUR 8 nominal cap, EUR 5.119873 conservative estimate carried forward. Final recovery pending successful preflight/launch; full study publication pending audit.
-
-## E-MTAB-15433 B1/D1 completed; full roster authorized — 6 December 2026
-
-Four libraries now measured. B1 UNC13A 103/0/0, STMN2 8219/1; D1 UNC13A 9/24/26, STMN2 355/1511. D1 meets both 20-group diagnostics; C1 previously partial. Both follow-up jobs and cleanup succeeded. [Closure](../reports/emtab15433-metadata-intake-20261126/FOLLOWUP_CLOSURE.md). Remaining twelve metadata verified, 20/20 offline tests; EUR 7 nominal additional allocation approved with cumulative budget guard. [Completion plan](../reports/emtab15433-metadata-intake-20261126/COMPLETION_PLAN.md). No independent biological replication.
-
-## E-MTAB-15433 A1/C1 pilot completed — 6 December 2026
-
-Both fixed libraries and independent cleanup checks succeeded. UNC13A canonical/left/right: control 87/0/0, KD 11/17/24; partial descriptive support (right only reaches 20). STMN2 canonical/cryptic: control 8029/0, KD 449/2053; diagnostic met. No biological unit/pairing verification or standardized effect. Estimated EUR 0.99; not invoice. [Closure](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md). Separately authorized B1/D1 follow-up passed source preflight and offline regression; execution is gated by a separate one-time launch marker. No automatic extension.
 
 Public-source study of TDP-43 loss, STMN2 and UNC13A. Read [AGENTS](../AGENTS.md), [protocol](PROTOCOL.md), [evidence brief](../docs/EVIDENCE_BRIEF_2026-11-15.md). This page supersedes historical instructions and adds no analysis. Full previous versions: [history](history/README.md).
 
@@ -97,7 +79,7 @@ Original metadata audits establish provenance/accounting coherence, not agent FA
 
 ## Technical replay closure / pending inputs
 
-- **Minimal STMN2 technical replay completed locally:** the supplied 18 November bundle supports all six fixed libraries matching 12 event counts and 30 QC fields, with successful supervision and no cleanup error. Fresh code worktree/dedicated environment on the same PC and original inputs; no independent host was used in that local run. The subsequent cloud pilot covers one library only; neither is biological replication. [Evidence audit and limits](../reports/stmn2-real-replay-20261118/REPORT.md), [guide](../reproduction/stmn2-six-libraries/README.md). Actual raw files are not in the received bundle for agent rehashing. Runtime 7 h 1 min 55 s; original plan/code/source bindings checked. This technical task is closed; no repeat or deletion scheduled. #83 stays paused.
+- **Minimal STMN2 technical replay completed locally:** the supplied 18 November bundle supports all six fixed libraries matching 12 event counts and 30 QC fields, with successful supervision and no cleanup error. Fresh code worktree/dedicated environment on the same PC and original inputs; no independent host was used in that local run. The subsequent cloud pilot covers one library only; neither is biological replication. [Evidence audit and limits](../reports/stmn2-real-replay-20261118/REPORT.md), [guide](../reproduction/stmn2-six-libraries/README.md). Actual raw files are not in the received bundle for agent rehashing. Runtime 7 h 1 min 55 s; original plan/code/source bindings checked. This technical task is closed; no repeat or deletion scheduled. #83 closed without merge; no launch.
 
 - **#37 and #44 issues are closed.** Scientific questions remain conditional: usable independent junction data/unit map for #37; cell→culture→differentiation, units and timing for K26 strict v1. No automatic reopening.
 - **AD Workbench:** request acknowledged; active workspace/data access not verified. Require a user-verified file inventory, not inference from email.
