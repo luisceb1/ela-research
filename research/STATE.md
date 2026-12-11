@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## Integrity archive and Brown design decision — 11 December 2026
+
+SIA-01–05 archive integrated by [#127](https://github.com/luisceb1/ela-research/pull/127); see [status](../integrity/STATUS.md). Bounded metadata, claim, dependency and arithmetic checks are not complete scientific clearance. Real-paper image screening remains paused. [Brown factorial design decision](../reports/brown-upf1-factorial-source-20261210/DESIGN_DECISION_20261211.md): the nominal interaction is estimable on the deposited labels, but illustrative batch-dependent UPF1 effects can make it non-identifiable. Actual biological units and preparation assignments remain unverified. No new molecular outcomes or raw acquisition.
+
 ## Scientific priority and originality correction — 10 December 2026
 
 [Review](../reports/advance-priority-review-20261210/REPORT.md): Dattilo Discussion page 11 already proposes the temporal-footprint interpretation of circUNC13A. The matched-current-activity comparison is a potential empirical validation extension, not a new general concept. No admitted dataset supplies the full comparison. [Unsent collaboration brief](../reports/advance-priority-review-20261210/COLLABORATION_BRIEF.md) and [optional raw-depth pilot protocol](../reports/advance-priority-review-20261210/DETECTABILITY_PILOT.md) prepared. The [integrated pipeline](../reports/advance-priority-review-20261210/PIPELINE.md) now passes 39 offline controls plus actual fastp/HISAT2 positive/negative controls on artificial FASTQs. All 25 artificial event comparisons agree; altered-baseline execution stops before seed analysis. Study FASTQs remain unprocessed; local source-plus-index inventory exceeds available space before working files. Original E-MTAB raw files were deleted, and a new input/resource manifest is required. No new biological result, correspondence, acquisition or costs.
