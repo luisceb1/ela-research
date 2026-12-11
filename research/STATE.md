@@ -1,5 +1,9 @@
 # Current research state — 27 November 2026
 
+## Scientific priority and originality correction — 10 December 2026
+
+[Review](../reports/advance-priority-review-20261210/REPORT.md): Dattilo Discussion page 11 already proposes the temporal-footprint interpretation of circUNC13A. The matched-current-activity comparison is a potential empirical validation extension, not a new general concept. No admitted dataset supplies the full comparison. [Unsent collaboration brief](../reports/advance-priority-review-20261210/COLLABORATION_BRIEF.md) and [optional raw-depth pilot protocol](../reports/advance-priority-review-20261210/DETECTABILITY_PILOT.md) prepared. Offline mask/count/compare components now pass 26 synthetic controls, including unchanged-counter BAM integration; full fastp/HISAT2 execution remains pending. Original E-MTAB raw files were deleted, and a new input/resource manifest is required. No new biological result, correspondence, acquisition or costs.
+
 ## Sinha NMD factorial design audit — 10 December 2026
 
 [GSE307054 metadata audit](../reports/sinha-nmd-design-20261210/REPORT.md) verified all 22 library labels and tested four candidate NMD regimens separately. The TDP-43 × NMD term is identical to batch × NMD in each source design, including after both batch-2 guide controls are added. Two libraries per arm with no verified independent preparation map. Excluded for the primary factorial contrast. No target-level outcomes examined. Zeng (#114), Dattilo and Zhu remain pending concrete inputs.

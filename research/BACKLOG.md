@@ -1,5 +1,9 @@
 # Current backlog — 27 November 2026
 
+## Next scientific decision — 10 December 2026
+
+Use the [originality/feasibility decision](../reports/advance-priority-review-20261210/REPORT.md). The broad circUNC13A temporal interpretation is explicit prior art. Prioritize a collaborator's assessment of existing matched-history data, using the [unsent brief](../reports/advance-priority-review-20261210/COLLABORATION_BRIEF.md); no outreach by this change. Recovery-only data do not admit the primary contrast. The optional [detectability pilot](../reports/advance-priority-review-20261210/DETECTABILITY_PILOT.md) now has tested mask/count/compare components. It still requires verified inputs, full pipeline integration and a separate resource ceiling; no reacquisition or paid execution scheduled. Do not expand audits or closed candidate screens without decision-changing input.
+
 ## NMD source decision — 10 December 2026
 
 [Sinha GSE307054](../reports/sinha-nmd-design-20261210/REPORT.md) cannot separate the target interaction from batch × NMD, even when both guide controls are included. Reopen only on corrected batch metadata or eligible additional units that break the alias. Keep [Zeng #114](https://github.com/luisceb1/ela-research/pull/114) pending the factorial accession or event-level matrix with unit and batch mapping. The Dattilo and Zhu temporal-source requirements below still apply.

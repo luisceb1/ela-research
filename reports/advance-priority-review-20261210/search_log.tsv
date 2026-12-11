@@ -1,0 +1,16 @@
+date	engine	query	interpretation
+2026-12-10	system1	"UNC13A" "circular" "recovery" "control"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system1	"cryptic circular" "history" TDP-43	bounded_discovery_query_not_negative_evidence
+2026-12-10	system1	"UNC13A" "circular" "hysteresis"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	"UNC13A" "circular" "prior" "TDP"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	"UNC13A" "circular" "recovered"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	"Loss of TDP-43 function drives cryptic circular RNAs" "stability"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	"circRNA" "TDP-43" "memory" biomarker	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	site:pmc.ncbi.nlm.nih.gov/articles/PMC13596452 "recovery"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	site:pmc.ncbi.nlm.nih.gov/articles/PMC13596452 "24" "half"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system2	site:pmc.ncbi.nlm.nih.gov/articles/PMC13596441 "history" "TDP"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system1	"Loss of TDP-43 function drives cryptic circular RNAs" "recovery"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system1	"Loss of TDP-43 function drives cryptic circular RNAs" "24"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system1	"UNC13A" "circular" "matched" "TDP-43"	bounded_discovery_query_not_negative_evidence
+2026-12-10	system1	"PMC13596441" "time-averaged"	explicit_Dattilo_prior_art_confirmed
+2026-12-10	system1	"c-circUNC13A" "molecular footprint"	explicit_Dattilo_prior_art_confirmed
