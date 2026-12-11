@@ -1,0 +1,25 @@
+# Detectability differential: originality and value decision
+
+11 December 2026. Bounded literature check, not a systematic review. No target-outcome analysis or raw acquisition.
+
+## Prior art
+- [2022 eNeuro, TDP-43 K263E](https://pmc.ncbi.nlm.nih.gov/articles/PMC9186108/), Results and Extended Data Fig. 2-1: low UNC13A RNA-seq support despite reproducible RT-qPCR increase, with robust STMN2 detection. Also reports limited UNC13A detection in Klim and Melamed datasets. Broad differential detectability and the possibility of false-negative RNA-seq interpretation are established.
+- [2023 C9ORF72 single-nucleus study](https://doi.org/10.1007/s00401-023-02599-5): low UNC13A coverage, abundance and 3-prime assay bias versus STMN2. This is a different assay, not proof of the cause in our bulk libraries.
+- [2024 Quadros et al.](https://doi.org/10.1007/s00401-023-02655-0): differential response to titrated TDP-43 depletion. Biological responsiveness is not analytical detection sensitivity.
+- [2025 Brown et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12667841/) and [2025 Zeng et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12265704/): degradation resistance and NMD masking are already studied. Do not equate observed junction count with production or functional loss.
+- [2014 RNA-seq design study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4230301/): read-depth subsampling and recovery of splice junctions are established methods.
+- [2026 alternative-splicing benchmark](https://doi.org/10.1093/bib/bbaf705) discusses low support and HISAT2 input-order sensitivity. [2026 depth guidelines](https://doi.org/10.1093/nar/gkag653), published online November 2026, examine depth-dependent junction recovery and low abundance using subsampling. [HISAT2 manual](https://daehwankimlab.github.io/hisat2/manual/#spliced-alignment-options) documents reuse of temporary splice sites learned from earlier reads. Exact same-mask invariance is not guaranteed in general.
+
+Search scope: web searches combining TDP-43, STMN2, UNC13A, cryptic exon, sequencing depth, downsampling, detection, alignment, and independent datasets on 11 December. Selected primary articles and indexed text; some full-text endpoints inaccessible. No exhaustive database export, citation-chain search or novelty certification.
+
+## Decision
+Reject the broad novelty claim that UNC13A can be missed despite TDP-43 dysfunction. Reject depth subsampling as an original general method. No identical same-mask FASTQ-versus-alignment experiment for these exact libraries was identified in this bounded search; that is not proof of novelty. The existing A1/C1 experiment would verify only an implementation-dependent technical property. Two selected libraries and five technical seeds do not establish clinical sensitivity or a biological difference. Both a zero and a nonzero discrepancy are compatible with existing methods knowledge; a nonzero result needs stage-level attribution. The original asymmetric one-edge versus two-edge diagnostic further limits claims.
+
+Keep the pipeline and frozen pilot archived. Do not reacquire 17.01 GB compressed reads or allocate new resources solely to establish a result already known broadly. Reopen only if a concrete use decision depends on measured raw-vs-masked pipeline disagreement, with predeclared materiality and stage-specific controls; independent source validation would be needed before generalization.
+
+## Alternative B: evidence independence
+The existing SIA-03 audit already documents five shared accessions between Brown/Ma, four RNA-seq source clusters with 40 distinct technical library identifiers and 15 selected project records across six source clusters. This is not a new census. See [source audit](../../integrity/reports/sia03-20261210/REPORT.md) and [internal lineage](../../integrity/reports/sia03-internal-lineage-20261210/REPORT.md).
+Additional literature leads: [2025 synaptic cryptic splicing study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12424808/) explicitly describes reanalysis of Liu 2019; [Dattilo](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596441/) uses Brown event definitions and NYGC data. Event-definition reuse and biological sample reuse must be represented separately. [NYGC 2026 resource](https://pmc.ncbi.nlm.nih.gov/articles/PMC13174709/) describes 2,574 RNA-seq samples from 695 donors; accession count is not donor count. No exact cross-paper subset intersection established for these additional leads.
+A potential independent contribution is a bounded claim-level evidence map for the same two cryptic events: papers, experimental claims, source accessions, analyzed subsets, overlap and unknowns. Do not assert inflated evidence from transparent reuse. Before expanding, require a defined literature corpus and demonstrate that overlap correction changes interpretation of a specific claim, rather than counting references. No new cohort screen or outreach here.
+
+Primary biological priority remains collaborator-enabled matched-history circUNC13A; Zeng and Brown remain pending data. No spending, downloads, contacts, public-facing release or new molecular evidence.
