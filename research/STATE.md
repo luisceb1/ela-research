@@ -1,5 +1,9 @@
 # Current research state — 11 December 2026
 
+## Claim-level evidence lineage decision — 11 December 2026
+
+[Bounded review](../reports/evidence-lineage-gate-20261211/REPORT.md): Newton 2026 already provides cross-context cryptic-splicing meta-analysis, independent tissue validation and explicit sample-overlap accounting. Keep lineage as quality control, not a standalone originality claim. Four selected Brown/Ma RNA-seq analysis links resolve to two named source families, not four verified independent cohorts; Liu RNA-seq subseries GSE126542 is part of GSE126543. Newton's supplementary quantifications and new tissue cohort are a concrete candidate for schema-first admission, pending exact event/assay and unit mapping and a question beyond published analyses. No outcome analysis or raw acquisition scheduled.
+
 ## Detectability originality decision — 11 December 2026
 
 [Bounded literature review](../reports/advance-priority-review-20261210/DETECTABILITY_ORIGINALITY_20261211.md): differential RNA-seq detectability is established prior art, including RT-qPCR confirmation in 2022. Depth subsampling and alignment-order sensitivity are also known. Keep the A1/C1 real-read pilot paused pending a material decision-changing technical question; no new execution. Evidence-lineage mapping is a candidate only if overlap changes a defined claim. The matched-history circUNC13A contrast remains the collaborator-dependent biological priority.
