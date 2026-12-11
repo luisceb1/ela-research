@@ -1,4 +1,10 @@
-# Current backlog — 27 November 2026
+# Current backlog — 11 December 2026
+
+## Detectability originality decision — 11 December 2026
+
+[Bounded literature review](../reports/advance-priority-review-20261210/DETECTABILITY_ORIGINALITY_20261211.md): differential RNA-seq detectability is established prior art, including RT-qPCR confirmation in 2022. Depth subsampling and alignment-order sensitivity are also known. Keep the A1/C1 real-read pilot paused pending a material decision-changing technical question; no new execution. Evidence-lineage mapping is a candidate only if overlap changes a defined claim. The matched-history circUNC13A contrast remains the collaborator-dependent biological priority.
+
+Superseded E-MTAB recovery instructions are preserved in the [immutable pre-condensation version](https://github.com/luisceb1/ela-research/blob/2a70448b3dd5ba80faf35fd9dec44c13554c7dc4/research/BACKLOG.md); the sixteen-library audit is complete and no recovery is authorized.
 
 ## Brown and integrity decisions — 11 December 2026
 
@@ -22,31 +28,7 @@ Use the [study brief](plans/2026-12-10-unc13a-history-contrast.md) to classify a
 
 ## E-MTAB-15433 complete — 8 December 2026
 
-Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes recovery and launch tasks below; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
-
-## E-MTAB-15433 D4 only — 7 December 2026
-
-Recover ERR15368342 only, with bounded staged acquisition and longer backoff, unchanged integrity, counting, cleanup and budget gates. EUR 7.275609 carried forward within EUR 8.50 cap. [Recovery](../reports/emtab15433-metadata-intake-20261126/D4_ONLY_RECOVERY.md). No repeat of fifteen completed libraries or automatic paid retry. Audit all sixteen libraries and publish only once the final result exists.
-
-## E-MTAB-15433 last two — 7 December 2026
-
-D4/C4 only; use validated staged acquisition with bounded curl 56 recovery, original checksums, measurement and cleanup gates. EUR 6.736675 carried forward within new authorized EUR 8.50 nominal cap. [Recovery](../reports/emtab15433-metadata-intake-20261126/LAST_TWO_RECOVERY.md). No repeat of completed fourteen, no automatic paid retries. Audit and publish complete sixteen-library matrix and limitations only after measured results.
-
-## E-MTAB-15433 staged final four — 7 December 2026
-
-Supersedes earlier final-four launch plan. Process D2/D3/D4/C4 only, with verified acquisition on GitHub runner before any paid resource, unchanged sealed event/count/QC contract and EUR 8 guard. EUR 5.658807 carried forward. Free acquisition failures do not block unrelated libraries; paid failure/cleanup/admission stops chain. [Recovery](../reports/emtab15433-metadata-intake-20261126/STAGED_RECOVERY.md). Preserve prior outcomes; full study publication pending audit. No automatic retries or new scope.
-
-## E-MTAB-15433 final four — 7 December 2026
-
-Complete C4/D2/D3/D4 only under the existing EUR 8 nominal cumulative guard, with EUR 5.119873 carried forward, progressive transport waits and unchanged scientific filters and checksums. [Recovery record](../reports/emtab15433-metadata-intake-20261126/COMPLETION_INTERRUPTION_3.md). Stop on failure, cleanup or budget gate. Once all sixteen measured, verify all artifacts and publish the five-event matrix, methods, limitations and source attribution. No biological inference or automatic new leases outside this roster.
-
-## E-MTAB-15433 complete fixed roster — 6 December 2026
-
-B1/D1 closed with positive descriptive D1 diagnostic. Process remaining twelve only under [completion plan](../reports/emtab15433-metadata-intake-20261126/COMPLETION_PLAN.md), nominal EUR 7 cumulative cap with lease reserve, stop on failure/cleanup/budget. After completion audit the matrix and publish report, code and aggregate evidence; no biological inference, new data acquisition or automatic retry beyond fixed roster.
-
-## E-MTAB-15433 B1/D1 follow-up — 6 December 2026
-
-A1/C1 is closed with partial UNC13A and positive STMN2 support. [Closure and prospective follow-up](../reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md). Fixed B1/D1, EUR 2 nominal allocation approved; ENA manifest validated and separate launch contract tested; execution requires its one-time launch marker. Preserve identical event definitions and thresholds; no automatic expansion or biological inference. Stop on failure or insufficient follow-up support.
+Sixteen-library audit complete; [report](../reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) and [matrix](../reports/emtab15433-metadata-intake-20261126/final_matrix.csv). Supersedes archived recovery and launch tasks; no further processing authorized. Next discriminating scientific question requires independently sourced compatible TDP-43 perturbation data with documented independent biological units and preregistered replicate-level analysis. No automatic extension.
 
 Only actionable or explicitly conditional work belongs here. [STATE](STATE.md) gives current evidence; [history](history/README.md) preserves earlier instructions, which authorize no executions.
 
@@ -80,7 +62,7 @@ No additional source search, data access request, or analysis is scheduled. The 
 
 - Independent-host STMN2 fixed pilot closed: 7/7 numerical fields match for one control library; evidence and resource cleanup verified. [Pilot closure](../reports/stmn2-hetzner-pilot-20261126/REPORT.md). No additional cloud library or repeat is scheduled; further paid execution requires a separate decision. The local six-library coverage and scientific data gates remain distinct.
 
-Minimal six-library STMN2 replay completed locally; the [18 November evidence audit](../reports/stmn2-real-replay-20261118/REPORT.md) reconciles the supplied plan/code/receipts, all six libraries and preprocessing/alignment QC. Exact agreement in 12 event counts and 30 QC fields; no recorded supervisor/cleanup failure. Same PC and original biological inputs; not independent-host or donor replication. Task closed, without another replay or source deletion. ADWB/author metadata gates and the #83 pause remain unchanged.
+Minimal six-library STMN2 replay completed locally; the [18 November evidence audit](../reports/stmn2-real-replay-20261118/REPORT.md) reconciles the supplied plan/code/receipts, all six libraries and preprocessing/alignment QC. Exact agreement in 12 event counts and 30 QC fields; no recorded supervisor/cleanup failure. Same PC and original biological inputs; not independent-host or donor replication. Task closed, without another replay or source deletion. ADWB/author metadata gates and the #83 closure remain unchanged.
 
 ## Conditional work — no new execution scheduled
 
@@ -89,7 +71,7 @@ Minimal six-library STMN2 replay completed locally; the [18 November evidence au
 | Verified ADWB workspace/file inventory or independent source manifest with junction data, conditions, biological units/batches and access terms | Inspect schema/provenance/overlap before outcomes; #37 remains closed | Accept/pending/reject table; only an eligible input justifies a separate prospective analysis. |
 | K26 cell/repeat/well/culture/differentiation, unit and chronology clarification | Compare with disabled strict v1; #44 remains closed | Enable only if design requirements pass; otherwise retain block, no star-recovery model sweep. |
 | Wong same-animal functional measurement and timing before dose | Check baseline/endpoint/dose linkage | Update chronology/limits. Age/tremor alone does not satisfy the gate; undocumented deficit is not proof of no deficit. |
-| Scientific value decision for prepared PR #83 | State what high/low/indeterminate additional UNC13A support would change | Execution not started; recommended pause. Plan/data retained. No execution or merge authorized by housekeeping. |
+| Decision-changing input for archived PR #83 | State what high/low/indeterminate additional UNC13A support would change | Execution not started; recommended pause. Plan/data retained. No execution or merge authorized by housekeeping. |
 | Concrete new GSE299341 count/provenance artifact | Resolve SRR relationship, UMI/duplicates, RNA culture/batch linkage and count units | Raw source unselected. Known aggregate table already rejected for per-library counts; do not inspect it again as a new lead or download 86.56 GB by default. |
 
 Existing requests already sent; no reminder/contact scheduled. Without qualifying input, keep work conditional rather than create an equivalent audit/search.
