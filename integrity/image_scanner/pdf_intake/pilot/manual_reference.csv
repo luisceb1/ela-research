@@ -1,0 +1,5 @@
+figure,pdf_page,lettered_groups,plot_axes_count,content_type,eligible_biological_image,review_scope
+1,4,3,12,quantitative_boxplots,false,main_text
+2,5,2,8,quantitative_volcano_and_enrichment_plots,false,main_text
+3,6,2,16,quantitative_volcano_and_enrichment_plots,false,main_text
+4,7,4,8,quantitative_scatter_and_enrichment_plots,false,main_text

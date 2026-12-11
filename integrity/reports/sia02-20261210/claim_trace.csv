@@ -1,0 +1,13 @@
+claim_id,repository_path,blob_sha,locator,review_result
+C001,reports/stmn2-remaining-result-20261116/counts.tsv,cf33d03ab59b852ebeccb4bc3ed40453868faed2,all six rows,record_reconciled
+C002,reports/gse252892-audit-verification-20261114/original/result.json,3cfaf0b517eab2f5428b7e97f54136698c4f8689,libraries counts,record_reconciled
+C002,reports/prjdb19918-metadata-intake-20261126/pilot_closure.json,a5a3b00619179edcb4a40ccb8413ad04dd46b611,results result counts,record_reconciled
+C003,reports/cross-study-proteomics-audit-20261126/REPORT.md,40b7be9f00710c91a454a7e59b50cf3f6ad477d1,lines 7-19 and 58-60,dependency_omission_found
+C003,reports/cross-study-proteomics-audit-20261126/SPITERI_ALY.md,81f90aae4ea9a2d324af0a9c98bebdb9bb8b401b,PFKP rows 4414 and 3431,record_arithmetic_reconciled
+C004,reports/k26-conditional-replay-20261111/primary_contrasts.csv,3ec15828cc6ab8d00326c466479ac4632321063e,KD_ASO minus KD,conditional_discrepancy_retained
+C005,reports/gse304550-factorial-20261126/contrasts.csv,44aa7a1fcd296cacdb9c61f8983b3eefa5f794b2,all 12 interaction rows,rounded_arithmetic_reconciled
+C005,reports/gse304550-factorial-20261126/REPORT.md,523a7cb060f70ddd89f82e4da74b3a5a7901caa2,lines 16 and 24,non_equivalent_denominator
+C006,reports/ikegami-subtype-conditioning-20261110/REPORT.md,d22c05bc6b5963fe59e01b5c049a870200467272,primary permutation and provenance,failed_prediction_retained
+C007,reports/integrated-evidence-audit-20261126/REPORT.md,c7feb374f5f29edbf375c177deea1a2a452bec03,UNC13A paragraph,editorial_correction_verified
+C008,reports/cross-study-proteomics-audit-20261126/SPITERI_ALY.md,81f90aae4ea9a2d324af0a9c98bebdb9bb8b401b,Normalized row 5270 and Vulcano plot row 5247,record_arithmetic_reconciled_source_bytes_pending
+C006,reports/ikegami-subtype-conditioning-20261110/results.json,a7f5145ee8bc699a1205e82f18d137977dd50052,primary_permutation and prediction_supported_at_alpha_0_05,record_arithmetic_reconciled

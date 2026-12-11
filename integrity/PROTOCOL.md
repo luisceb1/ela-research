@@ -1,0 +1,13 @@
+# SIA protocol v0.1
+
+Question: can we reconcile the identities and known editorial updates of ten foundational sources without treating missing metadata as a clean bill of health? Falsification: a known notice not linked, an identity mismatch, ambiguous metadata, a retrieval failure, or a claim without a traceable source prevents clearance.
+
+1. Freeze corpus, expected DOI and author, source report, known notices and baseline commit before live retrieval. Do not infer independence from a distinct DOI.
+2. Fetch exact Crossref works records for the ten originals and two known notices, one bounded request per DOI. Retain bytes, SHA-256, retrieval time and HTTP outcome. A failed request stays unresolved. Check DOI and expected first author; year and title are recorded for manual reconciliation (online/issue years can differ). Inspect updated-by and update-to, retaining other relationship fields in raw evidence. An absent link is not proof of no correction; inspect publisher and PubMed, including notices not indexed in Crossref. Crossref documentation: https://www.crossref.org/documentation/crossmark/version-control-corrections-and-retractions/
+3. Known notices must be linked from the original or explicitly point back from the notice. Failure to recover either direction is a failed positive control, not a negative result about the article. Flag retractions, corrections and other update types for manual review; never infer misconduct.
+4. For SIA-02, trace each claim to the exact source table, figure, accession, code and version. Mark supported within scope, discrepant, insufficient, superseded or pending. Record impact and propagate verified changes to all current summaries/translations; preserve history. The seed claims are documentary transcriptions, not independently revalidated findings.
+5. For SIA-03, compare dataset, BioSample, donor and experimental unit identifiers; separate confirmed overlap, possible overlap and unknown. Reuse is not itself an error; do not treat technical repeats as independent biological units.
+6. SIA-04 requires a predeclared estimand, units and model; preserve differences and failed predictions. SIA-05 requires a separate protocol, lawful image access and manual confirmation before any external communication. Image similarity alone is not misconduct.
+7. Stop after the frozen pilot. No raw-data acquisition, paid infrastructure, researcher contact, website publication or expansion authorized. Independent human review is not replaced by an AI or CI pass.
+
+Acceptance: offline tests pass, all 12 live outcomes logged, both controls reconciled, manual review of each original completed, and claim impact recorded. Until then SIA-01 is incomplete. No clean or validated status is issued automatically.

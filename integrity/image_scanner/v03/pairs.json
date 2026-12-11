@@ -1,0 +1,194 @@
+[
+  {
+    "id": "BF01_P",
+    "document": "1",
+    "category": "Microscopy",
+    "panel_a": "060600.png",
+    "panel_b": "060601.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF01_N",
+    "document": "1",
+    "category": "Microscopy",
+    "panel_a": "020100.png",
+    "panel_b": "060600.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF02_P",
+    "document": "7",
+    "category": "Microscopy",
+    "panel_a": "060000.png",
+    "panel_b": "060101.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF02_N",
+    "document": "7",
+    "category": "Microscopy",
+    "panel_a": "010000.png",
+    "panel_b": "060000.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF03_P",
+    "document": "13",
+    "category": "Microscopy",
+    "panel_a": "050009.png",
+    "panel_b": "060002.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF03_N",
+    "document": "13",
+    "category": "Microscopy",
+    "panel_a": "020000.png",
+    "panel_b": "050009.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF04_P",
+    "document": "46",
+    "category": "Microscopy",
+    "panel_a": "020000.png",
+    "panel_b": "020003.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF04_N",
+    "document": "46",
+    "category": "Microscopy",
+    "panel_a": "020000.png",
+    "panel_b": "020001.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF05_P",
+    "document": "50",
+    "category": "Microscopy",
+    "panel_a": "060001.png",
+    "panel_b": "060002.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF05_N",
+    "document": "50",
+    "category": "Microscopy",
+    "panel_a": "060000.png",
+    "panel_b": "060001.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF06_P",
+    "document": "54",
+    "category": "Microscopy",
+    "panel_a": "020003.png",
+    "panel_b": "020004.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF06_N",
+    "document": "54",
+    "category": "Microscopy",
+    "panel_a": "020000.png",
+    "panel_b": "020003.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF07_P",
+    "document": "20",
+    "category": "Blot/Gel",
+    "panel_a": "010001.png",
+    "panel_b": "040002.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF07_N",
+    "document": "20",
+    "category": "Blot/Gel",
+    "panel_a": "010000.png",
+    "panel_b": "010001.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF08_P",
+    "document": "30",
+    "category": "Blot/Gel",
+    "panel_a": "070000.png",
+    "panel_b": "070100.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF08_N",
+    "document": "30",
+    "category": "Blot/Gel",
+    "panel_a": "070000.png",
+    "panel_b": "070001.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF09_P",
+    "document": "31",
+    "category": "Blot/Gel",
+    "panel_a": "030000.png",
+    "panel_b": "040000.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF09_N",
+    "document": "31",
+    "category": "Blot/Gel",
+    "panel_a": "010000.png",
+    "panel_b": "030000.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF10_P",
+    "document": "39",
+    "category": "Blot/Gel",
+    "panel_a": "040001.png",
+    "panel_b": "040003.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF10_N",
+    "document": "39",
+    "category": "Blot/Gel",
+    "panel_a": "010200.png",
+    "panel_b": "040001.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF11_P",
+    "document": "40",
+    "category": "Blot/Gel",
+    "panel_a": "040000.png",
+    "panel_b": "040001.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF11_N",
+    "document": "40",
+    "category": "Blot/Gel",
+    "panel_a": "010000.png",
+    "panel_b": "040000.png",
+    "label": "unannotated_control"
+  },
+  {
+    "id": "BF12_P",
+    "document": "45",
+    "category": "Blot/Gel",
+    "panel_a": "080100.png",
+    "panel_b": "080200.png",
+    "label": "annotated_positive"
+  },
+  {
+    "id": "BF12_N",
+    "document": "45",
+    "category": "Blot/Gel",
+    "panel_a": "020000.png",
+    "panel_b": "080100.png",
+    "label": "unannotated_control"
+  }
+]

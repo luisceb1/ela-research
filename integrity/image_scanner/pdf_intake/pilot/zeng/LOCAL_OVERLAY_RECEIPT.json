@@ -1,0 +1,114 @@
+{
+  "pdf_sha256": "c24736ef700174906839ac95e9ba463d4920e0700f1ed1af4bc2d5f7c3e19f65",
+  "pdf_bytes": 53293,
+  "versions": {
+    "pypdfium2": "5.8.0",
+    "Pillow": "12.3.0",
+    "numpy": "2.3.5",
+    "python": "3.13.5"
+  },
+  "objects": 20,
+  "image_xrefs": [
+    6,
+    12
+  ],
+  "image_encoding": "DCTDecode",
+  "margin_pt": 2,
+  "scope": "Transcribed selected metrics from actual local output, not byte-identical result JSON",
+  "original_local_report_sha256": "b8b7976ca20a0ec4e476ca6f909525c8f44aaf4b4fc83f1f28ec75679dc182cb",
+  "original_local_script_sha256": "3b5ebafc9b2aaf68fc939e1d03b280423a28986b4c9865748465c6ae05da072c",
+  "results": [
+    {
+      "position": "upper",
+      "index": 1,
+      "resource": "7243714b5aaca35dc715d2a8b06e766d9e16e6195a071da4124027677adc4d46",
+      "png_sha256": "8a3a65c5070a774895a66bc31fb8bb0dd5ad54ec45d729a906114219b3130ab0",
+      "overlay_count": 10,
+      "excluded_pixels": 5870,
+      "excluded_fraction": 0.037312484108822784,
+      "fraction_squared_error_excluded": 0.9966133816964042,
+      "full": {
+        "n": 157320,
+        "r": 0.5473346493727764,
+        "mae": 2.2058161708619375,
+        "sd": [
+          13.918375814623284,
+          25.45890977926048
+        ]
+      },
+      "outside": {
+        "n": 151450,
+        "r": 0.9963805767251434,
+        "mae": 0.17634862991086167,
+        "sd": [
+          14.180537490110028,
+          14.517822063253027
+        ]
+      },
+      "inside": {
+        "n": 5870,
+        "r": null,
+        "mae": 54.56746166950596,
+        "sd": [
+          0.6367608363629111,
+          96.26100176563531
+        ]
+      },
+      "wrong_resource_control": {
+        "n": 151450,
+        "r": -0.02531247925619984,
+        "mae": 3.5746384945526577,
+        "sd": [
+          9.283864077178938,
+          14.517822063253027
+        ]
+      }
+    },
+    {
+      "position": "lower",
+      "index": 13,
+      "resource": "8576cdd81bc1ea3f23bc10857ce9bc2e8dac6d05e22b7adc59fd24da8eefb1b3",
+      "png_sha256": "ce96bf9fdcd17c2a2cebb7621ef221faabd037d0f594239aa2b1c568976f9328",
+      "overlay_count": 6,
+      "excluded_pixels": 2616,
+      "excluded_fraction": 0.016628527841342486,
+      "fraction_squared_error_excluded": 0.9980531457582908,
+      "full": {
+        "n": 157320,
+        "r": 0.5331069892409632,
+        "mae": 1.04534706331045,
+        "sd": [
+          9.113759668972843,
+          16.751004163468412
+        ]
+      },
+      "outside": {
+        "n": 154704,
+        "r": 0.9976509286684556,
+        "mae": 0.10025597269624574,
+        "sd": [
+          9.18635509808858,
+          9.17708531601869
+        ]
+      },
+      "inside": {
+        "n": 2616,
+        "r": null,
+        "mae": 56.93577981651376,
+        "sd": [
+          1.5877800101735202,
+          94.17704632339212
+        ]
+      },
+      "wrong_resource_control": {
+        "n": 154704,
+        "r": -0.0251676646756025,
+        "mae": 3.479147274795739,
+        "sd": [
+          14.032661999272038,
+          9.17708531601869
+        ]
+      }
+    }
+  ]
+}

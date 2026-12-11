@@ -1,0 +1,93 @@
+{
+  "executed_commit": "1979abc6c24d04c0c56ec3e9755769bb1a0723fb",
+  "code_blobs": {
+    "scanner": "d46d88543a0e9042486762eefec26819d03afd11",
+    "benchmark": "eae19a231f946e530c28f331cb314f0610afaa04"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0",
+    "opencv": "4.13.0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "seed": 20261210,
+  "positives": 96,
+  "negatives": 80,
+  "tp": 96,
+  "fn": 0,
+  "fp": 6,
+  "negative_no_candidate": 72,
+  "negative_abstain": 2,
+  "recall": 1,
+  "negative_candidate_rate": 0.075,
+  "passes_gate": false,
+  "exit_code": 1,
+  "groups": {
+    "exact": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "jpeg": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "resize": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "flip": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "rotation": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "intensity": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "crop": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "crop_flip": {
+      "pairs": 12,
+      "candidates": 12,
+      "abstain": 0
+    },
+    "distinct_base": {
+      "pairs": 66,
+      "candidates": 0,
+      "abstain": 0
+    },
+    "same_layout": {
+      "pairs": 12,
+      "candidates": 6,
+      "abstain": 0
+    },
+    "low_information": {
+      "pairs": 2,
+      "candidates": 0,
+      "abstain": 2
+    }
+  },
+  "local_output_sha256": {
+    "summary": "3f911735ff72408b54cdb7b21d1f1e48c1d2fb80e0e7ed1c3423ca7d3428629a",
+    "pairs": "4e7bd968b0318c81aca91b4feb61608659cc443e6e33948ab9a52d2613f0c2c4"
+  },
+  "github_run": {
+    "id": 48531292196,
+    "status_at_review": "in_progress_dependency_install"
+  },
+  "real_images_screened": 0
+}

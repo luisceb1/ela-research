@@ -1,0 +1,28 @@
+name: SIA-05 selected-page coverage recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r integrity/image_scanner/pdf_intake/requirements.txt
+      - name: Require strict software controls
+        run: python -m unittest discover -s integrity/image_scanner/pdf_intake -v
+      - name: Exact-source selected-page recovery
+        run: python integrity/image_scanner/pdf_intake/pilot/run_coverage_selected.py "${RUNNER_TEMP}/sia05-selected-coverage"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selected-paper-coverage-metadata
+          path: ${{ runner.temp }}/sia05-selected-coverage/report.json
+          retention-days: 30
+          if-no-files-found: error

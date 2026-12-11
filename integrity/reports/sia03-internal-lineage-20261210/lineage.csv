@@ -1,0 +1,16 @@
+id,source_cluster,category,report_path,units_represented,unit_type,dependency_note
+Z1,GSE252892,measurement,reports/gse252892-audit-verification-20261114/REPORT.md,2,library,initial UNC13A
+Z2,GSE252892,measurement,reports/gse252892-stmn2-result-20261115/REPORT.md,2,library,same two libraries as Z1; different locus
+Z3,GSE252892,expanded_measurement,reports/stmn2-remaining-result-20261116/REPORT.md,6,library,includes Z2 plus four libraries
+Z4,GSE252892,technical_replay,reports/stmn2-real-replay-20261118/REPORT.md,6,library,same inputs as Z3
+Z5,GSE252892,technical_replay,reports/stmn2-hetzner-pilot-20261126/REPORT.md,1,library,one already measured control from Z3
+T1,PRJDB19918,measurement,reports/prjdb19918-metadata-intake-20261126/PILOT_CLOSURE.md,2,library,two treated libraries; insufficient cryptic support
+A1,GSE304550,measurement,reports/alessandrini-5f-20261122/REPORT.md,8,library,initial two arms
+A2,GSE304550,expanded_measurement,reports/gse304550-factorial-20261126/REPORT.md,16,library,includes A1 plus eight libraries
+E1,E-MTAB-15433,measurement,reports/emtab15433-metadata-intake-20261126/PILOT_CLOSURE.md,2,library,A1/C1
+E2,E-MTAB-15433,expanded_measurement,reports/emtab15433-metadata-intake-20261126/FOLLOWUP_CLOSURE.md,4,library,cumulative table includes E1 plus B1/D1
+E3,E-MTAB-15433,expanded_measurement,reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md,16,library,includes E2 plus twelve libraries
+E4,E-MTAB-15433,conditional_sensitivity,reports/emtab15433-thinning-20261209/REPORT.md,16,library,uses E3 count matrix; no actual downsampling
+K1,Keuss_Fig4d,conditional_reanalysis,reports/k26-conditional-replay-20261111/REPORT.md,89,observation,three reported blocks; nesting unresolved
+I1,Ikegami_Fig2c,source_reanalysis,reports/ikegami-source-replay-20261110/REPORT.md,35,case,selected Fig2c only; original report covers other panels
+I2,Ikegami_Fig2c,conditional_reanalysis,reports/ikegami-subtype-conditioning-20261110/REPORT.md,35,case,same cases as I1

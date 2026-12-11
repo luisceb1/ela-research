@@ -1,0 +1,5 @@
+study,source_unit,recorded_roster,model_or_dependence_handling,inference_limit
+guise,donor,3 ALS and 2 controls stratified with 100 neurons,limma donor dependence described,exact design and covariance not replayed
+feneberg,donor,16 ALS and 8 controls plus 8 PD and 8 AD,t tests and BH by contrast,within donor tissue and fraction dependence plus target n unknown
+spiteri,donor,10 ALS and 5 controls four regions,limma mixed modelling described,repeated regions not independent donors
+aly,pooled sample,one pool per group with 10 donors and two technical repeats,multiple t tests and BH reported,between donor variance unavailable in pooled discovery

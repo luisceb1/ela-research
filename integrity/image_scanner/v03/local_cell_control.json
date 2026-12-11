@@ -1,0 +1,103 @@
+{
+  "protocol_commit": "e9498f734c9fa237d59ee784cfe16b6bbc803b5a",
+  "source": {
+    "name": "skimage.data.cell",
+    "url": "https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.cell",
+    "doi": "10.1364/OE.26.010729",
+    "rights": "CC0",
+    "bytes": 74183,
+    "sha256": "8d23a7fb81f7cc877cd09f330357fc7f595651306e84e17252f6e0a1b3f61515",
+    "shape": [
+      660,
+      550
+    ],
+    "sd": 23.889547046472426,
+    "highpass_sd": 0.8496888279914856
+  },
+  "code_blobs": {
+    "scanner": "d46d88543a0e9042486762eefec26819d03afd11",
+    "scanner_v02": "7dfb4c5c94c76df10d12d80fa108088c36d31c47"
+  },
+  "execution": "local Python; equivalent frozen transformation generator; detector blobs matched",
+  "versions": {
+    "python": "3.13.5",
+    "opencv": "4.13.0",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0",
+    "skimage": "0.26.0"
+  },
+  "local_full_result_sha256": "6c5ccab8016e269749b55060217b971d6fef2028256628e6815259eb6d7bd9f8",
+  "pairs": [
+    {
+      "group": "exact",
+      "v01": "candidate",
+      "v02": "candidate",
+      "method": "exact_bytes"
+    },
+    {
+      "group": "jpeg70",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "jpeg50",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "resize",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "flip",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "rotation",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "intensity",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "crop",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "crop_flip",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    },
+    {
+      "group": "resize_flip_jpeg",
+      "v01": "abstain",
+      "v02": "abstain",
+      "method": "low_information"
+    }
+  ],
+  "positive_candidates": 1,
+  "positive_abstentions": 9,
+  "negative_pairs": 0,
+  "gate": null,
+  "bbbc_run": {
+    "id": 48535384065,
+    "job": 149113232757,
+    "status": "in_progress",
+    "conclusion": null,
+    "summary_from_log": null
+  }
+}

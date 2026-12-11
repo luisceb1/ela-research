@@ -1,0 +1,11 @@
+id,doi,expected_first_author,reference_year,project_source
+brown,10.1038/s41586-022-04436-3,Brown,2022,reports/integrated-evidence-audit-20261126/REPORT.md
+ma,10.1038/s41586-022-04424-7,Ma,2022,reports/integrated-evidence-audit-20261126/REPORT.md
+guise,10.1016/j.celrep.2023.113636,Guise,2024,reports/cross-study-proteomics-audit-20261126/REPORT.md
+aly,10.1007/s00401-023-02611-y,Aly,2023,reports/cross-study-proteomics-audit-20261126/SPITERI_ALY.md
+zeng,10.1038/s41593-025-02049-3,Zeng,2025,reports/integrated-evidence-audit-20261126/REPORT.md
+tanaka,10.1038/s42003-025-08463-4,Tanaka,2025,reports/integrated-evidence-audit-20261126/REPORT.md
+feneberg,10.1186/s40478-025-02084-y,Feneberg,2025,reports/cross-study-proteomics-audit-20261126/REPORT.md
+keuss,10.1038/s41586-026-11256-2,Keuss,2026,reports/integrated-evidence-audit-20261126/REPORT.md
+alessandrini,10.1016/j.neuron.2025.11.001,Alessandrini,2026,reports/integrated-evidence-audit-20261126/REPORT.md
+ikegami,10.1186/s40478-026-02400-0,Ikegami,2026,reports/integrated-evidence-audit-20261126/REPORT.md

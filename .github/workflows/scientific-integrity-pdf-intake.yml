@@ -1,0 +1,24 @@
+name: Scientific integrity PDF intake controls
+on:
+  pull_request:
+    paths:
+      - 'integrity/image_scanner/pdf_intake/**'
+      - '.github/workflows/scientific-integrity-pdf-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pdf-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned PDF intake dependencies
+        run: python -m pip install -r integrity/image_scanner/pdf_intake/requirements.txt
+      - name: Generated PDF occurrence and admission controls
+        run: python -m unittest discover -s integrity/image_scanner/pdf_intake -v

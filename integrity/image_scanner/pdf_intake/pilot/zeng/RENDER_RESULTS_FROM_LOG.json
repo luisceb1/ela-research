@@ -1,0 +1,129 @@
+{
+  "run": 48582414662,
+  "job": 149279483526,
+  "executed_commit": "af4bc5a0e779bba03b057611be7362845fd5e092",
+  "report": {
+    "checks": [
+      {
+        "bbox": [
+          24.75,
+          407.25,
+          474,
+          741.75
+        ],
+        "native_size": [
+          464,
+          346
+        ],
+        "occurrence": 1,
+        "position": "upper",
+        "render_check": {
+          "luminance_correlation": 0.5473346493727764,
+          "luminance_sd": [
+            13.918375814623282,
+            25.45890977926048
+          ],
+          "manual_identity_verified": false,
+          "mean_absolute_rgb_error": 2.2058161708619375,
+          "sampled_pixels": 157320,
+          "status": "inconclusive",
+          "thresholds": {
+            "max_mae": 12,
+            "min_corr": 0.95,
+            "min_sd": 8
+          }
+        },
+        "resource": "7243714b5aaca35dc715d2a8b06e766d9e16e6195a071da4124027677adc4d46"
+      },
+      {
+        "bbox": [
+          96.75,
+          101.25,
+          495.75,
+          399
+        ],
+        "native_size": [
+          464,
+          346
+        ],
+        "occurrence": 2,
+        "position": "lower",
+        "render_check": {
+          "luminance_correlation": 0.5331069892409632,
+          "luminance_sd": [
+            9.113759668972843,
+            16.75100416346841
+          ],
+          "manual_identity_verified": false,
+          "mean_absolute_rgb_error": 1.04534706331045,
+          "sampled_pixels": 157320,
+          "status": "inconclusive",
+          "thresholds": {
+            "max_mae": 12,
+            "min_corr": 0.95,
+            "min_sd": 8
+          }
+        },
+        "resource": "8576cdd81bc1ea3f23bc10857ce9bc2e8dac6d05e22b7adc59fd24da8eefb1b3"
+      }
+    ],
+    "detector_calls": 0,
+    "doi": "10.1038/s41593-025-02049-3",
+    "figure": "Source Data Fig. 5c",
+    "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41593-025-02049-3/MediaObjects/41593_2025_2049_MOESM7_ESM.pdf",
+    "http_status": 200,
+    "intake_status": "completed",
+    "manual_mapping_verified": false,
+    "misconduct_inference": false,
+    "pdf_bytes": 53293,
+    "pdf_sha256": "c24736ef700174906839ac95e9ba463d4920e0700f1ed1af4bc2d5f7c3e19f65",
+    "pixel_redistribution": false,
+    "render_scale": 2,
+    "render_shape": [
+      1584,
+      1224,
+      3
+    ],
+    "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41593-025-02049-3/MediaObjects/41593_2025_2049_MOESM7_ESM.pdf",
+    "status": "completed",
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdfium2": "5.8.0"
+    }
+  },
+  "artifact": {
+    "id": 16423251188,
+    "zip_bytes": 995,
+    "zip_sha256": "a9755d3b0d5fdacd6f61bc671c5491c0dd7e5d45437d5bb87cb16aea54fc3eb8",
+    "report_sha256": "12f48adc694ffaac007528f680eb3ffbf047bf10555af92704866a2d8fb611f0",
+    "crc_verified": true,
+    "hashes_independently_verified": true
+  },
+  "posthoc_aggregate_diagnostics": [
+    {
+      "position": "upper",
+      "n": 157320,
+      "rho": 0.5473346493727764,
+      "native_sd": 13.918375814623282,
+      "rendered_sd": 25.45890977926048,
+      "variance_ratio": 3.3458193335313227,
+      "ols_slope": 1.0011616041294427,
+      "centered_residual_sd": 21.30691403702353,
+      "centered_difference_sd": 21.306920171009814,
+      "explained_variance": 0.2995752184040201
+    },
+    {
+      "position": "lower",
+      "n": 157320,
+      "rho": 0.5331069892409632,
+      "native_sd": 9.113759668972843,
+      "rendered_sd": 16.75100416346841,
+      "variance_ratio": 3.3782092687159793,
+      "ols_slope": 0.979845609353877,
+      "centered_residual_sd": 14.17215079582997,
+      "centered_difference_sd": 14.173341079541553,
+      "explained_variance": 0.28420306197756445
+    }
+  ],
+  "scope": "log reconstruction and separately verified original metadata artifact; posthoc algebra from reported population moments, not raw-pixel analysis"
+}

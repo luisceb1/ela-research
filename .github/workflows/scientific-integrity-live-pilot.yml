@@ -1,0 +1,31 @@
+name: SIA-01 bounded live Crossref pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crossref-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline tests
+        run: python3 -m unittest discover -s integrity/tests -v
+      - name: Bounded live retrieval
+        run: python3 integrity/scripts/check_sources.py --output "${RUNNER_TEMP}/sia01"
+      - name: Report summary
+        if: always()
+        run: |
+          if [ -f "${RUNNER_TEMP}/sia01/report.json" ]; then
+            cat "${RUNNER_TEMP}/sia01/report.json"
+          fi
+      - name: Retain evidence including failed controls
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sia01-crossref-evidence
+          path: ${{ runner.temp }}/sia01/
+          retention-days: 30
+          if-no-files-found: error

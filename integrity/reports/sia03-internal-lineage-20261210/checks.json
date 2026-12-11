@@ -1,0 +1,23 @@
+{
+  "baseline": "f4d0113e58f98a961aeeea8037497e4a3133707a",
+  "checks": {
+    "selected_reports": 15,
+    "source_clusters": 6,
+    "zeng_unc_stmn_overlap": 2,
+    "zeng_unique_gsm": 6,
+    "alessandrini_initial_final_overlap": 8,
+    "alessandrini_unique_runs": 16,
+    "emtab_unique_runs": 16,
+    "emtab_pilot_final_overlap": 2,
+    "emtab_followup_final_overlap": 4,
+    "selected_unique_rnaseq_library_ids": 40
+  },
+  "source_blobs": {
+    "alessandrini_initial": "ae0429bb9c11552144f0230c3bbb93eacc69eea9",
+    "alessandrini_final": "db54d9867a20857b78e3ba6551bf64ee64bbd205",
+    "zeng_stmn2": "cf33d03ab59b852ebeccb4bc3ed40453868faed2",
+    "zeng_unc13a": "3cfaf0b517eab2f5428b7e97f54136698c4f8689",
+    "emtab_final": "0342e0fdd69fa25f754613c9e1482e4351664525"
+  },
+  "scope": "Executed JS identifier checks on archived metadata; no biological independence inference"
+}

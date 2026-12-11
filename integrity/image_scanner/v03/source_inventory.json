@@ -1,0 +1,54 @@
+{
+  "upstream": "vimal-isi-edu/BioFors",
+  "commit": "19a2b9b10471d4ca053a457978cfe03ea9c8c8eb",
+  "blobs": {
+    "edd_gt": {
+      "sha": "490118de8011a58a564e089ca21cc645ef5b78bf",
+      "bytes": 80056
+    },
+    "edd_test_pairs": {
+      "sha": "6e1a08ed598c02b331cc691fb2cd281afa35049a",
+      "bytes": 10398976
+    },
+    "classification": {
+      "sha": "7a1e028c528d7471c9b41e8511a65bcbdab46438",
+      "bytes": 1286497
+    },
+    "eval_edd": {
+      "sha": "a863f7011273874d2bc09b37f4387daf019a1c24"
+    },
+    "license": {
+      "sha": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+    }
+  },
+  "metadata_checks": {
+    "edd_annotated_documents": 308,
+    "edd_test_roster_documents": 335,
+    "positive_pairs": 1043,
+    "distinct_positive_panels": 1547,
+    "annotated_boxes": 2475,
+    "invalid_coordinate_shapes": 0,
+    "reverse_pair_duplicates": 0,
+    "category_counts": {
+      "Blot/Gel": 523,
+      "Microscopy": 395,
+      "FACS": 82,
+      "Macroscopy": 43
+    },
+    "missing_classifications": 0,
+    "cross_category_pairs": 0,
+    "selected_pairs": 24,
+    "selected_documents": 12,
+    "selected_panels": 36
+  },
+  "image_archive": {
+    "url": "https://drive.google.com/file/d/1UVSJ6h7r8pmOWYZkqWeAZ_YvwbFr1wV3/view?usp=sharing",
+    "status": "sign_in_page_observed; archive bytes and terms unverified"
+  },
+  "alternative": {
+    "name": "BINDER",
+    "doi": "10.7910/DVN/9YTD9Z",
+    "status": "repository confirmed; Dataverse access challenge, file inventory unverified"
+  },
+  "real_images_screened": 0
+}

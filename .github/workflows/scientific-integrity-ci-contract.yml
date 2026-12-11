@@ -1,0 +1,40 @@
+name: Scientific integrity experiment execution contract
+on:
+  pull_request:
+    paths:
+      - 'integrity/scripts/run_experiment.py'
+      - 'integrity/tests/test_experiment_contract.py'
+      - '.github/workflows/scientific-integrity-ci-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline contract tests
+        run: python -m unittest discover -s integrity/tests -p test_experiment_contract.py -v
+      - name: Install pinned image dependencies
+        run: python -m pip install -r integrity/image_scanner/requirements.txt
+      - name: Replay known negative synthetic experiment (no new scientific inference)
+        run: python integrity/scripts/run_experiment.py --profile partial-v05 --report "${RUNNER_TEMP}/known-negative/summary.json" -- python integrity/image_scanner/benchmark_v05_partial.py "${RUNNER_TEMP}/known-negative"
+      - name: Require actual completed experiment and preserved negative gate
+        run: |
+          python -c 'import json,os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"known-negative"/"execution_status.json"; s=json.loads(p.read_text()); assert s["execution"]=="completed" and s["scientific_gate"]=="failed" and s["original_exit_code"]==1 and s["positive_candidates"]==16 and s["negative_candidates"]==0, s'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-contract-negative-replay
+          path: ${{ runner.temp }}/known-negative/
+          retention-days: 30
+          if-no-files-found: error

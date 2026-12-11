@@ -1,0 +1,21 @@
+name: SIA-05 BBBC007 header diagnosis
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install Pillow==12.0.0
+      - run: python integrity/image_scanner/inspect_bbbc007.py "${RUNNER_TEMP}/bbbc-schema.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bbbc007-header-diagnosis
+          path: ${{ runner.temp }}/bbbc-schema.json
+          retention-days: 30
