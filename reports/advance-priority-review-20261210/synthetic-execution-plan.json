@@ -1,0 +1,189 @@
+{
+  "schema": "ela-depth-execution-v1",
+  "request": {
+    "schema": "ela-depth-request-v1",
+    "mode": "synthetic",
+    "inputs": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/inputs.json",
+    "fastp": "/workspace/scratch/757f5fb5af9b/depth-tools/fastp.0.23.4",
+    "hisat2": "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2",
+    "index_prefix": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial",
+    "index_files": [
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.1.ht2",
+        "bytes": 4195194,
+        "sha256": "b60585855eee0a581b72285954756a46b681f74bce4890b47b78dca5540cea7d"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.2.ht2",
+        "bytes": 428,
+        "sha256": "66ced95786ddfae931c1f4cc14a5d02740c67389321ecf98fcfb9d54b570f370"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.3.ht2",
+        "bytes": 80,
+        "sha256": "cd722a2c784240699d7c60e3c14318561cccf1af6049a9950e9b1990f686e274"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.4.ht2",
+        "bytes": 421,
+        "sha256": "bfc301d777733332bcde663f1b5fa9b8e4de1870d8436c2375d576d54f5065ed"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.5.ht2",
+        "bytes": 97805,
+        "sha256": "efbefa4c358a2c517587b5ba2464adc8c5032867a49679438fcc12249ba0af5e"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.6.ht2",
+        "bytes": 502,
+        "sha256": "d48bde9076516b48070e35558c6f89e368c8649abbac55b97b61c2f6ab19e131"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.7.ht2",
+        "bytes": 12,
+        "sha256": "ca888f40c3caca805b37a5434c75de5550616e0795e7602fb91156f22dd90851"
+      },
+      {
+        "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/artificial.8.ht2",
+        "bytes": 8,
+        "sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      }
+    ],
+    "expected_baseline": {
+      "counts": {
+        "STMN2": {
+          "canonical": 60,
+          "cryptic": 60
+        },
+        "UNC13A": {
+          "canonical": 60,
+          "cryptic_left": 60,
+          "cryptic_right": 60
+        }
+      },
+      "qc": {
+        "sam_records": 600,
+        "alignment_groups": 300,
+        "eligible_groups": 300,
+        "marked_duplicate_records": 0,
+        "rejected_groups": 0
+      }
+    },
+    "limits": {
+      "cpus": 2,
+      "wall_seconds": 180,
+      "rss_bytes": 2147483648,
+      "address_space_bytes": 4294967296,
+      "output_bytes": 1073741824,
+      "reserve_bytes": 268435456
+    },
+    "run_root": "/workspace/scratch/757f5fb5af9b/depth-sealed-final-execution"
+  },
+  "request_binding": {
+    "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/request-sealed-final.json",
+    "bytes": 2672,
+    "sha256": "82ec246f35232b3b86dc30bb91c3d49f9252bf026599c4550a55eff94eb84718"
+  },
+  "inputs_binding": {
+    "path": "/workspace/scratch/757f5fb5af9b/depth-fixture-v1/inputs.json",
+    "bytes": 471,
+    "sha256": "ae3e1ab543b2b032ada94738c0e82517f53cbcc8114609d63963761239bdc186"
+  },
+  "tools": [
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/depth-tools/fastp.0.23.4",
+      "bytes": 10946176,
+      "sha256": "4037508afcfa41e85586d4f06bb001bb73d9f29f159fb264c59b98deff27d377"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2",
+      "bytes": 20172,
+      "sha256": "5e864784ac20d0bd195a577ab022c9f1fe124017be85b831e31e925befc795c1"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/depth-tools/DaehwanKimLab-hisat2-0d24432/hisat2-align-s",
+      "bytes": 13472256,
+      "sha256": "3ce7314fb05e020a4cc98345b0b8e6e1b402bcf41b0d1e9f6777721c77cda8ef"
+    }
+  ],
+  "code": [
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/depth_pipeline.py",
+      "bytes": 20777,
+      "sha256": "5e16be04d32d4a3f132b683fec60efc37f7b841245bbd3f5beff792dc1b6cb17"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/depth_pair_mask.py",
+      "bytes": 18530,
+      "sha256": "5e4eaa972d5f12ccfbc8b62d78e6b49a4d9d5036ac0ec93a7cbf52a1a1c67259"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/infrastructure/hetzner/emtab15433_counter.py",
+      "bytes": 1494,
+      "sha256": "02fa8d87d2db19d494e702b3b7021c6bc3fa89b5975419146b5d7786a1fd87dc"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/run_gse252892_local.py",
+      "bytes": 29839,
+      "sha256": "0fc6a7a69a5758c7980d22eddcafb78bb8d16596529f83975aca83b437c6a2cf"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/stmn2_paired_control_counts.py",
+      "bytes": 2547,
+      "sha256": "f0c6bf58b9dcabe5caa5b668b9ad0a994f83f1b925abf0ff756deb17790922e5"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/prepare_gse252892_local.py",
+      "bytes": 6173,
+      "sha256": "cd21092c55cf23d9698485f192e16b7564e23d1d35c63e05c3c80a326605aba8"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/gse252892_range_transport.py",
+      "bytes": 14350,
+      "sha256": "c05b20dadade749f1d137249ff289bb77770424d5618498ea4fed085dbac4649"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/gse252892_retained_blocks.py",
+      "bytes": 5828,
+      "sha256": "7465277502a742674cd6a88a30d4747f798601e2db51440645dff1860f488d0e"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/gse252892_after_sampler.py",
+      "bytes": 9818,
+      "sha256": "9d15774273546f6cc4cca1b490f1665cd2699e2fb57094cd26b72d0e44e5fad2"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/gse252892_after_interop.py",
+      "bytes": 4947,
+      "sha256": "bfd0233681af3c3699699397e3731807650760ba490f08697d9500275a492107"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/gse252892_drvfs.py",
+      "bytes": 1189,
+      "sha256": "1eeab298f0342f4b40a46b0a62e2e035c06461df30703a52b225123f467406d3"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/scripts/gse252892_after_interrupt.py",
+      "bytes": 3174,
+      "sha256": "7ac52ae677a3a7469ea3890abcc132516b608c58518cdd8db244dd670f90e534"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/research/references/unc13a_targets_sealed.json",
+      "bytes": 1977,
+      "sha256": "e35f6e05016b30eab89f8d3aacc2d4ec101840e24e2b6f07159e6c5235d0bc3a"
+    },
+    {
+      "path": "/workspace/scratch/757f5fb5af9b/ela-research/research/references/stmn2_targets_sealed.json",
+      "bytes": 4293,
+      "sha256": "df954f2bf30f90250eadf541e54a18abdfa3d9af841f89849aad65238807bba1"
+    }
+  ],
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ]
+}

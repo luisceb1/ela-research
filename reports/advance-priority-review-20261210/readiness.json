@@ -1,0 +1,16 @@
+{
+  "source_compressed_bytes": 17006579423,
+  "index_shard_bytes": 4664041946,
+  "source_plus_index_bytes": 21670621369,
+  "workspace_free_bytes": 17083535360,
+  "exact_source_filenames_found": {
+    "ERR15368327_1.fastq.gz": [],
+    "ERR15368327_2.fastq.gz": [],
+    "ERR15368335_1.fastq.gz": [],
+    "ERR15368335_2.fastq.gz": []
+  },
+  "cgroup_memory_limit": "unavailable",
+  "interpretation": "Local readiness inventory only; source-plus-index size excludes all working files",
+  "date": "2026-12-10",
+  "scope": "This workspace only; other hosts and renamed files were not searched"
+}

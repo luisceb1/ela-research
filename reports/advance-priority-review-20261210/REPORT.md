@@ -41,7 +41,7 @@ For the primary scientific objective, use the [collaboration brief](COLLABORATIO
 
 The existing 24-hour study brief remains the analysis proposal. Assay equivalence margins, sample size, validation structure and the working predictive-gain margin must be agreed before target outcomes. No fixed arbitrary number of differentiations is asserted sufficient. Failure of current-activity equivalence yields an indeterminate history comparison, not a positive history result.
 
-The secondary technical study has a bounded [pilot protocol](DETECTABILITY_PILOT.md) and tested [mask/count/compare components](SOFTWARE.md). These are preparation only; full pipeline integration and real-data execution remain pending. A component test environment is available, but admitted inputs, the verified alignment environment and resource ceiling are not. The original E-MTAB raw files were deleted according to the final audit. Its prior completion budget does not carry over. Do not reacquire 132 GB or launch paid resources under this document.
+The secondary technical study has a bounded [pilot protocol](DETECTABILITY_PILOT.md) and tested [mask/count/compare components](SOFTWARE.md). The [integrated executor](PIPELINE.md) is now verified on artificial FASTQs; real-data execution remains pending. A native synthetic test environment is verified, but admitted study inputs and a justified real-data resource allocation are absent. The original E-MTAB raw files were deleted according to the final audit. Its prior completion budget does not carry over. Do not reacquire 132 GB or launch paid resources under this document.
 
 ## Stop rules and priority
 

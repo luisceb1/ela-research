@@ -50,8 +50,8 @@ python scripts/depth_pair_mask.py compare --full /run/A1-full-mask101.json --red
 
 Replace the uppercase hash placeholder with the pinned execution-manifest digest.
 The reduced BAM must be generated separately by the frozen fastp/HISAT2 pipeline
-from this bundle's selected FASTQs. That resource-bounded integration and actual
-execution are not included. The utility has no network or cloud-launch operation,
+from this bundle's selected FASTQs. The [integrated executor](PIPELINE.md) now provides supervised processing and has
+passed native artificial-FASTQ controls. Real-study execution remains pending. The utility has no network or cloud-launch operation,
 but it does not enforce disk, CPU or wall-time ceilings. All such limits, immutable
 input/reference/code identities and environment checks belong in the future
 execution manifest/runner before real use. One library/seed is processed per call.
@@ -65,8 +65,9 @@ conventions, duplicate rejection, deterministic output, failure cleanup, preserv
 existing outputs, group membership/contiguity, provenance compatibility and count
 comparison. Generated BAMs exercise all five real target definitions through the
 unchanged counter and retain its MAPQ rejection. A CLI smoke control covers sample,
-count and compare. BAM fixtures are constructed directly: fastp/HISAT2 were not run,
-and none of these records are experimental evidence. Full-repository CI is a
+count and compare. The original 26 BAM-component fixtures are constructed directly. The separate
+[integrated validation](PIPELINE.md) now also runs actual fastp/HISAT2 on artificial
+FASTQs; neither class of control is experimental evidence. Full-repository CI is a
 separate check for the exact submitted commit.
 
 ```sh
