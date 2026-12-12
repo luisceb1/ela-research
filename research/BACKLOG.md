@@ -1,8 +1,12 @@
-# Current backlog — 11 December 2026
+# Current backlog — 12 December 2026
 
 ## Cervical pilot feasibility — 12 December 2026
 
 [Methods and synthetic checks](../reports/gse287256-feasibility-20261212/REPORT.md). GSE287256 public labels reconciled across 12 runs. Treat as a small feasibility pilot. Verify donor independence and junction counts before evaluating any inputs. SRP064478 is a separate metadata lead. No raw launch or molecular results in this update.
+
+## Claim-level evidence lineage decision — 11 December 2026
+
+[Bounded review](../reports/evidence-lineage-gate-20261211/REPORT.md): Newton 2026 already provides cross-context cryptic-splicing meta-analysis, independent tissue validation and explicit sample-overlap accounting. Keep lineage as quality control, not a standalone originality claim. Four selected Brown/Ma RNA-seq analysis links resolve to two named source families, not four verified independent cohorts; Liu RNA-seq subseries GSE126542 is part of GSE126543. Newton's supplementary quantifications and new tissue cohort are a concrete candidate for schema-first admission, pending exact event/assay and unit mapping and a question beyond published analyses. No outcome analysis or raw acquisition scheduled.
 
 ## Detectability originality decision — 11 December 2026
 
