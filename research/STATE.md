@@ -1,5 +1,9 @@
 # Current research state — 11 December 2026
 
+## Cervical pilot feasibility — 12 December 2026
+
+[Methods and synthetic checks](../reports/gse287256-feasibility-20261212/REPORT.md). GSE287256 public labels reconciled across 12 runs. Treat as a small feasibility pilot. Verify donor independence and junction counts before evaluating any inputs. SRP064478 is a separate metadata lead. No raw launch or molecular results in this update.
+
 ## Detectability originality decision — 11 December 2026
 
 [Bounded literature review](../reports/advance-priority-review-20261210/DETECTABILITY_ORIGINALITY_20261211.md): differential RNA-seq detectability is established prior art, including RT-qPCR confirmation in 2022. Depth subsampling and alignment-order sensitivity are also known. Keep the A1/C1 real-read pilot paused pending a material decision-changing technical question; no new execution. Evidence-lineage mapping is a candidate only if overlap changes a defined claim. The matched-history circUNC13A contrast remains the collaborator-dependent biological priority.
