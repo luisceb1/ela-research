@@ -12,7 +12,9 @@ Independent, AI-assisted research on the transcriptomic consequences of nuclear 
 
 [PFKP context-specific evidence audit and cycle closure (27 November 2026)](reports/pfkp-context-audit-20261127/REPORT.md) records the donor-coverage failure, contrasting RNA and protein observations and limitations of the new analyses. No uniform direction or comparable independent protein replication established.
 
-Current status: **27 November 2026**, including the completed local six-library STMN2 FASTQ replay audit and the fixed independent-host pilot for one library. Read [STATE](research/STATE.md) for the concise evidence and limits. Older reports preserve the work and its errors; later corrections take precedence. This is not a certification of the entire historical archive.
+**Research status as of 12 December 2026.** The [E-MTAB-15433 technical audit](reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) covers 16 libraries from one deposited study. The [source review](reports/evidence-lineage-gate-20261211/REPORT.md) explains where published analyses reuse cohorts. The [GSE287256 feasibility pilot](reports/gse287256-feasibility-20261212/REPORT.md) checks public sample labels and statistical power under hypothetical scenarios. Independent biological replication remains unverified.
+
+Read [STATE](research/STATE.md) for recent decisions and [BACKLOG](research/BACKLOG.md) for open questions. The table below summarizes selected earlier work. Later corrections take precedence over historical reports.
 
 | Question | Supported result | Main limitation |
 |---|---|---|
