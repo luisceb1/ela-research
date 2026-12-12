@@ -1,4 +1,8 @@
-# Current backlog — 11 December 2026
+# Current backlog — 12 December 2026
+
+## Cervical pilot feasibility — 12 December 2026
+
+[Methods and synthetic checks](../reports/gse287256-feasibility-20261212/REPORT.md). GSE287256 public labels reconciled across 12 runs. Treat as a small feasibility pilot. Verify donor independence and junction counts before evaluating any inputs. SRP064478 is a separate metadata lead. No raw launch or molecular results in this update.
 
 ## Claim-level evidence lineage decision — 11 December 2026
 
