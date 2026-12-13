@@ -1,7 +1,7 @@
 name: Private four-library verified transfer
 on:
   push:
-    branches: ['pilot/verified-49146639554']
+    branches: ['pilot/archive-49152746536']
 permissions:
   contents: read
 concurrency:
@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/verified-49146639554' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == '6c69c1825607330f24bb2f1a2ee33c45bfded18c' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/archive-49152746536' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'e27d2aa0b2789e2ed168b0d588f657bf3bd11aad' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 325
     env:
@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: /usr/bin/python3 infrastructure/private-four/check.py
-      - name: Compare eight file records with ENA before provisioning
+      - name: Check pinned ENA snapshot and query live portal
         env:
           PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
         run: /usr/bin/python3 infrastructure/private-four/launch.py metadata > "$RUNNER_TEMP/metadata.log" 2>&1
@@ -42,7 +42,7 @@ jobs:
           compression-level: 0
   verify-cleanup:
     needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/verified-49146639554' && github.actor == github.repository_owner
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/archive-49152746536' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
