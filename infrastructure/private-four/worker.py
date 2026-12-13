@@ -43,12 +43,28 @@ def pair(row,staged=False,report=None):
    if report:report(p,*args)
   ranges.fetch('https://'+url,p,size,md,progress)
 
+def prefetch(row,i):
+ import ranges
+ started=time.monotonic()
+ name=row['run_accession']+'_'+str(i+1)+'.gz'
+ url,size,md=[row[x].split(';')[i] for x in ('fastq_ftp','fastq_bytes','fastq_md5')]
+ assert url.endswith('/'+name.replace('.gz','.fastq.gz'))
+ ranges.fetch('https://'+url,name,size,md,lambda *a:print(name,*a,flush=True))
+ run('gzip','-t',name,timeout=600)
+ return name,started,time.monotonic()
+
+def schedule(pool,rows):
+ return {r['run_accession']:[pool.submit(prefetch,r,i) for i in (0,1)] for r in rows}
+
 def main():
  start=time.monotonic()
  assert shutil.disk_usage('.').free>120*10**9
  rows=list(csv.DictReader(open('pilot.csv')))
  assert len(rows)==4 and len(set(r['run_accession'] for r in rows))==4
  pair(rows[0],True)
+ from concurrent.futures import ThreadPoolExecutor
+ pool=ThreadPoolExecutor(max_workers=2)
+ pending=schedule(pool,rows[1:])
  index_start=time.monotonic()
  download('https://raw.githubusercontent.com/alexdobin/STAR/2.7.11b/bin/Linux_x86_64_static/STAR','STAR','36e94b899a56b0ea5de5d65e722f55bc552b6713bd2d1e83a5c2abbd06c9881a',alg='sha256')
  os.chmod('STAR',0o700)
@@ -61,7 +77,11 @@ def main():
  for r in rows:
   k=r['run_accession'];begin=time.monotonic()
   files=['mate1.gz','mate2.gz']
-  if r!=rows[0]:pair(r)
+  elapsed=None
+  if k in pending:
+   parts=[future.result() for future in pending[k]]
+   files=[part[0] for part in parts]
+   elapsed=max(part[2] for part in parts)-min(part[1] for part in parts)
   ready=time.monotonic()
   print('Aligning',flush=True)
   run('./STAR','--runThreadN',14,'--genomeDir','index','--readFilesIn',*files,'--readFilesCommand','zcat','--outSAMtype','None','--outSJfilterReads','All','--outFileNamePrefix','align.')
@@ -72,7 +92,7 @@ def main():
   tmp=Path(k+'.part');tmp.mkdir()
   with open('align.SJ.out.tab','rb') as src,gzip.open(tmp/'SJ.out.tab.gz','wb') as dst:shutil.copyfileobj(src,dst)
   (tmp/'Log.final.out').write_text(info)
-  (tmp/'summary.json').write_text(json.dumps(dict(run=k,pairs=n,download_s=ready-begin if r!=rows[0] else None,alignment_s=time.monotonic()-ready,index_s=begin-index_start if r==rows[0] else None,targets=data,sha256=digest(tmp/'SJ.out.tab.gz')),indent=2))
+  (tmp/'summary.json').write_text(json.dumps(dict(run=k,pairs=n,download_s=elapsed,wait_s=ready-begin,alignment_s=time.monotonic()-ready,index_s=begin-index_start if r==rows[0] else None,targets=data,sha256=digest(tmp/'SJ.out.tab.gz')),indent=2))
   tmp.rename(k)
   for p in files:os.remove(p)
   print('Verified',flush=True)

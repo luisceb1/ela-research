@@ -28,7 +28,7 @@ def transfer(i):
         raise
 percent=int(sys.argv[1])
 log('start',percent)
-if percent==0:Path('deadline').write_text(str(time.time()+325*60))
+if percent==0:Path('deadline').write_text(str(time.time()+103*60))
 import signal
 signal.alarm(max(1,int(float(Path('deadline').read_text())-time.time())))
 if percent==0:

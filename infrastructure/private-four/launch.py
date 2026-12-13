@@ -70,6 +70,9 @@ def execute(ssh,out):
    with open(dest/f,'wb') as stream:call('cat /root/pilot/'+k+'/'+f,stdout=stream)
   meta=json.loads((dest/'summary.json').read_text())
   assert meta['run']==k and meta['sha256']==worker.digest(dest/'SJ.out.tab.gz')
+  import package
+  package.save(out,package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT'])))
+  Path('sealed.bin').replace('checkpoint.bin')
   print('Library verified',flush=True)
 
 def main():
@@ -79,7 +82,7 @@ def main():
  if not cloud.NAME.fullmatch(name):raise ValueError('Invalid run')
  if sys.argv[1] in ('metadata','stage'):
   import traceback,contextlib
-  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ.pop('RECIPIENT')))
+  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT']))
   out=Path('output')
   out.mkdir(exist_ok=True)
   try:
@@ -102,7 +105,7 @@ def main():
   cloud.cleanup(api,name=name)
   return
  if sys.argv[1]!='run' or os.environ['GITHUB_RUN_ATTEMPT']!='1':raise ValueError('Manual first attempt only')
- recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ.pop('RECIPIENT')))
+ recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT']))
  package.seal(b'check',recipient)
  assert all(Path(f).is_file() for f in ('mate1.gz','mate2.gz'))
  out=Path('output')
@@ -112,9 +115,9 @@ def main():
   raise TimeoutError('Pilot interrupted')
  signal.signal(signal.SIGTERM,stop)
  signal.signal(signal.SIGALRM,stop)
- signal.alarm(14400)
+ signal.alarm(14100)
  try:
-  cloud.run(api,name,out,workload,lease_seconds=14400)
+  cloud.run(api,name,out,workload,lease_seconds=14100)
  except Exception as exc:
   import traceback
   frames=[(Path(f.filename).name,f.name,f.lineno) for f in traceback.extract_tb(exc.__traceback__)]

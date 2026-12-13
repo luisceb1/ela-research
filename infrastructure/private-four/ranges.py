@@ -18,7 +18,7 @@ def fetch(url, dest, size, expected, report, block=8*1024*1024, stop=None):
     while offset<limit:
         end=min(offset+block,limit)-1
         length=end-offset+1
-        for attempt in range(5):
+        for attempt in range(10):
             try:
                 status=subprocess.run(['curl','-fsS','--connect-timeout','20','--max-time','240',
                     '--max-filesize',str(length),'--range',f'{offset}-{end}','-D',str(headers),
@@ -30,8 +30,8 @@ def fetch(url, dest, size, expected, report, block=8*1024*1024, stop=None):
                 break
             except (subprocess.SubprocessError,ValueError,OSError) as exc:
                 report(offset,size,attempt+1,getattr(exc,'returncode',type(exc).__name__))
-                if attempt==4:raise
-                time.sleep(2**attempt)
+                if attempt==9:raise
+                time.sleep(min(30,2**attempt))
             finally:
                 chunk.unlink(missing_ok=True)
                 headers.unlink(missing_ok=True)
