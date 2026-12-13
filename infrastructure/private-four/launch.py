@@ -42,7 +42,7 @@ def execute(ssh,out):
  def call(cmd,**kw):
   return subprocess.run(ssh+[cmd],check=True,timeout=kw.pop('timeout',180),**kw)
  call('cloud-init status --wait >/dev/null && mkdir /root/pilot')
- for name in ['worker.py','pilot.csv']:
+ for name in ['worker.py','ranges.py','pilot.csv']:
   call('cat > /root/pilot/'+name,input=Path(name).read_bytes())
  for f in ['mate1.gz','mate2.gz']:
   for attempt in range(2):
@@ -85,7 +85,13 @@ def main():
   try:
    with open(out/(sys.argv[1]+'.log'),'w') as stream,contextlib.redirect_stdout(stream):
     if sys.argv[1]=='metadata':preflight()
-    else:worker.pair(next(csv.DictReader(open('pilot.csv'))))
+    else:
+     def checkpoint(*args):
+      stream.flush()
+      package.save(out,recipient)
+      Path('sealed.bin').replace('checkpoint.bin')
+     checkpoint()
+     worker.pair(next(csv.DictReader(open('pilot.csv'))),report=checkpoint)
   except Exception:
    (out/'preflight-error.txt').write_text(traceback.format_exc())
    package.save(out,recipient)

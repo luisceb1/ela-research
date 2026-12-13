@@ -32,12 +32,16 @@ def download(url,p,md,size=None,alg='md5'):
    if attempt==4:raise
    time.sleep(5*2**attempt)
 
-def pair(row,staged=False):
+def pair(row,staged=False,report=None):
  for i,p in enumerate(['mate1.gz','mate2.gz']):
   url,size,md=[row[x].split(';')[i] for x in ('fastq_ftp','fastq_bytes','fastq_md5')]
   assert url.startswith('ftp.sra.ebi.ac.uk/vol1/fastq/') and url.endswith(row['run_accession']+'_'+str(i+1)+'.fastq.gz')
   if staged and Path(p).is_file() and Path(p).stat().st_size==int(size) and digest(p)==md:continue
-  download('https://'+url,p,md,size)
+  import ranges
+  def progress(*args):
+   print(p,*args,flush=True)
+   if report:report(p,*args)
+  ranges.fetch('https://'+url,p,size,md,progress)
 
 def main():
  start=time.monotonic()

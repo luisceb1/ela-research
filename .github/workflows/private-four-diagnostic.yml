@@ -1,7 +1,11 @@
 name: Private four-library verified transfer
 on:
-  push:
-    branches: ['pilot/archive-49152746536']
+  workflow_dispatch:
+    inputs:
+      confirm:
+        type: string
+        required: true
+        description: Type RUN-FOUR to provision a temporary CCX43
 permissions:
   contents: read
 concurrency:
@@ -9,9 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/archive-49152746536' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'e27d2aa0b2789e2ed168b0d588f657bf3bd11aad' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/resume-49152892967' && github.actor == github.repository_owner && github.run_attempt == '1' && inputs.confirm == 'RUN-FOUR' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
-    timeout-minutes: 325
+    timeout-minutes: 355
     env:
       RECIPIENT: '9c7f9f7261ca09977e8d223df781113bc914d871c0c8ba0708c9cc8130b1dc47'
     steps:
@@ -19,12 +23,13 @@ jobs:
         with:
           persist-credentials: false
       - run: /usr/bin/python3 infrastructure/private-four/check.py
+      - run: /usr/bin/python3 infrastructure/private-four/test_ranges.py
       - name: Check pinned ENA snapshot and query live portal
         env:
           PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
         run: /usr/bin/python3 infrastructure/private-four/launch.py metadata > "$RUNNER_TEMP/metadata.log" 2>&1
       - name: Verify first pair before provisioning
-        timeout-minutes: 50
+        timeout-minutes: 80
         run: /usr/bin/python3 infrastructure/private-four/launch.py stage > "$RUNNER_TEMP/stage.log" 2>&1
       - name: Execute with private inputs
         timeout-minutes: 265
@@ -37,12 +42,14 @@ jobs:
         with:
           if-no-files-found: warn
           name: sealed-pilot
-          path: infrastructure/private-four/sealed.bin
+          path: |
+            infrastructure/private-four/sealed.bin
+            infrastructure/private-four/checkpoint.bin
           retention-days: 7
           compression-level: 0
   verify-cleanup:
     needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/archive-49152746536' && github.actor == github.repository_owner
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/resume-49152892967' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
