@@ -23,3 +23,22 @@ with tempfile.TemporaryDirectory() as tmp:
  except ValueError:pass
  else:raise AssertionError
 print('Synthetic checks passed')
+
+import launch,io,tarfile,subprocess
+from unittest.mock import patch
+from pathlib import Path
+with tempfile.TemporaryDirectory() as tmp:
+ os.chdir(tmp)
+ out=Path('output')
+ out.mkdir()
+ marker=b'private synthetic worker failure'
+ with patch.object(launch,'execute',side_effect=RuntimeError('test')), patch.object(subprocess,'run',return_value=subprocess.CompletedProcess([],0,stdout=marker)):
+  try:launch.workload([],out)
+  except RuntimeError:pass
+  else:raise AssertionError
+ package.save(out,key.public_key())
+ sealed=Path('sealed.bin').read_bytes()
+ assert marker not in sealed
+ with tarfile.open(fileobj=io.BytesIO(package.unseal(sealed,key))) as archive:
+  assert archive.extractfile('output/worker.log').read()==marker
+print('Encrypted failure test passed')

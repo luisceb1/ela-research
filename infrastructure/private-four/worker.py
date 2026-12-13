@@ -8,7 +8,15 @@ def digest(path,alg='sha256'):
   for b in iter(lambda:f.read(2**20),b''):h.update(b)
  return h.hexdigest()
 def download(url,p,md,size=None,alg='md5'):
- run('curl','-fsSL','--retry','2','--connect-timeout','20','--max-time','1200',url,'-o',p,timeout=2400)
+ print('Download',p,round(time.monotonic()),flush=True)
+ for attempt in range(3):
+  try:
+   run('curl','-fsSL','--connect-timeout','20','--max-time','1200','-C','-',url,'-o',p,timeout=1230)
+   break
+  except subprocess.CalledProcessError as e:
+   if attempt==2:raise
+   if e.returncode in (33,36):Path(p).unlink(missing_ok=True)
+   time.sleep(5)
  if (size and os.stat(p).st_size!=int(size)) or digest(p,alg)!=md:raise ValueError('checksum '+str(p))
 def main():
  start=time.monotonic()
@@ -20,6 +28,7 @@ def main():
  download('https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz','hg38.fa.gz','1c9dcaddfa41027f17cd8f7a82c7293b')
  run('gzip','-d','hg38.fa.gz')
  Path('index').mkdir()
+ print('Indexing',flush=True)
  run('./STAR','--runMode','genomeGenerate','--runThreadN',14,'--genomeDir','index','--genomeFastaFiles','hg38.fa','--limitGenomeGenerateRAM',56000000000,timeout=7200)
  print('Index ready',round(time.monotonic()-start),flush=True)
  for r in rows:
@@ -30,6 +39,7 @@ def main():
    assert url.startswith('ftp.sra.ebi.ac.uk/vol1/fastq/') and url.endswith(k+'_'+str(i+1)+'.fastq.gz')
    download('https://'+url,p,md,size)
   ready=time.monotonic()
+  print('Aligning',flush=True)
   run('./STAR','--runThreadN',14,'--genomeDir','index','--readFilesIn',*files,'--readFilesCommand','zcat','--outSAMtype','None','--outSJfilterReads','All','--outFileNamePrefix','align.')
   info=Path('align.Log.final.out').read_text()
   n=int(next(s.split('|')[1] for s in info.splitlines() if 'Number of input reads' in s))

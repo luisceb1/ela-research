@@ -1,0 +1,45 @@
+name: Private four-library diagnostic
+on:
+  push:
+    branches: ['pilot/diagnostic-49125817121']
+permissions:
+  contents: read
+concurrency:
+  group: bounded-private-four
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/pilot/diagnostic-49125817121' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == '74e07380f7871b35057fcb674bb822e7c6726ad8' && github.repository == 'luisceb1/ela-research'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 265
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/check.py
+      - name: Execute with private inputs
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
+          RECIPIENT: '9c7f9f7261ca09977e8d223df781113bc914d871c0c8ba0708c9cc8130b1dc47'
+        run: |
+          /usr/bin/python3 infrastructure/private-four/launch.py run > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('infrastructure/private-four/sealed.bin') != ''
+        with:
+          name: sealed-pilot
+          path: infrastructure/private-four/sealed.bin
+          retention-days: 7
+          compression-level: 0
+  verify-cleanup:
+    needs: pilot
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/diagnostic-49125817121' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}

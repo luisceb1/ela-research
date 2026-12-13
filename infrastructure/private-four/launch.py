@@ -3,6 +3,18 @@ from pathlib import Path
 import cloud,worker
 os.chdir(Path(__file__).resolve().parent)
 def workload(ssh,out):
+ try:
+  execute(ssh,out)
+ finally:
+  # Only bounded worker logs, never the controller environment or credentials.
+  cmd = "cd /root/pilot || exit 1; for f in log index/Log.out Log.out align.Log.out align.Log.progress.out; do if test -f $f; then echo $f; tail -c 32768 $f; fi; done; df -h /; free -m"
+  try:
+   result=subprocess.run(ssh+[cmd],capture_output=True,timeout=15,check=True)
+   (out/'worker.log').write_bytes(result.stdout)
+  except (OSError,subprocess.SubprocessError):
+   (out/'unavailable.txt').write_text('Remote log unavailable')
+
+def execute(ssh,out):
  def call(cmd,**kw):
   return subprocess.run(ssh+[cmd],check=True,timeout=kw.pop('timeout',180),**kw)
  call('cloud-init status --wait >/dev/null && mkdir /root/pilot')
@@ -12,7 +24,13 @@ def workload(ssh,out):
  for r in csv.DictReader(open('pilot.csv')):
   k=r['run_accession']
   while True:
-   state=call("cd /root/pilot && if test -f "+k+"/summary.json; then echo ready; elif pgrep -f '^python3 -u worker.py$' >/dev/null; then echo busy; else tail -10 log; echo failed; fi",capture_output=True,text=True).stdout.strip()
+   for attempt in range(3):
+    try:
+     state=call("cd /root/pilot && if test -f "+k+"/summary.json; then echo ready; elif pgrep -f '^python3 -u worker.py$' >/dev/null; then echo busy; else tail -10 log; echo failed; fi",capture_output=True,text=True).stdout.strip()
+     break
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+     if attempt==2:raise
+     time.sleep(5)
    if state=='ready':break
    if state!='busy':raise RuntimeError('Worker stopped')
    time.sleep(30)
@@ -45,7 +63,12 @@ def main():
  signal.signal(signal.SIGALRM,stop)
  signal.alarm(14400)
  try:
-  cloud.run(api,name,out,workload)
+  cloud.run(api,name,out,workload,lease_seconds=14400)
+ except Exception as exc:
+  import traceback
+  frames=[(Path(f.filename).name,f.name,f.lineno) for f in traceback.extract_tb(exc.__traceback__)]
+  (out/'controller.json').write_text(json.dumps(dict(error=type(exc).__name__,frames=frames,code=getattr(exc,'returncode',None))))
+  raise
  finally:
   signal.alarm(0)
   package.save(out,recipient)
