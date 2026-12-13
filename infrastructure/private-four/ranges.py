@@ -2,7 +2,7 @@
 import hashlib,os,re,subprocess,time
 from pathlib import Path
 
-def fetch(url, dest, size, expected, report, block=8*1024*1024):
+def fetch(url, dest, size, expected, report, block=8*1024*1024, stop=None):
     dest=Path(dest)
     size=int(size)
     if not url.startswith('https://ftp.sra.ebi.ac.uk/vol1/fastq/') or size<=0:
@@ -14,8 +14,9 @@ def fetch(url, dest, size, expected, report, block=8*1024*1024):
     offset=part.stat().st_size
     if offset>size:
         raise ValueError('partial exceeds expected size')
-    while offset<size:
-        end=min(offset+block,size)-1
+    limit=min(stop,size) if stop else size
+    while offset<limit:
+        end=min(offset+block,limit)-1
         length=end-offset+1
         for attempt in range(5):
             try:
@@ -38,6 +39,7 @@ def fetch(url, dest, size, expected, report, block=8*1024*1024):
             stream.write(data)
         offset=end+1
         report(offset,size,attempt+1,'received')
+    if offset<size:return
     h=hashlib.md5()
     with part.open('rb') as stream:
         for buf in iter(lambda:stream.read(2**20),b''):h.update(buf)

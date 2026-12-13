@@ -1,11 +1,7 @@
-name: Private four-library verified transfer
+name: Verify one complete pair on GitHub
 on:
-  workflow_dispatch:
-    inputs:
-      confirm:
-        type: string
-        required: true
-        description: Type RUN-FOUR to provision a temporary CCX43
+  push:
+    branches: ['pilot/pair-only-49158431532']
 permissions:
   contents: read
 concurrency:
@@ -13,49 +9,33 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/resume-49152892967' && github.actor == github.repository_owner && github.run_attempt == '1' && inputs.confirm == 'RUN-FOUR' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/pair-only-49158431532' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'aaed09f327050c5fdfa9448bcda22cf533b2f1cb' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
-    timeout-minutes: 355
+    timeout-minutes: 345
     env:
       RECIPIENT: '9c7f9f7261ca09977e8d223df781113bc914d871c0c8ba0708c9cc8130b1dc47'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: /usr/bin/python3 infrastructure/private-four/check.py
       - run: /usr/bin/python3 infrastructure/private-four/test_ranges.py
-      - name: Check pinned ENA snapshot and query live portal
+      - name: Verify first range of both files
         env:
           PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
-        run: /usr/bin/python3 infrastructure/private-four/launch.py metadata > "$RUNNER_TEMP/metadata.log" 2>&1
-      - name: Verify first pair before provisioning
-        timeout-minutes: 80
-        run: /usr/bin/python3 infrastructure/private-four/launch.py stage > "$RUNNER_TEMP/stage.log" 2>&1
-      - name: Execute with private inputs
-        timeout-minutes: 265
-        env:
-          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
-        run: |
-          /usr/bin/python3 infrastructure/private-four/launch.py run > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+        run: /usr/bin/python3 infrastructure/private-four/pair_only.py 0 > "$RUNNER_TEMP/transfer.log" 2>&1
+      - name: Download both files to 25%
+        run: /usr/bin/python3 infrastructure/private-four/pair_only.py 25 > "$RUNNER_TEMP/transfer.log" 2>&1
+      - name: Download both files to 50%
+        run: /usr/bin/python3 infrastructure/private-four/pair_only.py 50 > "$RUNNER_TEMP/transfer.log" 2>&1
+      - name: Download both files to 75%
+        run: /usr/bin/python3 infrastructure/private-four/pair_only.py 75 > "$RUNNER_TEMP/transfer.log" 2>&1
+      - name: Verify full size, MD5 and gzip for both files
+        run: /usr/bin/python3 infrastructure/private-four/pair_only.py 100 > "$RUNNER_TEMP/transfer.log" 2>&1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          if-no-files-found: warn
+          if-no-files-found: error
           name: sealed-pilot
-          path: |
-            infrastructure/private-four/sealed.bin
-            infrastructure/private-four/checkpoint.bin
+          path: infrastructure/private-four/checkpoint.bin
           retention-days: 7
           compression-level: 0
-  verify-cleanup:
-    needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/resume-49152892967' && github.actor == github.repository_owner
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
-        env:
-          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
