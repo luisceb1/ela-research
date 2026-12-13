@@ -2,6 +2,23 @@ import os,csv,getpass,json,subprocess,sys,time,signal,hashlib,shutil,secrets
 from pathlib import Path
 import cloud,worker
 os.chdir(Path(__file__).resolve().parent)
+def preflight():
+ import package,urllib.request
+ package.prepare(os.environ.pop('PRIVATE_MANIFEST'))
+ rows=list(csv.DictReader(open('pilot.csv')))
+ for row in rows:
+  url='https://www.ebi.ac.uk/ena/portal/api/filereport?accession='+row['run_accession']+'&result=read_run&fields=run_accession,fastq_ftp,fastq_bytes,fastq_md5,read_count&format=json'
+  for attempt in range(3):
+   try:
+    with urllib.request.urlopen(url,timeout=30) as res:record,=json.load(res)
+    break
+   except (OSError,ValueError):
+    if attempt==2:raise
+    time.sleep(5)
+  for field in row:
+   if str(record[field])!=row[field]:raise ValueError(('ENA mismatch',field,record[field],row[field]))
+ print('Eight files checked against ENA',flush=True)
+
 def workload(ssh,out):
  try:
   execute(ssh,out)
@@ -20,6 +37,13 @@ def execute(ssh,out):
  call('cloud-init status --wait >/dev/null && mkdir /root/pilot')
  for name in ['worker.py','pilot.csv']:
   call('cat > /root/pilot/'+name,input=Path(name).read_bytes())
+ for f in ['mate1.gz','mate2.gz']:
+  for attempt in range(2):
+   try:
+    with open(f,'rb') as src:call('cat > /root/pilot/'+f,stdin=src,timeout=900)
+    break
+   except subprocess.SubprocessError:
+    if attempt:raise
  call('cd /root/pilot || exit 1; nohup timeout 13800 python3 -u worker.py >log 2>&1 </dev/null & sleep 2',capture_output=True)
  for r in csv.DictReader(open('pilot.csv')):
   k=r['run_accession']
@@ -46,6 +70,20 @@ def main():
  os.umask(0o077)
  name='ela-four-'+os.environ['GITHUB_RUN_ID']+'-1'
  if not cloud.NAME.fullmatch(name):raise ValueError('Invalid run')
+ if sys.argv[1] in ('metadata','stage'):
+  import traceback,contextlib
+  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ.pop('RECIPIENT')))
+  out=Path('output')
+  out.mkdir(exist_ok=True)
+  try:
+   with open(out/(sys.argv[1]+'.log'),'w') as stream,contextlib.redirect_stdout(stream):
+    if sys.argv[1]=='metadata':preflight()
+    else:worker.pair(next(csv.DictReader(open('pilot.csv'))))
+  except Exception:
+   (out/'preflight-error.txt').write_text(traceback.format_exc())
+   package.save(out,recipient)
+   raise
+  return
  api=cloud.Cloud(os.environ.pop('HCLOUD_TOKEN'))
  if sys.argv[1]=='cleanup':
   cloud.cleanup(api,name=name)
@@ -53,9 +91,9 @@ def main():
  if sys.argv[1]!='run' or os.environ['GITHUB_RUN_ATTEMPT']!='1':raise ValueError('Manual first attempt only')
  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ.pop('RECIPIENT')))
  package.seal(b'check',recipient)
- package.prepare(os.environ.pop('PRIVATE_MANIFEST'))
+ assert all(Path(f).is_file() for f in ('mate1.gz','mate2.gz'))
  out=Path('output')
- out.mkdir()
+ out.mkdir(exist_ok=True)
  def stop(*args):
   signal.alarm(0)
   raise TimeoutError('Pilot interrupted')

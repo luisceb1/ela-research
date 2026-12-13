@@ -42,3 +42,20 @@ with tempfile.TemporaryDirectory() as tmp:
  with tarfile.open(fileobj=io.BytesIO(package.unseal(sealed,key))) as archive:
   assert archive.extractfile('output/worker.log').read()==marker
 print('Encrypted failure test passed')
+
+import worker,hashlib
+with tempfile.TemporaryDirectory() as tmp:
+ os.chdir(tmp)
+ good=b'valid'
+ def fake(*args,**kw):
+  Path(args[-1]).write_bytes(next(payload))
+ payload=iter([b'x',b'wrong',good])
+ with patch.object(worker,'run',side_effect=fake) as mock,patch.object(worker.time,'sleep'):
+  worker.download('https://ftp.sra.ebi.ac.uk/vol1/fastq/test','test.gz',hashlib.md5(good).hexdigest(),5)
+  assert mock.call_count==3 and Path('test.gz').read_bytes()==good
+  payload=iter([b'wrong']*5)
+  try:worker.download('https://example.org','bad.gz',hashlib.md5(good).hexdigest(),5)
+  except ValueError:pass
+  else:raise AssertionError
+  assert not Path('bad.gz').exists() and not Path('bad.gz.partial').exists()
+print('Integrity retries passed')
