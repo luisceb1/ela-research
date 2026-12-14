@@ -2,7 +2,7 @@
 
 ## Experiment catalogue draft — 14 December 2026
 
-[Draft catalogue](catalog/README.md) of every `reports/` entry with date, hashes and a manual status (current / reproduced / discarded / superseded / pending / archived). Status comes only from [status_overrides.tsv](catalog/status_overrides.tsv), each row with a quoted basis; 116 rows were reviewed individually and 65 by family with correction trail and citations; none rests on title and opening paragraph alone. `reproduced` is a technical label ([criterion](catalog/REPRODUCED_CRITERION.md)) and rests on plan files and recorded hashes because the git history here is squashed. Not human-reviewed; not a validation of any finding. No new analysis.
+[Draft catalogue](catalog/README.md) of every `reports/` entry with date, hashes and a manual status (current / reproduced / discarded / superseded / pending / archived). Status comes only from [status_overrides.tsv](catalog/status_overrides.tsv), each row with a quoted basis; all 181 rows were reviewed individually (the last 65 were read in full on 14 December 2026: no status changed, scope caveats were added to the bases, and one citation error in `stmn2-junction-contract-20261031` was recorded); none rests on title and opening paragraph alone. `reproduced` is a technical label ([criterion](catalog/REPRODUCED_CRITERION.md)) and rests on plan files and recorded hashes because the git history here is squashed. Not human-reviewed; not a validation of any finding. No new analysis.
 
 ## Paired cervical–lumbar plan — 14 December 2026
 

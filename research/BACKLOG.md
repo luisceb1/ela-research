@@ -2,7 +2,7 @@
 
 ## Experiment catalogue review — 14 December 2026
 
-Human review of the [draft catalogue](catalog/README.md) is pending: the six `reproduced` rows, the scoped `discarded`/`superseded` rows, and the 6 rows reclassified out of `archived` in the individual review of the former 58 title-only rows (`independent-marker-source-screen`, `integration-20261030`, `integration-20261111`, `unc13a-minigenome`, and the two HISAT2 technical gates). Next safe task: the 65 `family-review` rows can be read in full. If the original git history is recoverable, verify plan-before-result order for the `reproduced` rows and drop the squashed-history limitation.
+Human review of the [draft catalogue](catalog/README.md) is pending: the six `reproduced` rows, the scoped `discarded`/`superseded` rows, and the 6 rows reclassified out of `archived` in the individual review of the former 58 title-only rows (`independent-marker-source-screen`, `integration-20261030`, `integration-20261111`, `unc13a-minigenome`, and the two HISAT2 technical gates). The 65 former `family-review` rows have since been read in full (no status changed). Open item: `reports/stmn2-junction-contract-20261031/REPORT.md` lists DOI 10.1186/s13024-025-00820-5 under the wrong first author (Smith et al.; the first author is Grima et al., as `event-reference` has it); correcting a historical report needs a decision. If the original git history is recoverable, verify plan-before-result order for the `reproduced` rows and drop the squashed-history limitation.
 
 ## Paired cervical–lumbar plan — 14 December 2026
 
