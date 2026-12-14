@@ -5,15 +5,13 @@ No donor-level files or identifiers printed. No inferential or clinical claim.
 Run from repository root: py scripts/nygc_unc13a_donor_qc.py
 """
 import csv
-import io
 import math
 import statistics
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import pyarrow.compute as pc
-import pyarrow.parquet as pq
+from nygc_unc13a_common import parquet_members, window_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data/external/zenodo_15977268"
@@ -54,36 +52,23 @@ def main():
     }
     observed = defaultdict(dict)
     with zipfile.ZipFile(DATA / "nygc_parquets.zip") as z:
-        filenames = [n for n in z.namelist() if n.startswith("parquets/")
-                     and n.endswith(".parquet") and "/._" not in n]
+        filenames = parquet_members(z)
         for index, filename in enumerate(filenames, 1):
-            with z.open(filename) as f:
-                parquet = pq.ParquetFile(io.BytesIO(f.read()))
-            for rg in range(parquet.num_row_groups):
-                table = parquet.read_row_group(rg, columns=[
+            for row in window_rows(z, filename, [
                     "chrom", "sample", "start", "end", "strand",
-                    "junction_count", "cluster_count"
-                ])
-                mask = pc.and_(
-                    pc.equal(table["chrom"], "chr19"),
-                    pc.and_(pc.equal(table["strand"], "-"),
-                            pc.and_(pc.and_(pc.greater_equal(table["start"], 17641000),
-                                           pc.less_equal(table["start"], 17643500)),
-                                    pc.and_(pc.greater_equal(table["end"], 17641000),
-                                            pc.less_equal(table["end"], 17643500)))))
-                for row in table.filter(mask).to_pylist():
-                    sid = row["sample"]
-                    if sid not in eligible:
-                        continue
-                    event = COORDS.get((row["start"], row["end"]))
-                    if event is None:
-                        continue
-                    if event in observed[sid]:
-                        raise ValueError("Duplicate sample-event pair")
-                    j, d = row["junction_count"], row["cluster_count"]
-                    if j is None or d is None or j < 0 or d <= 0 or j > d:
-                        raise ValueError("Invalid depth or count")
-                    observed[sid][event] = (j, d)
+                    "junction_count", "cluster_count"]):
+                sid = row["sample"]
+                if sid not in eligible:
+                    continue
+                event = COORDS.get((row["start"], row["end"]))
+                if event is None:
+                    continue
+                if event in observed[sid]:
+                    raise ValueError("Duplicate sample-event pair")
+                j, d = row["junction_count"], row["cluster_count"]
+                if j is None or d is None or j < 0 or d <= 0 or j > d:
+                    raise ValueError("Invalid depth or count")
+                observed[sid][event] = (j, d)
             if index % 500 == 0:
                 print("SCANNED", index, "/", len(filenames), flush=True)
 

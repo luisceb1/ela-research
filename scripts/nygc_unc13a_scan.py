@@ -6,12 +6,9 @@ No metadata / phenotype grouping: this is only a molecular presence audit.
 """
 from collections import defaultdict, Counter
 from pathlib import Path
-import io
 import zipfile
 import math
-import pyarrow.parquet as pq
-import pyarrow.compute as pc
-import pyarrow as pa
+from nygc_unc13a_common import parquet_members, window_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 ZIP = ROOT / "data/external/zenodo_15977268/nygc_parquets.zip"
@@ -22,7 +19,6 @@ TARGETS = {
     (17642591, 17642845): "long_variant_unconfirmed",
 }
 COLUMNS = ["chrom", "sample", "start", "end", "strand", "junction_count", "cluster_count", "cluster", "psi"]
-LOW, HIGH = 17641000, 17643500
 
 def main():
     if not ZIP.exists():
@@ -36,48 +32,34 @@ def main():
     matched_files = 0
     total_rows_in_window = 0
     with zipfile.ZipFile(ZIP) as z:
-        files = [i for i in z.infolist() if i.filename.startswith("parquets/")
-                 and i.filename.endswith(".parquet") and "/._" not in i.filename]
+        files = parquet_members(z, as_info=True)
         print("NYGC PARQUETS:", len(files), flush=True)
         for idx, info in enumerate(files, 1):
-            with z.open(info) as fd:
-                pf = pq.ParquetFile(io.BytesIO(fd.read()))
             file_hit = False
-            for rg in range(pf.num_row_groups):
-                tab = pf.read_row_group(rg, columns=COLUMNS)
-                mask = pc.and_(
-                    pc.and_(pc.equal(tab["chrom"], "chr19"), pc.equal(tab["strand"], "-")),
-                    pc.and_(
-                        pc.and_(pc.greater_equal(tab["start"], LOW), pc.less_equal(tab["start"], HIGH)),
-                        pc.and_(pc.greater_equal(tab["end"], LOW), pc.less_equal(tab["end"], HIGH))
-                    )
-                )
-                rows = tab.filter(mask).to_pylist()
-                if rows:
-                    file_hit = True
-                for row in rows:
-                    total_rows_in_window += 1
-                    coord = (int(row["start"]), int(row["end"]))
-                    event = TARGETS.get(coord)
-                    if event is None:
-                        unexpected[coord] += 1
-                        continue
-                    sample = row["sample"]
-                    j, d = row["junction_count"], row["cluster_count"]
-                    if j is None or d is None or j < 0 or d < 0 or j > d:
-                        raise ValueError("Invalid count/denominator")
-                    identity = (sample, event)
-                    if identity in seen:
-                        raise ValueError("Duplicate sample-event key; investigate partitions")
-                    seen.add(identity)
-                    samples.add(sample)
-                    counts[event] += j
-                    if j > 0:
-                        positive[event].add(sample)
-                    clusters[event].add((row["cluster"], row["strand"]))
-                    psi = row["psi"]
-                    if d > 0 and psi is not None and math.isfinite(psi) and abs(psi - j / d) > 1e-6:
-                        raise ValueError("Inconsistent supplied PSI")
+            for row in window_rows(z, info, COLUMNS):
+                file_hit = True
+                total_rows_in_window += 1
+                coord = (int(row["start"]), int(row["end"]))
+                event = TARGETS.get(coord)
+                if event is None:
+                    unexpected[coord] += 1
+                    continue
+                sample = row["sample"]
+                j, d = row["junction_count"], row["cluster_count"]
+                if j is None or d is None or j < 0 or d < 0 or j > d:
+                    raise ValueError("Invalid count/denominator")
+                identity = (sample, event)
+                if identity in seen:
+                    raise ValueError("Duplicate sample-event key; investigate partitions")
+                seen.add(identity)
+                samples.add(sample)
+                counts[event] += j
+                if j > 0:
+                    positive[event].add(sample)
+                clusters[event].add((row["cluster"], row["strand"]))
+                psi = row["psi"]
+                if d > 0 and psi is not None and math.isfinite(psi) and abs(psi - j / d) > 1e-6:
+                    raise ValueError("Inconsistent supplied PSI")
             if file_hit:
                 matched_files += 1
             if idx % 250 == 0:

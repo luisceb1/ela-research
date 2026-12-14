@@ -1,0 +1,32 @@
+MOTOR CORTEX SAMPLES: 30
+UNIQUE DONORS: 19
+DROPPED SAMPLES MISSING DONOR ID: {'ALS-TDP': 2, 'Control': 1}
+EXTRA LIBRARIES REMOVED BY DEDUPLICATION: 8
+GROUP | MIN DEPTH | RIN BAND | DONORS | DONOR JUNC >=1 | ACCEPTOR JUNC >=1 | MEDIAN DEPTH | RIN AVAILABLE
+ALS-TDP | 0 | all | 10 | 9 | 10 | 210.0 | 9
+Control | 0 | all | 9 | 7 | 9 | 60.0 | 8
+ALS-TDP | 0 | RIN<6.5 | 5 | 5 | 5 | 120.0 | 5
+Control | 0 | RIN<6.5 | 4 | 4 | 4 | 40.0 | 4
+ALS-TDP | 0 | RIN6.5-7.5 | 2 | 2 | 2 | 300.0 | 2
+Control | 0 | RIN6.5-7.5 | 1 | 1 | 1 | 300.0 | 1
+ALS-TDP | 0 | RIN>=7.5 | 2 | 2 | 2 | 90.0 | 2
+Control | 0 | RIN>=7.5 | 3 | 1 | 3 | 60.0 | 3
+ALS-TDP | 50 | all | 10 | 9 | 10 | 210.0 | 9
+Control | 50 | all | 6 | 4 | 6 | 60.0 | 5
+ALS-TDP | 50 | RIN<6.5 | 5 | 5 | 5 | 120.0 | 5
+Control | 50 | RIN<6.5 | 2 | 2 | 2 | 60.0 | 2
+ALS-TDP | 50 | RIN6.5-7.5 | 2 | 2 | 2 | 300.0 | 2
+Control | 50 | RIN6.5-7.5 | 1 | 1 | 1 | 300.0 | 1
+ALS-TDP | 50 | RIN>=7.5 | 2 | 2 | 2 | 90.0 | 2
+Control | 50 | RIN>=7.5 | 2 | 0 | 2 | 60.0 | 2
+ALS-TDP | 100 | all | 7 | 6 | 7 | 300.0 | 6
+Control | 100 | all | 2 | 2 | 2 | 300.0 | 1
+ALS-TDP | 100 | RIN<6.5 | 3 | 3 | 3 | 300.0 | 3
+Control | 100 | RIN<6.5 | 0 | 0 | 0 | NA | 0
+ALS-TDP | 100 | RIN6.5-7.5 | 2 | 2 | 2 | 300.0 | 2
+Control | 100 | RIN6.5-7.5 | 1 | 1 | 1 | 300.0 | 1
+ALS-TDP | 100 | RIN>=7.5 | 1 | 1 | 1 | 120.0 | 1
+Control | 100 | RIN>=7.5 | 0 | 0 | 0 | NA | 0
+Descriptive only. Donor IDs are source metadata proxies.
+Selection by coverage may create bias; confirm provenance and
+missing-metadata patterns before any inference.

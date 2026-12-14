@@ -1,0 +1,12 @@
+NYGC PARQUETS: 4
+FILES WITH CHR19 WINDOW: 4
+ROWS WITHIN WINDOW: 201
+SAMPLES WITH AT LEAST ONE TARGET: 41
+EVENT | RECORDS | POSITIVE | TOTAL JUNCTION COUNTS | CLUSTERS
+canonical_candidate (17641556, 17642845) 41 41 5041.0 [('clu_1', '-'), ('clu_5', '-')]
+UNC13A_novel_donor (17641556, 17642414) 40 32 138.0 [('clu_1', '-')]
+UNC13A_novel_acceptor (17642541, 17642845) 40 36 167.0 [('clu_1', '-')]
+long_variant_unconfirmed (17642591, 17642845) 40 35 130.0 [('clu_1', '-')]
+OTHER WINDOW JUNCTIONS: 1
+OTHER WINDOW COORDINATES (top 15 by rows): [((17641600, 17642800), 40)]
+No sample phenotype interpretation; NYGC provenance, tissue, overlap and coordinate conventions unverified.

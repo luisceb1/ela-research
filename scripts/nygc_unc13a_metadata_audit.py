@@ -14,6 +14,8 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from nygc_unc13a_common import parquet_members, window_rows
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data/external/zenodo_15977268"
 SOURCE_SHA = "80fa3d70418a4665a85d414e33c7c470a9312086"
@@ -68,42 +70,28 @@ def metadata():
     return lookup
 
 def main():
-    import pyarrow.parquet as pq
-    import pyarrow.compute as pc
     lookup=metadata()
     counts=defaultdict(dict)
     records=0
     unmatched_samples=set()
     with zipfile.ZipFile(DATA/"nygc_parquets.zip") as z:
-        filenames=[n for n in z.namelist() if n.startswith("parquets/")
-                   and n.endswith(".parquet") and "/._" not in n]
+        filenames=parquet_members(z)
         for index,name in enumerate(filenames,1):
-            with z.open(name) as handle:
-                pf=pq.ParquetFile(io.BytesIO(handle.read()))
-            for rg in range(pf.num_row_groups):
-                t=pf.read_row_group(rg,columns=FIELDS)
-                mask=pc.and_(pc.equal(t["chrom"],"chr19"),
-                    pc.and_(pc.equal(t["strand"],"-"),
-                    pc.and_(pc.and_(pc.greater_equal(t["start"],17641000),
-                                    pc.less_equal(t["start"],17643500)),
-                            pc.and_(pc.greater_equal(t["end"],17641000),
-                                    pc.less_equal(t["end"],17643500))))
-                )
-                for r in t.filter(mask).to_pylist():
-                    event=TARGETS.get((r["start"],r["end"]))
-                    if event is None:
-                        continue
-                    sid=r["sample"]
-                    if sid not in lookup:
-                        unmatched_samples.add(sid)
-                        continue
-                    if event in counts[sid]:
-                        raise ValueError("Duplicate NYGC sample-event record")
-                    j,d=r["junction_count"],r["cluster_count"]
-                    if j is None or d is None or j<0 or d<0 or j>d:
-                        raise ValueError("Bad counts")
-                    counts[sid][event]=(j,d)
-                    records+=1
+            for r in window_rows(z,name,FIELDS):
+                event=TARGETS.get((r["start"],r["end"]))
+                if event is None:
+                    continue
+                sid=r["sample"]
+                if sid not in lookup:
+                    unmatched_samples.add(sid)
+                    continue
+                if event in counts[sid]:
+                    raise ValueError("Duplicate NYGC sample-event record")
+                j,d=r["junction_count"],r["cluster_count"]
+                if j is None or d is None or j<0 or d<0 or j>d:
+                    raise ValueError("Bad counts")
+                counts[sid][event]=(j,d)
+                records+=1
             if index%500==0:
                 print("SCANNED",index,"/",len(filenames),flush=True)
     if not counts or any(set(x)!=set(TARGETS.values()) for x in counts.values()):
