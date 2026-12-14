@@ -1,45 +1,35 @@
-name: Verify and seal four public archives
+name: Test retrieval of encrypted archives
 on:
   push:
-    branches: ['pilot/sra-49261358702']
+    branches: ['pilot/audit-49261604626']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: bounded-private-four
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/sra-49261358702' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'fa7fb9eaccd4d8df953bd49130c390b0c876dd63' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/audit-49261604626' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'ef61ad8d0bda90a654fbd1b09c9351068b4e5276' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
-    timeout-minutes: 85
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         slot: [0, 1, 2, 3]
-    env:
-      RECIPIENT: '9c7f9f7261ca09977e8d223df781113bc914d871c0c8ba0708c9cc8130b1dc47'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Download and verify archive in encrypted blocks
+      - name: Validate archive SHA256 and every ZIP entry
         env:
-          PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
-        timeout-minutes: 65
-        run: /usr/bin/python3 infrastructure/private-four/archive.py ${{ matrix.slot }} > "$RUNNER_TEMP/probe.log" 2>&1
+          GH_TOKEN: ${{ github.token }}
+        run: python3 infrastructure/private-four/audit.py ${{ matrix.slot }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           if-no-files-found: error
-          name: report-${{ matrix.slot }}
-          path: infrastructure/private-four/checkpoint.bin
-          retention-days: 7
-          compression-level: 0
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          if-no-files-found: error
-          name: blocks-${{ matrix.slot }}
-          path: infrastructure/private-four/blocks/
-          retention-days: 7
+          name: sample-${{ matrix.slot }}
+          path: sample/
+          retention-days: 1
           compression-level: 0
