@@ -1,7 +1,7 @@
 name: SRA conversion and gated four-library pilot
 on:
   push:
-    branches: ['pilot/sra-convert-49261604626']
+    branches: ['pilot/sra-pinned-49266416742']
 permissions:
   contents: read
 concurrency:
@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/sra-convert-49261604626' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'ef61ad8d0bda90a654fbd1b09c9351068b4e5276' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/sra-pinned-49266416742' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == '00be8546343ca1d92e1e463d54f04c00dafd27c4' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 359
     env:
@@ -53,7 +53,7 @@ jobs:
           compression-level: 0
   verify-cleanup:
     needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/sra-convert-49261604626' && github.actor == github.repository_owner
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/sra-pinned-49266416742' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

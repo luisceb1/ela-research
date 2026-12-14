@@ -4,10 +4,12 @@ import package
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 os.chdir(Path(__file__).parent)
 def fetch(url,start,end,total):
+    import threading
+    header='headers-'+str(threading.get_ident())
     for attempt in range(6):
         try:
-            r=subprocess.run(['curl','-fsS','--connect-timeout','12','--max-time','120','--range',f'{start}-{end}','--max-filesize',str(end-start+1),'-D','headers',url],capture_output=True,check=True,timeout=130)
-            if len(r.stdout)==end-start+1 and f'content-range: bytes {start}-{end}/{total}' in Path('headers').read_text().lower().splitlines():
+            r=subprocess.run(['curl','-fsS','--connect-timeout','12','--max-time','120','--range',f'{start}-{end}','--max-filesize',str(end-start+1),'-D',header,url],capture_output=True,check=True,timeout=130)
+            if len(r.stdout)==end-start+1 and f'content-range: bytes {start}-{end}/{total}' in Path(header).read_text().lower().splitlines():
                 return r.stdout
         except subprocess.SubprocessError:pass
         time.sleep(2**attempt)
@@ -64,3 +66,4 @@ def main():
     finally:save()
 PINS=['764080f4f031067444ab60abcfe26bd1cb63959c48879555cf16a8b83e7e80ee', '76c55eab185faa890f31972fd485d5f4cc8dcec15e6950b5d59cbc4de9e0d1cb', 'cd2e0aa9546718e40a78857465b16cd0a0d93a164481d4ad28cae13192550236', '0e3c7b326d9ae48a4ca59f73b88d0ffe0799f1234b48d85723e7a42b23f688ae']
 if __name__=='__main__':main()
+

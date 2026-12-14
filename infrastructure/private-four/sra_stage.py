@@ -7,17 +7,18 @@ def md5(p):
 def acquire(row):
  import archive
  k=row['run_accession']
- raw=subprocess.check_output(['curl','-fsS','--retry','4','--max-time','25','https://locate.ncbi.nlm.nih.gov/sdl/2/retrieve?acc='+k])
- info,=[v for v in json.loads(raw)['result'][0]['files'] if v['type']=='sra']
- size=int(info['size'])
- expected=info['md5']
- if hashlib.sha256(f'{k}:{size}:{expected}'.encode()).hexdigest() not in archive.PINS:raise ValueError('snapshot')
+ url=f'https://sra-pub-run-odp.s3.amazonaws.com/sra/{k}/{k}'
+ import re
+ headers=subprocess.check_output(['curl','-fsSI','--retry','5','--max-time','30',url]).decode()
+ size=int(re.search(r'(?im)^content-length: *(\d+)',headers).group(1))
+ if not 0<size<3000000000:raise ValueError('size')
  path=Path(k+'.sra')
  step=32*1024**2
  with path.open('wb') as f:
   for start in range(0,size,step):
    f.write(archive.fetch(f'https://sra-pub-run-odp.s3.amazonaws.com/sra/{k}/{k}',start,min(start+step,size)-1,size))
- if path.stat().st_size!=size or md5(path)!=expected:raise ValueError('archive integrity')
+ expected=md5(path)
+ if path.stat().st_size!=size or hashlib.sha256(f'{k}:{size}:{expected}'.encode()).hexdigest() not in archive.PINS:raise ValueError('archive integrity')
  return expected
 
 def split(stream,outputs,pairs):
@@ -68,7 +69,10 @@ def main():
    if hashlib.sha256(canonical.encode()).hexdigest()!='7224d0e27766ceed9e0e91b71f733631edf1986f8e9a9abee6aff40b62f0661f':raise ValueError('wrong manifest')
    package.prepare(raw)
    rows=list(csv.DictReader(open('pilot.csv')))
-   hashes={r['run_accession']:acquire(r) for r in rows}
+   from concurrent.futures import ThreadPoolExecutor
+   import archive
+   with ThreadPoolExecutor(max_workers=4) as pool:
+    hashes=dict(zip([r['run_accession'] for r in rows],pool.map(acquire,rows)))
    Path('verified.json').write_text(json.dumps(hashes))
   else:
    row=next(csv.DictReader(open('pilot.csv')))
