@@ -44,6 +44,32 @@ class PilotTests(unittest.TestCase):
         )
         return Profile.EXPANSION.rows()
 
+    def paired_rows(self):
+        return [
+            dict(run=f"SRR{30000000 + 2 * d + j}", pairs=1, size=1, md5=self.digest,
+                 id=f"D{d}", region=r)
+            for d in range(10)
+            for j, r in enumerate(("cervical", "lumbar"))
+        ]
+
+    def stage_paired(self):
+        import paired
+
+        runs = [r["run"] for r in self.paired_rows()]
+        with open("pilot.csv", "w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=paired.FIELDS)
+            writer.writeheader()
+            for r in self.paired_rows():
+                writer.writerow(dict(run_accession=r["run"], read_count=1, size=1,
+                                     md5=self.digest, id=r["id"], region=r["region"]))
+                Path(r["run"] + ".sra").write_bytes(b"x")
+        Path("verified.json").write_text(json.dumps(dict.fromkeys(runs, self.digest)))
+        Path("output").mkdir()
+        Path("output/conversion.json").write_text(
+            json.dumps(dict(run=runs[0], md5=self.digest, pairs=1, bases=200))
+        )
+        return Profile.PAIRED.rows()
+
     def controller(self, command, invalid=False):
         env = dict(
             GITHUB_RUN_ID="12345",
@@ -86,6 +112,77 @@ class PilotTests(unittest.TestCase):
         self.controller("expand")
         self.simulate(Profile.EXPANSION)
 
+    def test_paired(self):
+        self.stage_paired()
+        self.controller("paired")
+        self.simulate(Profile.PAIRED)
+
+    def test_paired_requires_complete_balanced_donors(self):
+        import paired
+
+        text = paired.canonical_from_rows(self.paired_rows())
+        self.assertEqual(len(paired.parse(text)), 20)
+        rows = self.paired_rows()
+        rows[1]["region"] = "cervical"  # D0 has two cervical libraries
+        with self.assertRaises(ValueError):
+            paired.parse(paired.canonical_from_rows(rows))
+        with self.assertRaises(ValueError):
+            paired.parse("\n".join(reversed(text.splitlines())))  # not canonical
+        with self.assertRaises(ValueError):
+            paired.parse(text.replace("SRR30000001", "SRR30000000"))  # duplicate run
+        with self.assertRaises(ValueError):
+            paired.parse("\n".join(text.splitlines()[:-2]))  # nine donors
+
+    def test_paired_manifest_pin_and_injection(self):
+        import paired
+        import profiles
+
+        text = paired.canonical_from_rows(self.paired_rows())
+        pin = paired.digest(text)
+        self.assertEqual(len(paired.prepare(text, pin)), 20)
+        self.assertEqual(len(Profile.PAIRED.rows()), 20)
+        with self.assertRaises(ValueError):
+            paired.prepare(text.replace("D3", "D9", 1), pin)
+        with self.assertRaises(ValueError):
+            paired.prepare(text.replace("SRR30000000", "../arbitrary"), paired.digest(
+                text.replace("SRR30000000", "../arbitrary")))
+        self.assertRegex(profiles.PAIRED_MANIFEST_SHA256, "^[a-f0-9]{64}$")
+
+    def test_paired_stage_download_uses_pinned_manifest(self):
+        import paired
+        import profiles
+
+        text = paired.canonical_from_rows(self.paired_rows())
+        env = dict(RECIPIENT=self.key.public_key()
+                   .public_bytes(package.Encoding.Raw, package.PublicFormat.Raw).hex(),
+                   PRIVATE_MANIFEST=text)
+        for manifest, ok in ((text, True), (text.replace("D3", "D9", 1), False)):
+            env["PRIVATE_MANIFEST"] = manifest
+            with (
+                patch.dict(os.environ, env),
+                patch.object(sys, "argv", ["sra_stage.py", "download", "paired"]),
+                patch.object(sra_stage.os, "chdir"),
+                patch.object(sra_stage.os, "umask"),
+                patch.object(profiles, "PAIRED_MANIFEST_SHA256", paired.digest(text)),
+                patch.object(sra_stage, "acquire", side_effect=lambda r: self.digest),
+                patch.object(sra_stage.package if hasattr(sra_stage, "package") else package,
+                             "save"),
+            ):
+                Path("output").mkdir(exist_ok=True)
+                Path("checkpoint.bin").unlink(missing_ok=True)
+                Path("sealed.bin").write_bytes(b"x")
+                if ok:
+                    sra_stage.main()
+                    self.assertEqual(len(json.loads(Path("verified.json").read_text())), 20)
+                else:
+                    with self.assertRaises(ValueError):
+                        sra_stage.main()
+
+    def test_paired_incomplete_stage(self):
+        self.stage_paired()
+        Path("SRR30000001.sra").unlink()
+        self.controller("paired", True)
+
     def simulate(self, profile):
         def download(url, name, *args, **kwargs):
             Path(name).write_bytes(b"x")
@@ -116,7 +213,7 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(summary["run"], folder.name)
             self.assertEqual(summary["pairs"], 1)
             self.assertEqual(summary["sha256"], worker.digest(folder / "SJ.out.tab.gz"))
-            self.assertEqual("conversion" in summary, profile is Profile.EXPANSION)
+            self.assertEqual("conversion" in summary, profile.staged)
 
     def test_encrypted_checkpoints(self):
         import shutil

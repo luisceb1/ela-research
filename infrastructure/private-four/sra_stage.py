@@ -100,8 +100,12 @@ def convert(row, save=False, prefix=""):
 def main():
     import package
 
-    if sys.argv[1:] not in (["download"], ["convert"]):
+    stage = sys.argv[1:]
+    if stage not in (["download"], ["convert"], ["download", "paired"], ["convert", "paired"]):
         raise ValueError("Invalid stage")
+    from profiles import PAIRED_MANIFEST_SHA256, Profile
+
+    profile = Profile.PAIRED if stage[1:] == ["paired"] else Profile.EXPANSION
     os.chdir(Path(__file__).resolve().parent)
     os.umask(0o077)
     out = Path("output")
@@ -110,22 +114,25 @@ def main():
         bytes.fromhex(os.environ["RECIPIENT"])
     )
     try:
-        if sys.argv[1] == "download":
+        if stage[0] == "download":
             raw = os.environ.pop("PRIVATE_MANIFEST")
             canonical = "\n".join(
                 " ".join(line.split()) for line in raw.strip().splitlines()
             )
-            if (
-                hashlib.sha256(canonical.encode()).hexdigest()
-                != "7224d0e27766ceed9e0e91b71f733631edf1986f8e9a9abee6aff40b62f0661f"
-            ):
-                raise ValueError("wrong manifest")
-            import expand
+            if profile is Profile.PAIRED:
+                import paired
 
-            expand.prepare(canonical)
-            from profiles import Profile
+                paired.prepare(canonical, PAIRED_MANIFEST_SHA256)
+            else:
+                if (
+                    hashlib.sha256(canonical.encode()).hexdigest()
+                    != "7224d0e27766ceed9e0e91b71f733631edf1986f8e9a9abee6aff40b62f0661f"
+                ):
+                    raise ValueError("wrong manifest")
+                import expand
 
-            rows = Profile.EXPANSION.rows()
+                expand.prepare(canonical)
+            rows = profile.rows()
             from concurrent.futures import ThreadPoolExecutor
 
             with ThreadPoolExecutor(max_workers=4) as pool:
@@ -134,9 +141,7 @@ def main():
                 )
             Path("verified.json").write_text(json.dumps(hashes))
         else:
-            from profiles import Profile
-
-            row = Profile.EXPANSION.rows()[0]
+            row = profile.rows()[0]
             if md5(row["run_accession"] + ".sra") != row["md5"]:
                 raise ValueError("Archive changed")
             result = convert(row)

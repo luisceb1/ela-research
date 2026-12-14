@@ -109,7 +109,7 @@ def main(profile):
     with ThreadPoolExecutor(max_workers=1) as pool:
         first = (
             pool.submit(prepare_archive, rows[0])
-            if profile is Profile.EXPANSION
+            if profile.staged
             else None
         )
         align(rows, pool, first)
