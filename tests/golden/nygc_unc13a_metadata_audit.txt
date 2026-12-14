@@ -1,0 +1,12 @@
+METADATA SHA256: 8045a9d3f4cf1df4c0aa36d40b3b871e7bdbb63a348ca5fb5240ea86b728dc78
+METADATA ROWS: 47 UNIQUE SAMPLE IDS: 40 CONSISTENT REDUNDANT ROWS: 7
+MATCHED SAMPLES 40 RECORDS 160
+UNMATCHED PARQUET SAMPLE IDS: 1
+METADATA IDS WITHOUT PARQUET TARGETS: 0
+NONEMPTY UNIQUE EXTERNAL SUBJECT IDS 20
+TISSUE | PATHOLOGY | N SAMPLES | N DISTINCT NONEMPTY DONORS | CANONICAL POS | DONOR CE POS | ACCEPTOR CE POS | MEDIAN LOCAL DEPTH | RIN N
+Cortex_Frontal | Control | 10 | 9 | 10 | 9 | 9 | 90.0 | 9
+Cortex_Motor | ALS-TDP | 20 | 10 | 20 | 15 | 17 | 90.0 | 18
+Cortex_Motor | Control | 10 | 9 | 10 | 8 | 10 | 60.0 | 9
+No independent donor-level inference: multiple tissues/samples per subject possible.
+No causal, ALS-specific or diagnostic validation; check cross-study donor overlap.
