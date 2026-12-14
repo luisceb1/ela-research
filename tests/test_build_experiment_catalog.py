@@ -48,6 +48,14 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.rows('alpha-20261101\tgreat\tbasis\n')
 
+    def test_reproduced_requires_declared_scope(self):
+        ok = 'alpha-20261101\treproduced\tscope: technical-same-host. 3/3 fields\n'
+        self.assertEqual(self.rows(ok)['alpha-20261101']['status'], 'reproduced')
+        for bad in ('alpha-20261101\treproduced\t3/3 fields match\n',
+                    'alpha-20261101\treproduced\tscope: biological. 3/3\n'):
+            with self.assertRaises(ValueError):
+                self.rows(bad)
+
     def test_override_for_missing_entry_fails(self):
         with self.assertRaises(ValueError):
             self.rows('ghost\tcurrent\tbasis\n')
