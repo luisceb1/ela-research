@@ -1,7 +1,7 @@
-name: Paired regional coverage - batch one
+name: Paired regional coverage - batch two
 on:
   push:
-    branches: ['pilot/paired-1-49285636541']
+    branches: ['pilot/paired-2-49316765631']
 permissions:
   contents: read
 concurrency:
@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/paired-1-49285636541' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'c036f1abc15223ed2cdb75de239b83de39f45002' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/paired-2-49316765631' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'c690ffafd59cacda81b5c12766b1b2c71a627100' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 359
     env:
@@ -56,7 +56,7 @@ jobs:
           compression-level: 0
   verify-cleanup:
     needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/paired-1-49285636541' && github.actor == github.repository_owner
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/paired-2-49316765631' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -66,5 +66,6 @@ jobs:
       - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
         env:
           HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+
 
 
