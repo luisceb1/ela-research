@@ -41,6 +41,5 @@ def prepare(canonical):
  with open('pilot.csv','w') as stream:
   csv.writer(stream).writerows([['run_accession','read_count','size','md5'],*rows])
  for p in Path('output').glob('*.xml'):p.unlink()
- Path('sealed.bin').unlink()
 
 
