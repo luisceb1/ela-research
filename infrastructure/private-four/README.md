@@ -15,6 +15,8 @@ samples linked by donor in downstream analyses.
 | `launch.py run` | Four ENA pairs from the private manifest | 14,400 s |
 | `launch.py expand` | Twenty staged SRA archives, ordered CSV, verified ledger and first conversion receipt | 14,100 s |
 
+| `launch.py paired` | Batch 1 of the paired cervical/lumbar plan: 20 staged SRA archives, 10 donors × 2 regions | 14,100 s |
+
 Only the four-library path is connected to manual provisioning in GitHub Actions.
 The expansion remains a separate explicit CLI mode. Staging requires a fresh workspace,
 the original private manifest and an X25519 public recipient. The download stage verifies
@@ -31,3 +33,11 @@ workflow uploads only the final sealed archive.
 Run `python -m unittest discover -s tests -p test_private_pilot.py` from the repository root.
 This exercises synthetic data and mocked provisioning, transfers and alignment dependencies.
 It does not establish equivalence on real reads or verify live provider cleanup.
+
+### Paired batch (profile `paired`, not launched)
+
+`profiles.Profile.PAIRED` reuses the staged-archive path of the expansion with a stricter contract: a six-field private manifest (`run pairs size md5 id region`) in canonical order (donor, then region), exactly ten donors with one cervical and one lumbar library each, and a SHA-256 pin of the whole manifest (`PAIRED_MANIFEST_SHA256`). The accessions stay private; `python paired.py <inventory.csv> 1` prints the canonical manifest and its hash for the owner to check. Stage with `sra_stage.py download paired`, then `convert paired`, in a fresh private workspace, and run `launch.py paired`. There is deliberately **no GitHub workflow** for this profile: enabling one is a spend decision that needs explicit owner approval. Tests (`test_profiles.py`) use synthetic data and mocked provisioning; they do not show equivalence on real reads or live provider cleanup. Batches 2–4 are not supported (sizes and counts are pinned to batch 1).
+
+### Draft workflow for batch 1 (inert)
+
+`workflow-drafts/private-paired.yml.disabled` runs `launch.py paired-remote`: the controller checks the private manifest against the pinned hash and the Hetzner host downloads and MD5-verifies the 20 SRA archives itself, because 54 GB does not fit on a hosted runner. This skips the local pre-staging check, so a bad archive would fail after provisioning (cost bounded by the four-hour lease). The file is not under `.github/workflows`, so nothing can run it. Before activating it with explicit approval: create the Environment `paired-batch1` (required reviewer, deployment branch `main` only), store `HETZNER_ELA_PILOT_TOKEN` and `ELA_PAIRED_MANIFEST` there, protect `main`, then `git mv` the file into `.github/workflows/private-paired.yml`. Tests simulate the controller and host with mocks only.

@@ -38,8 +38,12 @@ def execute(ssh, out, profile, rows, recipient):
 
     command = f"cd /root/pilot || exit 1; nohup timeout 13800 python3 -u worker.py {profile.command} >log 2>&1 </dev/null & sleep 2"
     names = ["worker.py", "profiles.py", "pilot.csv"]
-    if profile is Profile.EXPANSION:
+    if profile.paired:
+        names.append("paired.py")
+    if profile.staged:
         names.append("sra_stage.py")
+        if profile.remote:
+            names.append("archive.py")
         call(
             "export DEBIAN_FRONTEND=noninteractive; apt-get -o Acquire::Retries=3 update -qq && apt-get -o Acquire::Retries=3 install -y --no-install-recommends sra-toolkit > /root/pilot/install.log && command -v fastq-dump",
             timeout=480,
@@ -47,7 +51,7 @@ def execute(ssh, out, profile, rows, recipient):
 
     for name in names:
         call("cat > /root/pilot/" + name, input=Path(name).read_bytes())
-    if profile is Profile.FOUR:
+    if profile is Profile.FOUR or profile.remote:
         call(command, capture_output=True)
     else:
         transfer(call, rows, command)
@@ -59,7 +63,7 @@ def execute(ssh, out, profile, rows, recipient):
                     state = call(
                         "cd /root/pilot && if test -f "
                         + k
-                        + "/summary.json; then echo ready; elif pgrep -f '^python3 -u worker[.]py (four|expand)$' >/dev/null; then echo busy; else tail -10 log; echo failed; fi",
+                        + "/summary.json; then echo ready; elif pgrep -f '^python3 -u worker[.]py (four|expand|paired|paired-remote)$' >/dev/null; then echo busy; else tail -10 log; echo failed; fi",
                         capture_output=True,
                         text=True,
                     ).stdout.strip()
@@ -128,16 +132,28 @@ def main():
 
     if len(sys.argv) != 2 or os.environ["GITHUB_RUN_ATTEMPT"] != "1":
         raise ValueError("Manual first attempt only")
-    profile = {"run": Profile.FOUR, "expand": Profile.EXPANSION}[sys.argv[1]]
+    profile = {"run": Profile.FOUR, "expand": Profile.EXPANSION, "paired": Profile.PAIRED,
+        "paired-remote": Profile.PAIRED_REMOTE,
+    }[sys.argv[1]]
     recipient = package.X25519PublicKey.from_public_bytes(
         bytes.fromhex(os.environ.pop("RECIPIENT"))
     )
     package.seal(b"check", recipient)
     if profile is Profile.FOUR:
         package.prepare(os.environ.pop("PRIVATE_MANIFEST"))
+    elif profile.remote:
+        import paired
+        from profiles import PAIRED_MANIFEST_SHA256
+
+        manifest = os.environ.pop("PRIVATE_MANIFEST")
+        paired.prepare(
+            "\n".join(" ".join(x.split()) for x in manifest.strip().splitlines()),
+            PAIRED_MANIFEST_SHA256,
+            check_disk=False,  # the host, not this controller, holds the archives
+        )
     rows = profile.rows()
     out = Path("output")
-    if profile is Profile.EXPANSION:
+    if profile.staged and not profile.remote:
         verify_stage(rows)
     else:
         out.mkdir()

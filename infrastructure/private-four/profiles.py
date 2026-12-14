@@ -8,14 +8,35 @@ from enum import Enum
 from pathlib import Path
 
 
+# SHA-256 of the canonical private batch-1 manifest (see paired.py); the manifest
+# itself is a private secret and is never committed.
+PAIRED_MANIFEST_SHA256 = "baf01afcbb395d6918089ddc7e409375f6c027b50c181975ab3a1672d99540f5"
+
+
 class Profile(Enum):
     FOUR = ("four", 4, 14400)
     EXPANSION = ("expand", 20, 14100)
+    PAIRED = ("paired", 20, 14100)
+    PAIRED_REMOTE = ("paired-remote", 20, 14100)
 
     def __init__(self, command, libraries, seconds):
         self.command = command
         self.libraries = libraries
         self.seconds = seconds
+
+    @property
+    def staged(self):
+        """Profiles whose SRA archives are staged by the owner and sent to the host."""
+        return self is not Profile.FOUR
+
+    @property
+    def remote(self):
+        """The host downloads and checks the SRA archives itself (no staging)."""
+        return self is Profile.PAIRED_REMOTE
+
+    @property
+    def paired(self):
+        return self in (Profile.PAIRED, Profile.PAIRED_REMOTE)
 
     def rows(self):
         with open("pilot.csv", newline="") as stream:
@@ -26,7 +47,7 @@ class Profile(Enum):
         for run, row in zip(runs, rows):
             if not re.fullmatch(r"SRR[0-9]{8}", run) or int(row["read_count"]) <= 0:
                 raise ValueError("Invalid run or pair count")
-            if self is Profile.EXPANSION:
+            if self.staged:
                 if (
                     not re.fullmatch("[a-f0-9]{32}", row["md5"])
                     or not 0 < int(row["size"]) < 6000000000
@@ -34,6 +55,13 @@ class Profile(Enum):
                     raise ValueError("Invalid archive metadata")
             elif len(row["fastq_ftp"].split(";")) != 2:
                 raise ValueError("Expected paired ENA files")
+        if self.paired:
+            import paired
+
+            paired.parse(paired.canonical_from_rows(
+                [dict(run=r["run_accession"], pairs=r["read_count"], size=r["size"],
+                      md5=r["md5"], id=r["id"], region=r["region"]) for r in rows]
+            ), self.libraries)
         return rows
 
 
