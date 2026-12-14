@@ -31,7 +31,7 @@ def workload(ssh,out):
   execute(ssh,out)
  finally:
   # Only bounded worker logs, never the controller environment or credentials.
-  cmd = "cd /root/pilot || exit 1; for f in log index/Log.out Log.out align.Log.out align.Log.progress.out; do if test -f $f; then echo $f; tail -c 32768 $f; fi; done; df -h /; free -m"
+  cmd = "cd /root/pilot || exit 1; for f in install.log log index/Log.out Log.out align.Log.out align.Log.progress.out; do if test -f $f; then echo $f; tail -c 32768 $f; fi; done; df -h /; free -m"
   try:
    result=subprocess.run(ssh+[cmd],capture_output=True,timeout=15,check=True)
    (out/'worker.log').write_bytes(result.stdout)
@@ -42,9 +42,11 @@ def execute(ssh,out):
  def call(cmd,**kw):
   return subprocess.run(ssh+[cmd],check=True,timeout=kw.pop('timeout',180),**kw)
  call('cloud-init status --wait >/dev/null && mkdir /root/pilot')
- for name in ['worker.py','ranges.py','pilot.csv']:
+ call('export DEBIAN_FRONTEND=noninteractive; apt-get -o Acquire::Retries=3 update -qq && apt-get -o Acquire::Retries=3 install -y --no-install-recommends sra-toolkit > /root/pilot/install.log && command -v fastq-dump',timeout=480)
+ for name in ['worker.py','sra_stage.py','pilot.csv','verified.json']:
   call('cat > /root/pilot/'+name,input=Path(name).read_bytes())
- for f in ['mate1.gz','mate2.gz']:
+ for k in json.loads(Path('verified.json').read_text()):
+  f=k+'.sra'
   for attempt in range(2):
    try:
     with open(f,'rb') as src:call('cat > /root/pilot/'+f,stdin=src,timeout=900)
@@ -107,7 +109,9 @@ def main():
  if sys.argv[1]!='run' or os.environ['GITHUB_RUN_ATTEMPT']!='1':raise ValueError('Manual first attempt only')
  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT']))
  package.seal(b'check',recipient)
- assert all(Path(f).is_file() for f in ('mate1.gz','mate2.gz'))
+ hashes=json.loads(Path('verified.json').read_text())
+ assert len(hashes)==4 and all(Path(k+'.sra').is_file() for k in hashes)
+ assert Path('output/conversion.json').is_file()
  out=Path('output')
  out.mkdir(exist_ok=True)
  def stop(*args):
@@ -127,3 +131,4 @@ def main():
   signal.alarm(0)
   package.save(out,recipient)
 if __name__=='__main__':main()
+
