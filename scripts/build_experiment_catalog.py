@@ -130,6 +130,9 @@ def render_summary(rows):
              'Status is manual-only (`status_overrides.tsv`); it is never inferred. '
              'Draft: not reviewed, not a validation of any finding. '
              'Status `reproduced` is defined in [REPRODUCED_CRITERION.md](REPRODUCED_CRITERION.md).', '',
+             '> **Limitation:** git history is squashed (starts 2026-12-04); commits cited in reports '
+             'cannot be resolved here, so `reproduced` rows rest on plan files and recorded hashes, not on '
+             'verified commit order. See [REPRODUCED_CRITERION.md](REPRODUCED_CRITERION.md#verification-limit).', '',
              f'- entries under `reports/`: {len(rows)} ({len(dirs)} directories)',
              f'- files covered: {sum(r["n_files"] for r in rows)}',
              f'- cited in `research/STATE.md`: {sum(r["cited_in_state"] for r in rows)}',
