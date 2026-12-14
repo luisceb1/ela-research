@@ -5,13 +5,12 @@ Requires pyarrow and author metadata already downloaded by group_summary script.
 Prints aggregate cells only; descriptive, not an adjusted causal model.
 """
 import csv
-import io
 import math
 import statistics
 import zipfile
 from collections import defaultdict
 from pathlib import Path
-import pyarrow.parquet as pq
+from rimod_unc13a_common import iter_event_rows, parquet_members
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data/external/zenodo_15977268"
@@ -41,33 +40,20 @@ def main():
         metadata[sid] = (GROUP[genotype], rin)
     found = defaultdict(dict)
     with zipfile.ZipFile(DATA / "full_rimod_parquets.zip") as archive:
-        names = [n for n in archive.namelist() if n.startswith(
-            "full_rimod_parquets/chrom=chr19/") and n.endswith(".parquet")
-            and "/._" not in n]
-        for name in names:
-            with archive.open(name) as fd:
-                t = pq.read_table(io.BytesIO(fd.read()), columns=[
-                    "sample", "start", "end", "strand", "junction_count",
-                    "cluster_count", "cluster"])
-            for r in t.to_pylist():
-                s, e = r["start"], r["end"]
-                if s is None or e is None or r["strand"] != "-":
-                    continue
-                if not (17641000 <= s <= 17643500 and 17641000 <= e <= 17643500):
-                    continue
-                if not (float(s).is_integer() and float(e).is_integer()):
-                    raise ValueError("Nonintegral coordinate")
-                event = TARGETS.get((int(s), int(e)))
-                if event is None:
-                    continue
-                sid, count, depth = r["sample"], r["junction_count"], r["cluster_count"]
-                if sid not in metadata or event in found[sid]:
-                    raise ValueError("Missing metadata or duplicate junction")
-                if (count is None or depth is None or not math.isfinite(count)
-                        or not math.isfinite(depth) or count < 0 or depth <= 0
-                        or count > depth):
-                    raise ValueError("Invalid junction/cluster counts")
-                found[sid][event] = (float(count), float(depth), r["cluster"])
+        names = parquet_members(archive)
+        for event, r in iter_event_rows(
+                archive, names,
+                ["sample", "start", "end", "strand", "junction_count",
+                 "cluster_count", "cluster"],
+                TARGETS, "Nonintegral coordinate"):
+            sid, count, depth = r["sample"], r["junction_count"], r["cluster_count"]
+            if sid not in metadata or event in found[sid]:
+                raise ValueError("Missing metadata or duplicate junction")
+            if (count is None or depth is None or not math.isfinite(count)
+                    or not math.isfinite(depth) or count < 0 or depth <= 0
+                    or count > depth):
+                raise ValueError("Invalid junction/cluster counts")
+            found[sid][event] = (float(count), float(depth), r["cluster"])
     if set(found) != set(metadata) or any(set(v) != set(TARGETS.values()) for v in found.values()):
         raise ValueError("Incomplete sample-event mapping")
     if any(len({v[1] for v in e.values()}) != 1 for e in found.values()):

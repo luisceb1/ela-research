@@ -4,13 +4,12 @@ Requires pyarrow; metadata downloaded by rimod_unc13a_group_summary.py.
 Only prints aggregate statistics; no patient-level export.
 """
 import csv
-import io
 import math
 import zipfile
 from collections import defaultdict
 from pathlib import Path
 
-import pyarrow.parquet as pq
+from rimod_unc13a_common import iter_event_rows, parquet_members
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "data/external/zenodo_15977268/full_rimod_parquets.zip"
@@ -44,36 +43,22 @@ def main():
 
     counts, clusters = defaultdict(dict), defaultdict(dict)
     with zipfile.ZipFile(ARCHIVE) as archive:
-        names = [n for n in archive.namelist()
-                 if n.startswith("full_rimod_parquets/chrom=chr19/")
-                 and n.endswith(".parquet") and "/._" not in n]
-        for name in names:
-            with archive.open(name) as fh:
-                table = pq.read_table(io.BytesIO(fh.read()), columns=[
-                    "sample", "start", "end", "strand", "junction_count",
-                    "cluster", "cluster_count"
-                ])
-            for r in table.to_pylist():
-                s, e = r["start"], r["end"]
-                if s is None or e is None or r["strand"] != "-":
-                    continue
-                if not (17641000 <= s <= 17643500 and 17641000 <= e <= 17643500):
-                    continue
-                if not (float(s).is_integer() and float(e).is_integer()):
-                    raise ValueError("Nonintegral coordinate")
-                event = EVENTS.get((int(s), int(e)))
-                if event is None:
-                    continue
-                sid = r["sample"]
-                if sid not in lookup or event in counts[sid]:
-                    raise ValueError("Missing metadata or duplicate sample-event")
-                val, denom = r["junction_count"], r["cluster_count"]
-                if val is None or not math.isfinite(val) or val < 0:
-                    raise ValueError("Invalid junction count")
-                if denom is None or not math.isfinite(denom) or denom < 0:
-                    raise ValueError("Invalid cluster count")
-                counts[sid][event] = float(val)
-                clusters[sid][event] = (r["cluster"], float(denom))
+        names = parquet_members(archive)
+        for event, r in iter_event_rows(
+                archive, names,
+                ["sample", "start", "end", "strand", "junction_count",
+                 "cluster", "cluster_count"],
+                EVENTS, "Nonintegral coordinate"):
+            sid = r["sample"]
+            if sid not in lookup or event in counts[sid]:
+                raise ValueError("Missing metadata or duplicate sample-event")
+            val, denom = r["junction_count"], r["cluster_count"]
+            if val is None or not math.isfinite(val) or val < 0:
+                raise ValueError("Invalid junction count")
+            if denom is None or not math.isfinite(denom) or denom < 0:
+                raise ValueError("Invalid cluster count")
+            counts[sid][event] = float(val)
+            clusters[sid][event] = (r["cluster"], float(denom))
     if set(counts) != set(lookup) or any(set(v) != set(EVENTS.values()) for v in counts.values()):
         raise ValueError("Sample or event coverage mismatch")
 

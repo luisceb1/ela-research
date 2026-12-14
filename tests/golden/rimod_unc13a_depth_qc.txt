@@ -1,0 +1,27 @@
+SOURCE ROWS: 24 MATCHED: 24 PARQUETS: 3
+CLUSTER IDS: ['clu_46643_-']
+SAMPLES WITH INCONSISTENT CLUSTER_COUNT: 0
+SAMPLES WITH ZERO CLUSTER COUNT: 0
+QC GROUP: comparison N: 12 CLUSTER_DEPTH median: 80 min: 8.0 max: 200.0 RIN observed: 12 RIN median: 5.75
+QC GROUP: FTLD-TDP-proxy N: 12 CLUSTER_DEPTH median: 70 min: 8.0 max: 120.0 RIN observed: 12 RIN median: 5.75
+DEPTH FILTER | GROUP | N retained | CE1 >=1 | CE1 >=3 | CE1 >=5 | CE2 >=1 | CE-long >=1
+0 | comparison | 12 | 9 | 5 | 1 | 8 | 9
+0 | FTLD-TDP-proxy | 12 | 9 | 7 | 3 | 12 | 11
+20 | comparison | 8 | 5 | 1 | 1 | 5 | 6
+20 | FTLD-TDP-proxy | 10 | 7 | 6 | 3 | 10 | 10
+50 | comparison | 8 | 5 | 1 | 1 | 5 | 6
+50 | FTLD-TDP-proxy | 8 | 5 | 4 | 2 | 8 | 8
+100 | comparison | 4 | 2 | 1 | 1 | 2 | 3
+100 | FTLD-TDP-proxy | 4 | 3 | 2 | 1 | 4 | 4
+COUNT RATIOS by group: descriptive junction_count / cluster_count
+comparison canonical n 12 median 1 max 1.0
+comparison cryptic_1 n 12 median 0.0188 max 0.5
+comparison cryptic_2 n 12 median 0.0146 max 0.4166666666666667
+comparison cryptic_long n 12 median 0.0317 max 0.5
+FTLD-TDP-proxy canonical n 12 median 1 max 1.0
+FTLD-TDP-proxy cryptic_1 n 12 median 0.0458 max 0.5
+FTLD-TDP-proxy cryptic_2 n 12 median 0.0417 max 0.625
+FTLD-TDP-proxy cryptic_long n 12 median 0.0417 max 0.625
+Author uses junction_count / cluster_count as PSI-like measure.
+QC ONLY: verify LeafCutter conventions, exon interpretation, batch, tissue, RIN and depth.
+No independent replication or biomarker validation.
