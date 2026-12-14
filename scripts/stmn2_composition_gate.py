@@ -9,6 +9,7 @@ import xml.etree.ElementTree as E
 import zipfile
 from audit_stmn2_units import read_table, build_index, join_samples
 from paired_stmn2 import select_pairs
+from stmn2_paired_design import DESIGN
 
 SHA='6b24edc4279eebb0d8560ef277573745fa0110e1e8d1a07009621d020cd2abfc'
 NS={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
@@ -66,8 +67,8 @@ def baseline(root):
             if key not in a or key not in b or a[key]['donor']!=b[key]['donor']:continue
             rr.append({'donor':a[key]['donor'],'sample':a[key]['external'],'group':s['group'],'prep':b[key]['extra'][1],'c':s['counts']['canonical'],'k':s['counts']['cryptic']})
         records.append(rr)
-    pairs,_=select_pairs(*records,'ALS Spectrum MND',20)
-    if len(pairs)!=45:raise ValueError('baseline changed')
+    pairs,_=select_pairs(*records,DESIGN.group,DESIGN.minimum_support)
+    if len(pairs)!=DESIGN.baseline_pairs:raise ValueError('baseline changed')
     return pairs
 
 
