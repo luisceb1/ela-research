@@ -45,15 +45,16 @@ def execute(ssh,out):
  call('export DEBIAN_FRONTEND=noninteractive; apt-get -o Acquire::Retries=3 update -qq && apt-get -o Acquire::Retries=3 install -y --no-install-recommends sra-toolkit > /root/pilot/install.log && command -v fastq-dump',timeout=480)
  for name in ['worker.py','sra_stage.py','pilot.csv','verified.json']:
   call('cat > /root/pilot/'+name,input=Path(name).read_bytes())
- for k in json.loads(Path('verified.json').read_text()):
+ for i,k in enumerate(json.loads(Path('verified.json').read_text())):
   f=k+'.sra'
   for attempt in range(2):
    try:
-    with open(f,'rb') as src:call('cat > /root/pilot/'+f,stdin=src,timeout=900)
+    with open(f,'rb') as src:call('cat > /root/pilot/'+f+'.part && mv /root/pilot/'+f+'.part /root/pilot/'+f,stdin=src,timeout=900)
     break
    except subprocess.SubprocessError:
     if attempt:raise
- call('cd /root/pilot || exit 1; nohup timeout 13800 python3 -u worker.py >log 2>&1 </dev/null & sleep 2',capture_output=True)
+  if i==0:
+   call('cd /root/pilot || exit 1; nohup timeout 13800 python3 -u worker.py >log 2>&1 </dev/null & sleep 2',capture_output=True)
  for r in csv.DictReader(open('pilot.csv')):
   k=r['run_accession']
   while True:
@@ -110,7 +111,7 @@ def main():
  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT']))
  package.seal(b'check',recipient)
  hashes=json.loads(Path('verified.json').read_text())
- assert len(hashes)==4 and all(Path(k+'.sra').is_file() for k in hashes)
+ assert len(hashes)==20 and all(Path(k+'.sra').is_file() for k in hashes)
  assert Path('output/conversion.json').is_file()
  out=Path('output')
  out.mkdir(exist_ok=True)
@@ -131,4 +132,5 @@ def main():
   signal.alarm(0)
   package.save(out,recipient)
 if __name__=='__main__':main()
+
 

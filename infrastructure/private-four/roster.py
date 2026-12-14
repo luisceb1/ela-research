@@ -2,7 +2,7 @@ import os,re,subprocess,csv,json,traceback,package
 from pathlib import Path
 os.chdir(Path(__file__).parent)
 out=Path('output')
-out.mkdir()
+out.mkdir(exist_ok=True)
 def get(url,name):
  p=out/name
  subprocess.run(['curl','-fsSL','--retry','2','--max-time','20',url,'-o',p],check=True)

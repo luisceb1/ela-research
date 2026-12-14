@@ -64,15 +64,17 @@ def main():
  start=time.monotonic()
  assert shutil.disk_usage('.').free>120*10**9
  rows=list(csv.DictReader(open('pilot.csv')))
- assert len(rows)==4 and len(set(r['run_accession'] for r in rows))==4
+ assert len(rows)==20 and len(set(r['run_accession'] for r in rows))==20
  import sra_stage
  hashes=json.loads(Path('verified.json').read_text())
- for row in rows:
+ def prepare(row):
   k=row['run_accession']
+  while not Path(k+'.sra').is_file():time.sleep(5)
   if sra_stage.md5(k+'.sra')!=hashes[k]:raise ValueError('SRA transfer verification failed')
+  return sra_stage.convert(row,True,k+'_')
  from concurrent.futures import ThreadPoolExecutor
  pool=ThreadPoolExecutor(max_workers=1)
- first=pool.submit(sra_stage.convert,rows[0],True)
+ first=pool.submit(prepare,rows[0])
  index_start=time.monotonic()
  download('https://raw.githubusercontent.com/alexdobin/STAR/2.7.11b/bin/Linux_x86_64_static/STAR','STAR','36e94b899a56b0ea5de5d65e722f55bc552b6713bd2d1e83a5c2abbd06c9881a',alg='sha256')
  os.chmod('STAR',0o700)
@@ -82,10 +84,11 @@ def main():
  print('Indexing',flush=True)
  run('./STAR','--runMode','genomeGenerate','--runThreadN',14,'--genomeDir','index','--genomeFastaFiles','hg38.fa','--limitGenomeGenerateRAM',56000000000,timeout=7200)
  print('Index ready',round(time.monotonic()-start),flush=True)
- for r in rows:
+ for i,r in enumerate(rows):
   k=r['run_accession'];begin=time.monotonic()
-  files=['mate1.fq','mate2.fq']
-  conversion=first.result() if r==rows[0] else sra_stage.convert(r,True)
+  files=[k+'_mate1.fq',k+'_mate2.fq']
+  conversion=first.result()
+  if i+1<len(rows):first=pool.submit(prepare,rows[i+1])
   elapsed=None
   ready=time.monotonic()
   print('Aligning',flush=True)
@@ -102,4 +105,5 @@ def main():
   for p in files:os.remove(p)
   print('Verified',flush=True)
 if __name__=='__main__':main()
+
 

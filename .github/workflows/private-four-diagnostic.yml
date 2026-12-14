@@ -1,7 +1,7 @@
-name: Check cohort metadata privately
+name: Expand balanced cohort with twenty new libraries
 on:
   push:
-    branches: ['pilot/subjects-49284901855']
+    branches: ['pilot/expand-49285039616']
 permissions:
   contents: read
 concurrency:
@@ -9,25 +9,58 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/subjects-49284901855' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'bd918ef2087a29beb3d11a615d32a5414cea2fb0' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/expand-49285039616' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'ab3008d9daf03bba7f96aa24274aa30690ca37b3' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 359
     env:
       RECIPIENT: '9c7f9f7261ca09977e8d223df781113bc914d871c0c8ba0708c9cc8130b1dc47'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Resolve sample and subject metadata
+      - run: /usr/bin/python3 infrastructure/private-four/check.py
+      - run: /usr/bin/python3 infrastructure/private-four/test_sra.py
+      - name: Install distribution SRA Toolkit
+        timeout-minutes: 10
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends sra-toolkit
+          fastq-dump --version
+          df -h .
+      - name: Verify twenty pinned SRA archives
+        timeout-minutes: 60
         env:
           PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
-        timeout-minutes: 3
-        run: /usr/bin/python3 infrastructure/private-four/roster.py > "$RUNNER_TEMP/probe.log" 2>&1
+        run: /usr/bin/python3 infrastructure/private-four/sra_stage.py download > "$RUNNER_TEMP/archive.log" 2>&1
+      - name: Check first conversion, paired IDs and base counts
+        timeout-minutes: 30
+        run: /usr/bin/python3 infrastructure/private-four/sra_stage.py convert > "$RUNNER_TEMP/convert.log" 2>&1
+      - name: Execute with private inputs
+        timeout-minutes: 249
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: |
+          /usr/bin/python3 infrastructure/private-four/launch.py run > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          if-no-files-found: error
+          if-no-files-found: warn
           name: sealed-pilot
-          path: infrastructure/private-four/sealed.bin
+          path: |
+            infrastructure/private-four/sealed.bin
+            infrastructure/private-four/checkpoint.bin
           retention-days: 7
           compression-level: 0
+  verify-cleanup:
+    needs: pilot
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/expand-49285039616' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+
