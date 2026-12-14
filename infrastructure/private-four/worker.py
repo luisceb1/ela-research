@@ -36,7 +36,11 @@ def pair(row,staged=False,report=None):
  for i,p in enumerate(['mate1.gz','mate2.gz']):
   url,size,md=[row[x].split(';')[i] for x in ('fastq_ftp','fastq_bytes','fastq_md5')]
   assert url.startswith('ftp.sra.ebi.ac.uk/vol1/fastq/') and url.endswith(row['run_accession']+'_'+str(i+1)+'.fastq.gz')
-  if staged and Path(p).is_file() and Path(p).stat().st_size==int(size) and digest(p)==md:continue
+  if staged:
+   if not Path(p).is_file():raise ValueError('Missing staged file '+p)
+   if Path(p).stat().st_size!=int(size):raise ValueError('Staged size mismatch '+p)
+   if digest(p,'md5')!=md:raise ValueError('Staged MD5 mismatch '+p)
+   continue
   import ranges
   def progress(*args):
    print(p,*args,flush=True)
