@@ -1,0 +1,6 @@
+{
+ "cache": null,
+ "exit": 1,
+ "receipt": "{\n  \"url\": \"https://zenodo.org/api/records/15538003/files/2025-05-28__tdp43-apa__data.zip/content\",\n  \"member\": \"data/member.tsv\",\n  \"range\": \"bytes=1000-132127\",\n  \"at_utc\": \"T\",\n  \"full_zip_downloaded\": false,\n  \"status\": 206,\n  \"content_range\": \"bytes 1000-132127/831190728\",\n  \"saved\": false,\n  \"error\": \"ValueError: Range mismatch; full ZIP refused\"\n}\n",
+ "stdout": "{\n  \"url\": \"https://zenodo.org/api/records/15538003/files/2025-05-28__tdp43-apa__data.zip/content\",\n  \"member\": \"data/member.tsv\",\n  \"range\": \"bytes=1000-132127\",\n  \"at_utc\": \"T\",\n  \"full_zip_downloaded\": false,\n  \"status\": 206,\n  \"content_range\": \"bytes 1000-132127/831190728\",\n  \"saved\": false,\n  \"error\": \"ValueError: Range mismatch; full ZIP refused\"\n}\n"
+}
