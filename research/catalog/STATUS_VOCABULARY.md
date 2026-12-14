@@ -1,0 +1,18 @@
+# Catalogue status vocabulary — DRAFT
+
+| status | meaning |
+|---|---|
+| `current` | The report states a result, audit or design that is not marked superseded; a STATE.md citation is cited in the basis when it exists. Not a validation of the finding. |
+| `reproduced` | Meets all six conditions of [REPRODUCED_CRITERION.md](REPRODUCED_CRITERION.md). Technical label only. |
+| `discarded` | The report's own text rejects the candidate, source or approach, or reports no eligible source. Bounded; not proof of global absence. |
+| `pending` | The report states the question is unanswered, blocked or not selected. |
+| `superseded` | The report (or its interpretation) was replaced or corrected by a named later report; counts are preserved where stated. |
+| `archived` | Operational, software, recovery or bookkeeping record with no standing scientific claim; kept for provenance. |
+| `n/a` | Not an experiment (literature digests, generated inventories). |
+| `unclassified` | No basis recorded yet. |
+
+## Classification source (`status_source`)
+
+- `manual:status_overrides.tsv` — individually reviewed against STATE.md and the report; the basis quotes the evidence.
+- `family-rule:title+opening-paragraph(not individually reviewed)` — assigned by family from the report title and opening paragraph and an explicit keyword scan. **Weaker evidence**: these rows need individual review before being cited as the project's position. In particular, `current` here only means "no superseding marker was found in the opening text".
+- `reproduced` is never assigned by family rule.

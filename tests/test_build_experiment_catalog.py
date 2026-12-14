@@ -56,6 +56,10 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.rows(bad)
 
+    def test_family_rule_source_and_archived_status(self):
+        r = self.rows('alpha-20261101\tarchived\tfamily x\tfamily-rule:test\n')['alpha-20261101']
+        self.assertEqual((r['status'], r['status_source']), ('archived', 'family-rule:test'))
+
     def test_override_for_missing_entry_fails(self):
         with self.assertRaises(ValueError):
             self.rows('ghost\tcurrent\tbasis\n')

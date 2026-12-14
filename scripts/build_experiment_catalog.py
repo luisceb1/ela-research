@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STATUSES = {'current', 'reproduced', 'discarded', 'pending', 'superseded', 'unclassified', 'n/a'}
+STATUSES = {'current', 'reproduced', 'discarded', 'pending', 'superseded', 'archived', 'unclassified', 'n/a'}
 REPRODUCED_SCOPES = ('technical-same-host', 'technical-independent-host', 'numerical-recomputation')
 COLUMNS = ['entry', 'kind', 'date', 'title', 'n_files', 'primary_file', 'primary_sha256',
            'tree_sha256', 'has_tests', 'has_validation', 'cited_in_state', 'status',
@@ -99,7 +99,7 @@ def build(root=ROOT):
         }
         if entry.name in overrides:
             o = overrides[entry.name]
-            row.update(status=o['status'], status_source='manual:status_overrides.tsv',
+            row.update(status=o['status'], status_source=o.get('source') or 'manual:status_overrides.tsv',
                        status_basis=o['basis'])
         elif is_digest:
             row.update(status='n/a', status_source='rule:literature-digest', status_basis='')
@@ -136,6 +136,11 @@ def render_summary(rows):
              f'- directories without a markdown report: {sum(1 for r in dirs if not r["primary_file"])}',
              '', '| status | entries |', '|---|---:|']
     lines += [f'| {k} | {v} |' for k, v in sorted(c.items())]
+    src = Counter('family-rule' if r['status_source'].startswith('family-rule') else
+                  ('individual' if r['status_source'] else 'none') for r in rows)
+    lines += ['', 'Classification source: ' + ', '.join(f'{k}={v}' for k, v in sorted(src.items())),
+              '(`family-rule` = assigned from title and opening paragraph only; see '
+              '[STATUS_VOCABULARY.md](STATUS_VOCABULARY.md).)']
     gap = [r['entry'] for r in dirs if r['cited_in_state'] and r['status'] == 'unclassified']
     lines += ['', f'Cited in STATE but still unclassified: {len(gap)}']
     lines += [f'- `{e}`' for e in gap]
