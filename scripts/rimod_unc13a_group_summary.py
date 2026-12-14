@@ -14,7 +14,7 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import pyarrow.parquet as pq
+from rimod_unc13a_common import iter_event_rows, parquet_members
 
 ROOT = Path(__file__).resolve().parent.parent
 ZIP = ROOT / "data/external/zenodo_15977268/full_rimod_parquets.zip"
@@ -58,38 +58,20 @@ def main():
     mapping = load_metadata()
     by_sample = defaultdict(dict)
     with zipfile.ZipFile(ZIP) as archive:
-        names = [
-            n for n in archive.namelist()
-            if n.startswith("full_rimod_parquets/chrom=chr19/")
-            and n.endswith(".parquet")
-            and "/._" not in n
-        ]
-        for name in names:
-            with archive.open(name) as fd:
-                table = pq.read_table(
-                    io.BytesIO(fd.read()),
-                    columns=["sample", "start", "end", "strand", "junction_count"],
-                )
-            for row in table.to_pylist():
-                start, end = row["start"], row["end"]
-                if start is None or end is None or row["strand"] != "-":
-                    continue
-                if not (17641000 <= start <= 17643500 and 17641000 <= end <= 17643500):
-                    continue
-                if not (float(start).is_integer() and float(end).is_integer()):
-                    raise ValueError("Non-integral coordinate")
-                event = EVENTS.get((int(start), int(end)))
-                if event is None:
-                    continue
-                sid = row["sample"]
-                if sid not in mapping:
-                    raise ValueError("Junction sample missing from source metadata")
-                val = row["junction_count"]
-                if val is None or not math.isfinite(val) or val < 0:
-                    raise ValueError("Invalid count")
-                if event in by_sample[sid]:
-                    raise ValueError("Duplicate sample-event record")
-                by_sample[sid][event] = float(val)
+        names = parquet_members(archive)
+        for event, row in iter_event_rows(
+                archive, names,
+                ["sample", "start", "end", "strand", "junction_count"],
+                EVENTS, "Non-integral coordinate"):
+            sid = row["sample"]
+            if sid not in mapping:
+                raise ValueError("Junction sample missing from source metadata")
+            val = row["junction_count"]
+            if val is None or not math.isfinite(val) or val < 0:
+                raise ValueError("Invalid count")
+            if event in by_sample[sid]:
+                raise ValueError("Duplicate sample-event record")
+            by_sample[sid][event] = float(val)
 
     if set(by_sample) != set(mapping):
         raise ValueError("Mismatch between sample sets: metadata and junction records")

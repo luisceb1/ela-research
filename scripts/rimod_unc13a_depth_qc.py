@@ -4,14 +4,13 @@ Run: py scripts/rimod_unc13a_depth_qc.py
 No biological validation; no patient-level files or p-values.
 """
 import csv
-import io
 import math
 import statistics
 import zipfile
-from collections import defaultdict, Counter
+from collections import defaultdict
 from pathlib import Path
 
-import pyarrow.parquet as pq
+from rimod_unc13a_common import iter_event_rows, parquet_members
 
 ROOT = Path(__file__).resolve().parent.parent
 ZIP = ROOT / "data/external/zenodo_15977268/full_rimod_parquets.zip"
@@ -47,32 +46,18 @@ def main():
                      "rin": rin, "pmd": row["PMD"], "age": row["Age"]}
     found = defaultdict(dict)
     with zipfile.ZipFile(ZIP) as z:
-        names = [n for n in z.namelist()
-                 if n.startswith("full_rimod_parquets/chrom=chr19/")
-                 and n.endswith(".parquet") and "/._" not in n]
-        for name in names:
-            with z.open(name) as fh:
-                tab = pq.read_table(io.BytesIO(fh.read()), columns=[
-                    "sample", "start", "end", "strand",
-                    "junction_count", "cluster_count", "cluster"])
-            for row in tab.to_pylist():
-                s, e = row["start"], row["end"]
-                if s is None or e is None or row["strand"] != "-":
-                    continue
-                if not (17641000 <= s <= 17643500 and 17641000 <= e <= 17643500):
-                    continue
-                if not (float(s).is_integer() and float(e).is_integer()):
-                    raise ValueError("Noninteger junction coordinate")
-                key = JUNC.get((int(s), int(e)))
-                if key is None:
-                    continue
-                sid, j, d = row["sample"], row["junction_count"], row["cluster_count"]
-                if sid not in info or key in found[sid]:
-                    raise ValueError("Duplicate event or unmatched sample")
-                if (j is None or d is None or not math.isfinite(j)
-                        or not math.isfinite(d) or j < 0 or d < 0 or j > d):
-                    raise ValueError("Impossible junction/cluster count")
-                found[sid][key] = (float(j), float(d), row["cluster"])
+        names = parquet_members(z)
+        for key, row in iter_event_rows(
+                z, names, ["sample", "start", "end", "strand",
+                           "junction_count", "cluster_count", "cluster"],
+                JUNC, "Noninteger junction coordinate"):
+            sid, j, d = row["sample"], row["junction_count"], row["cluster_count"]
+            if sid not in info or key in found[sid]:
+                raise ValueError("Duplicate event or unmatched sample")
+            if (j is None or d is None or not math.isfinite(j)
+                    or not math.isfinite(d) or j < 0 or d < 0 or j > d):
+                raise ValueError("Impossible junction/cluster count")
+            found[sid][key] = (float(j), float(d), row["cluster"])
     if set(found) != set(info) or any(set(events) != set(JUNC.values()) for events in found.values()):
         raise ValueError("Incomplete sample/event coverage")
 

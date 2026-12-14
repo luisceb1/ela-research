@@ -1,0 +1,23 @@
+Metadata SHA256: 033fddb5c44201668af70a017a13753f685dba34886ff9084b8e8443d135a988
+Parquets read: 3
+Matched samples: 24
+Group sizes: {'control': 6, 'MAPT': 6, 'C9orf72': 6, 'GRN': 6}
+Event | Group | N | Positive | Total | Median | Max
+canonical | control | 6 | 6 | 304 | 44 | 120
+canonical | MAPT | 6 | 6 | 752 | 140 | 200
+canonical | C9orf72 | 6 | 6 | 560 | 100 | 120
+canonical | GRN | 6 | 6 | 276 | 30 | 120
+cryptic_1 | control | 6 | 5 | 14 | 2.5 | 4
+cryptic_1 | MAPT | 6 | 4 | 11 | 1 | 6
+cryptic_1 | C9orf72 | 6 | 4 | 17 | 3 | 6
+cryptic_1 | GRN | 6 | 5 | 16 | 3 | 5
+cryptic_2 | control | 6 | 5 | 16 | 2.5 | 6
+cryptic_2 | MAPT | 6 | 3 | 7 | 0.5 | 5
+cryptic_2 | C9orf72 | 6 | 6 | 21 | 3 | 6
+cryptic_2 | GRN | 6 | 6 | 16 | 2.5 | 5
+cryptic_long | control | 6 | 5 | 16 | 3.5 | 4
+cryptic_long | MAPT | 6 | 4 | 18 | 4 | 6
+cryptic_long | C9orf72 | 6 | 6 | 17 | 3 | 4
+cryptic_long | GRN | 6 | 5 | 18 | 3 | 5
+DESCRIPTIVE ONLY: no PSI, inference or biological validation.
+Coordinate conventions and event identity remain provisional.

@@ -1,0 +1,61 @@
+SAMPLES: 24 PARQUETS: 3
+CLUSTER_IDS canonical ['clu_46643_-']
+CLUSTER_IDS cryptic_1 ['clu_46643_-']
+CLUSTER_IDS cryptic_2 ['clu_46643_-']
+CLUSTER_IDS cryptic_long ['clu_46643_-']
+Threshold | Event | Group | N positive / N total
+1 | canonical | control | 6 | / | 6
+1 | canonical | MAPT | 6 | / | 6
+1 | canonical | C9orf72 | 6 | / | 6
+1 | canonical | GRN | 6 | / | 6
+1 | cryptic_1 | control | 5 | / | 6
+1 | cryptic_1 | MAPT | 4 | / | 6
+1 | cryptic_1 | C9orf72 | 4 | / | 6
+1 | cryptic_1 | GRN | 5 | / | 6
+1 | cryptic_2 | control | 5 | / | 6
+1 | cryptic_2 | MAPT | 3 | / | 6
+1 | cryptic_2 | C9orf72 | 6 | / | 6
+1 | cryptic_2 | GRN | 6 | / | 6
+1 | cryptic_long | control | 5 | / | 6
+1 | cryptic_long | MAPT | 4 | / | 6
+1 | cryptic_long | C9orf72 | 6 | / | 6
+1 | cryptic_long | GRN | 5 | / | 6
+3 | canonical | control | 6 | / | 6
+3 | canonical | MAPT | 6 | / | 6
+3 | canonical | C9orf72 | 6 | / | 6
+3 | canonical | GRN | 6 | / | 6
+3 | cryptic_1 | control | 3 | / | 6
+3 | cryptic_1 | MAPT | 2 | / | 6
+3 | cryptic_1 | C9orf72 | 3 | / | 6
+3 | cryptic_1 | GRN | 4 | / | 6
+3 | cryptic_2 | control | 3 | / | 6
+3 | cryptic_2 | MAPT | 1 | / | 6
+3 | cryptic_2 | C9orf72 | 3 | / | 6
+3 | cryptic_2 | GRN | 3 | / | 6
+3 | cryptic_long | control | 4 | / | 6
+3 | cryptic_long | MAPT | 4 | / | 6
+3 | cryptic_long | C9orf72 | 4 | / | 6
+3 | cryptic_long | GRN | 3 | / | 6
+5 | canonical | control | 6 | / | 6
+5 | canonical | MAPT | 6 | / | 6
+5 | canonical | C9orf72 | 6 | / | 6
+5 | canonical | GRN | 6 | / | 6
+5 | cryptic_1 | control | 0 | / | 6
+5 | cryptic_1 | MAPT | 1 | / | 6
+5 | cryptic_1 | C9orf72 | 2 | / | 6
+5 | cryptic_1 | GRN | 1 | / | 6
+5 | cryptic_2 | control | 1 | / | 6
+5 | cryptic_2 | MAPT | 1 | / | 6
+5 | cryptic_2 | C9orf72 | 2 | / | 6
+5 | cryptic_2 | GRN | 1 | / | 6
+5 | cryptic_long | control | 0 | / | 6
+5 | cryptic_long | MAPT | 1 | / | 6
+5 | cryptic_long | C9orf72 | 0 | / | 6
+5 | cryptic_long | GRN | 2 | / | 6
+Co-occurrence of cryptic junctions (per group; >=1 count each):
+control any: 6 all3: 3 pair12: 4
+MAPT any: 6 all3: 1 pair12: 2
+C9orf72 any: 6 all3: 4 pair12: 4
+GRN any: 6 all3: 4 pair12: 5
+QC only: grouping is genotype-derived, reference and CE transcript identity pending.
+No PSI/p-values/diagnostic accuracy; do not sum junctions as independent molecules.
