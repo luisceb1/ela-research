@@ -14,6 +14,6 @@
 ## Classification source (`status_source`)
 
 - `manual:status_overrides.tsv` — individually reviewed against STATE.md and the report; the basis quotes the evidence.
-- `family-rule:title+opening-paragraph(not individually reviewed)` — assigned by family from the report title and opening paragraph and an explicit keyword scan. **Weaker evidence**: these rows need individual review before being cited as the project's position. In particular, `current` here only means "no superseding marker was found in the opening text".
+- `family-rule:title+opening-paragraph(not individually reviewed)` — assigned by family from the report title and opening paragraph and an explicit keyword scan. **Weaker evidence**: these rows need individual review before being cited as the project's position. As of the last review no row has this source; the level remains valid for future bulk classification. In particular, `current` here only means "no superseding marker was found in the opening text".
 - `family-review:correction-trail+citations(...)` — second pass over the `current` family-rule rows: the report's own correction sections, the integration reviews (`integration-20261030`, `integration-20261111`, `nov12-interpretation-review-20261112`), later reports citing it, and MASTER_EVIDENCE / CURRENT_FINDINGS / BACKLOG were checked. Still not a full read of each report; the basis states the correction trail found.
 - `reproduced` is never assigned by family rule or family review.
