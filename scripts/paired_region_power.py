@@ -1,21 +1,29 @@
-"""Exact power of the two-sided exact McNemar test under independent donors.
+"""Exact power of the two-sided exact McNemar test under independent donors (stdlib only).
 
 Pairs ~ Binomial; evaluable fraction e; discordance d among evaluable; share p of
 discordants in one direction. Scenarios are illustrative, not predictions.
 """
 
 import csv
+import math
 import sys
 
-from scipy.stats import binom
+
+def _pmf(k, n, p):
+    return math.comb(n, k) * p**k * (1 - p) ** (n - k)
+
+
+def _cdf(k, n, p):
+    return sum(_pmf(i, n, p) for i in range(k + 1))
 
 
 def power(n, e, d, p, alpha=0.05):
     total = 0.0
     for m in range(1, n + 1):
-        k = list(range(m + 1))
-        reject = 2 * binom.cdf([min(i, m - i) for i in k], m, 0.5) <= alpha
-        total += binom.pmf(m, n, e * d) * sum(binom.pmf(k, m, p)[reject])
+        rejecting = sum(
+            _pmf(k, m, p) for k in range(m + 1) if 2 * _cdf(min(k, m - k), m, 0.5) <= alpha
+        )
+        total += _pmf(m, n, e * d) * rejecting
     return total
 
 
