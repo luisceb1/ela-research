@@ -12,3 +12,18 @@ advance-priority-review-20261210	pending	research/STATE.md, 11 Dec 2026: A1/C1 r
 gse287256-feasibility-20261212	pending	research/STATE.md, 12 Dec 2026: small feasibility pilot; donor independence and junction counts unverified; no raw launch
 pfkp-context-audit-20261127	current	research/STATE.md, 27 Nov 2026: cycle closed; no uniform PFKP direction or mechanistic conclusion
 integrated-evidence-audit-20261126	current	research/STATE.md, 26 Nov 2026: documentary audit preserving discrepancies and failed predictions
+alessandrini-5f-20261122	superseded	reports/gse304550-factorial-20261126/REPORT.md: processes the eight missing libraries "alongside the eight previously reported"; 16-library report supersedes the 8-library result. FACTORIAL_INPUT_AUDIT.md remains the cited pre-outcome decision
+gse304550-factorial-20261126	current	research/STATE.md l.79: all 16 libraries reported; exploratory descriptive; culture pairing unresolved; independent biological validation pending
+cross-study-proteomics-audit-20261126	current	research/STATE.md l.63: five-study documentary audit closed; mixed PFKP direction; no independent quantitative replication
+gse252892-audit-verification-20261114	current	research/STATE.md l.86 cites its UNC13A counts; report verifies the archived metadata bundle (hashes/CRC), not raw reads
+gse299341-junction-schema-20261115	discarded	Report header: "Rejected for per-library count reproduction" (group PSI/dPSI only); rejection limited to this count question
+gse299341-zenodo-catalogue-20261115	discarded	Report: no eligible library-linked junction-count entry identified; task closed; bounded, not proof of global absence
+k26-conditional-replay-20261111	current	research/STATE.md l.87: conditional computational replay of published observations, not independent replication; strict v1 disabled; star band not reproduced
+paired-stmn2-20261111	current	research/STATE.md l.88: nominal/exploratory sign-test informed by prior marginals; no independent replication
+stmn2-within-region-20261111	current	research/STATE.md l.88: exploratory tissue association; composition unresolved; no prospective external confirmation
+pr53-integration-20261112	current	research/STATE.md l.88: integration review of PR #53 (Ikegami rho 0.31669, prediction not met); no new analysis
+prjdb19918-metadata-intake-20261126	current	research/STATE.md l.75: two-library pilot closed, insufficient cryptic support (not absence); seven remaining libraries not scheduled
+stmn2-hetzner-pilot-20261126	current	research/STATE.md l.71: one-library technical transfer, 7/7 fields agree; not biological replication; candidate for 'reproduced' once criterion is defined
+stmn2-real-replay-20261118	current	research/STATE.md l.95: six-library local technical replay, 12 event counts and 30 QC fields match; same PC; not biological replication; candidate for 'reproduced'
+stmn2-remaining-result-20261116	current	research/STATE.md l.85: prospective prediction met in two new KD libraries; internal library repetition, one background; independence unverified
+unc13a-sals-motor-neuron-supplement-20261126	current	research/STATE.md l.67: documentary supplement audit; published cluster-level association, not a project reproduction
