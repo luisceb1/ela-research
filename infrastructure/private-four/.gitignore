@@ -3,3 +3,8 @@ output/
 pilot.csv
 *.bin
 *.key
+*.sra
+*.fq
+*.gz
+verified.json
+headers-*
