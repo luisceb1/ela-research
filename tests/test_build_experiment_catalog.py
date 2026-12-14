@@ -18,7 +18,7 @@ def make_tree(root, overrides=''):
     (root / 'reports/beta/data.json').write_text('{}')
     (root / 'research/catalog').mkdir(parents=True)
     (root / 'research/STATE.md').write_text('See reports/alpha-20261101/REPORT.md\n')
-    (root / 'research/catalog/status_overrides.tsv').write_text('entry\tstatus\tbasis\n' + overrides)
+    (root / 'research/catalog/status_overrides.tsv').write_text('entry\tstatus\tbasis\tsource\n' + overrides)
 
 
 class CatalogTests(unittest.TestCase):
