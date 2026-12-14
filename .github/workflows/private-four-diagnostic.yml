@@ -1,7 +1,7 @@
-name: Check public archive alternatives
+name: Verify and seal four public archives
 on:
   push:
-    branches: ['pilot/source-49253661351']
+    branches: ['pilot/sra-49261358702']
 permissions:
   contents: read
 concurrency:
@@ -9,25 +9,37 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/source-49253661351' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == '2ae36442c957cfc23c6d06a6691028b69f525487' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/sra-49261358702' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'fa7fb9eaccd4d8df953bd49130c390b0c876dd63' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [0, 1, 2, 3]
     env:
       RECIPIENT: '9c7f9f7261ca09977e8d223df781113bc914d871c0c8ba0708c9cc8130b1dc47'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test bounded ranges without provisioning
+      - name: Download and verify archive in encrypted blocks
         env:
           PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
-        timeout-minutes: 3
-        run: /usr/bin/python3 infrastructure/private-four/source.py > "$RUNNER_TEMP/probe.log" 2>&1
+        timeout-minutes: 65
+        run: /usr/bin/python3 infrastructure/private-four/archive.py ${{ matrix.slot }} > "$RUNNER_TEMP/probe.log" 2>&1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           if-no-files-found: error
-          name: sealed-pilot
+          name: report-${{ matrix.slot }}
           path: infrastructure/private-four/checkpoint.bin
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          if-no-files-found: error
+          name: blocks-${{ matrix.slot }}
+          path: infrastructure/private-four/blocks/
           retention-days: 7
           compression-level: 0
