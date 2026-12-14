@@ -4,7 +4,7 @@
 
 Plan prospectivo: research/plans/2026-10-31-stmn2-junction-contract.md. Pregunta técnica: fijar comparador canónico del mismo donante y conversiones verificables antes de contar lecturas. Falsador: comparador ausente/ambiguo, geometría incompatible o controles incorrectos. Se cumple esta puerta técnica, no el gate completo de piloto o replicación.
 
-Se reutilizan las proyecciones de GTF v47 ya auditadas (SHA256 del original df11938c66d2b39f8ebbdb5f1720919321f9cf9d58f02b019753f6a24ca3db24), sin volver a ejecutar mapeo #1/#2. Hashes de las cuatro entradas locales en research/references/stmn2_junction_contract_20261031.json; blobs fuente cotejados contra main f898b2967aae8909db1796753f9d2cae2bf966ef. No son GTF/FASTA íntegros nuevamente recuperados. El candidato críptico procede de la proyección molecular previa de Fig.5 de Smith et al. (2025), no de una lectura nueva del texto completo por scite.
+Se reutilizan las proyecciones de GTF v47 ya auditadas (SHA256 del original df11938c66d2b39f8ebbdb5f1720919321f9cf9d58f02b019753f6a24ca3db24), sin volver a ejecutar mapeo #1/#2. Hashes de las cuatro entradas locales en research/references/stmn2_junction_contract_20261031.json; blobs fuente cotejados contra main f898b2967aae8909db1796753f9d2cae2bf966ef. No son GTF/FASTA íntegros nuevamente recuperados. El candidato críptico procede de la proyección molecular previa de Fig.5 de Grima et al. (2025) [corregido el 14/12/2026; antes «Smith et al.»], no de una lectura nueva del texto completo por scite.
 
 | Unión GRCh38 chr8:+ | Límites exónicos 1-based | Intrón 1-based inclusivo | Intrón BED 0-based semiabierto | CIGAR N |
 |---|---|---|---|---|
@@ -41,6 +41,10 @@ Se revisaron protocolo, estado, backlog y las diez issues abiertas. #1/#2 ya eje
 
 ## Referencias
 
-- Smith, A., Shepherd, C. E., Henden, L., et al. (2025). Multi-region brain transcriptomic analysis of amyotrophic lateral sclerosis reveals widespread RNA alterations and substantial cerebellum involvement. *Molecular Neurodegeneration,20*. https://doi.org/10.1186/s13024-025-00820-5. Metadatos verificados en scite; coordenadas reutilizadas del expediente molecular previo, no nueva confirmación de texto completo.
+- Grima, N., Smith, A. N., Shepherd, C. E., Henden, L., et al. (2025). Multi-region brain transcriptomic analysis of amyotrophic lateral sclerosis reveals widespread RNA alterations and substantial cerebellum involvement. *Molecular Neurodegeneration,20*. https://doi.org/10.1186/s13024-025-00820-5. Metadatos verificados en scite; coordenadas reutilizadas del expediente molecular previo, no nueva confirmación de texto completo.
 - Melamed, Z., López-Erauskin, J., Baughn, M. W., et al. (2019). Premature polyadenylation-mediated loss of stathmin-2 is a hallmark of TDP-43-dependent neurodegeneration. *Nature Neuroscience,22*,180–190. https://doi.org/10.1038/s41593-018-0293-z. Contexto GSE122069 del plan previo, sin nuevo resultado biológico aquí.
 - GENCODE human v47, GRCh38. https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_47/gencode.v47.annotation.gtf.gz. Proyección previa y hash citados; original no redescargado.
+
+## Corrección de cita — 14/12/2026
+
+El texto original atribuía el DOI 10.1186/s13024-025-00820-5 a «Smith, A., Shepherd, C. E., Henden, L., et al.». Según Europe PMC, la primera autora es Grima N (Grima, Smith, Shepherd, Henden, et al.), como ya figura en `reports/event-reference`. Solo se corrige la autoría; no cambia ningún resultado, cifra ni umbral. Fuente: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1186/s13024-025-00820-5
