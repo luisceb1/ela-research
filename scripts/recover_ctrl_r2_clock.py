@@ -4,6 +4,7 @@ Linux CLOCK_BOOTTIME is shared by parent/worker. Same 2400/1800/300/300s caps,
 prior accounting retained; no retry or old-run reopening. Preparation is offline.
 """
 import argparse
+import shutil
 import json
 import math
 import os
@@ -17,7 +18,7 @@ from process_supervisor_v2 import atomic_json, supervise, proc_info
 from workflow_seal import read, sha, check_outer
 from pilot_execution_policy import iter_files
 
-transport = previous.transport
+import recover_ctrl_read as transport
 SOURCE = previous.SOURCE
 LIMITS = dict(previous.LIMITS)
 CHARGED = 7226257234
@@ -25,7 +26,7 @@ PARTIAL_BYTES = 900998714
 MANUAL_BROWSER_RESERVE = previous.MANUAL_BROWSER_RESERVE
 CODE = tuple(sorted(set(previous.CODE + ('recover_ctrl_r2_clock.py',))))
 META = previous.META
-SEALED = previous.previous.previous.SEALED
+SEALED = transport.SEALED
 SCOPE = 'recover CTRL_R2 only over verified HTTPS/IPv4; elapsed-clock deadlines; no other mates or alignment'
 range_append = previous.range_append
 
@@ -59,7 +60,7 @@ def inspect(original, guard=lambda: None):
         raise ValueError('Historical metadata symlink')
     hashes = {n: sha(original/n) for n in META}
     p = read(original/'recovery-plan.json')
-    if previous.validate_plan(p) != original:
+    if previous.validate_plan(p, predecessor=True) != original:
         raise ValueError('Previous fixed continuation required')
     prior = previous.inspect(p['original_root'], guard)
     if prior != p['original_audit']:
@@ -134,7 +135,7 @@ def disk_guard(plan):
                     size += path.stat().st_size
             except FileNotFoundError:
                 pass
-    if size > LIMITS['disk_bytes'] or previous.shutil.disk_usage(plan['original_root']).free < LIMITS['reserve_bytes']:
+    if size > LIMITS['disk_bytes'] or shutil.disk_usage(plan['original_root']).free < LIMITS['reserve_bytes']:
         raise RuntimeError('Lineage disk cap/reserve')
 
 

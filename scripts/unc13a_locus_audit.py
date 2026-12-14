@@ -4,6 +4,7 @@ No HTTP, TDP, target change or coverage-gate promotion. Exact-plan acceptance,
 exclusive root, CLOCK_BOOTTIME, supervised native producer, bounded inventory.
 """
 import argparse
+from ctrl_r2_common import matches_receipt
 import copy
 import gzip
 import hashlib
@@ -66,7 +67,7 @@ def source_binding(root):
     seal=small(root/'workflow-seal.json');old=small(root/'workflow-job.json');ledger=small(root/'ledger.json')
     check_outer(small(root/'workflow-receipts/run.json'))
     if seal['status']!='sealed_offline_control_pilot' or seal['sha256']!=PINNED or seal['technical_status']!='coverage_insufficient':raise ValueError('Original control seal required')
-    if old['identity']!=base.identity() or old['scope']!=base.SCOPE or old['execution_enabled'] is not False:raise ValueError('Original control identity changed')
+    if not matches_receipt(old['identity'], base.identity()) or old['scope']!=base.SCOPE or old['execution_enabled'] is not False:raise ValueError('Original control identity changed')
     b=base.read_binding(old['manifest']['offline_control']['root'])
     if b!=old['manifest']['offline_control'] or base.output_root(b)!=root:raise ValueError('Control lineage mismatch')
     pairdir=root/'paired-fastq/CTRL_prefix';receipt=small(pairdir/'receipt.json');pair=small(pairdir/'result.json')

@@ -4,6 +4,7 @@ Preparation emits a disabled fixed descriptor. Execution requires its exact SHA
 and a new 3000s elapsed-clock window; historical files/budgets stay immutable.
 """
 import argparse
+from ctrl_r2_common import matches_receipt
 import copy
 import fcntl
 import json
@@ -77,7 +78,7 @@ def read_binding(root):
     if (sha(root/'recovery-plan.json') != R2_PLAN_SHA or p.get('schema') != 'ctrl-r2-elapsed-clock-v1' or
         p.get('execution_enabled') is not False or p.get('root') != str(root) or
         clock.recovery_root(p['original_root']) != root or p.get('source') != clock.SOURCE or
-        p.get('limits') != clock.LIMITS or p.get('identity') != clock.identity() or p.get('scope') != clock.SCOPE or
+        p.get('limits') != clock.LIMITS or not matches_receipt(p.get('identity'), clock.identity()) or p.get('scope') != clock.SCOPE or
         p.get('range_start') != clock.PARTIAL_BYTES or p.get('range_end') != clock.SOURCE['bytes']-1 or
         a.get('prepared_sha256') != R2_PLAN_SHA or a.get('accepted_elapsed_clock_window') is not True):
         raise ValueError('Accepted fixed R2 descriptor changed')
