@@ -34,6 +34,7 @@ def select(canonical):
 def prepare(canonical):
  os.environ['PRIVATE_MANIFEST']=canonical
  import roster
+ roster.main()
  if Path('output/error').exists():raise RuntimeError('metadata unavailable')
  rows=select(canonical)
  if shutil.disk_usage('.').free<sum(int(r[2]) for r in rows)+5000000000:raise RuntimeError('disk')
@@ -41,4 +42,5 @@ def prepare(canonical):
   csv.writer(stream).writerows([['run_accession','read_count','size','md5'],*rows])
  for p in Path('output').glob('*.xml'):p.unlink()
  Path('sealed.bin').unlink()
+
 

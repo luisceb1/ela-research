@@ -1,23 +1,43 @@
-import os,re,subprocess,csv,json,traceback,package
+import os,re,subprocess,json,traceback,time,package
+import xml.etree.ElementTree as ET
 from pathlib import Path
-os.chdir(Path(__file__).parent)
+root='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 out=Path('output')
-out.mkdir(exist_ok=True)
-def get(url,name):
- p=out/name
- subprocess.run(['curl','-fsSL','--retry','2','--max-time','20',url,'-o',p],check=True)
- return p.read_text() if not name.endswith('gz') else ''
-try:
+def request(endpoint,parse):
+ for attempt in range(3):
+  time.sleep(2**attempt)
+  try:
+   data=subprocess.check_output(['curl','-fsSL','--max-time','24',root+endpoint],timeout=30)
+   return parse(data)
+  except (subprocess.SubprocessError,ValueError,KeyError,ET.ParseError,IndexError):
+   if attempt==2:raise RuntimeError('NCBI response incomplete') from None
+def lookup(term):
+ def parse(data):
+  result=json.loads(data)['esearchresult']
+  ids=result['idlist']
+  if not ids or len(set(ids))!=int(result['count']) or not all(i.isdigit() for i in ids):raise ValueError()
+  return ids
+ return request('esearch.fcgi?db=sra&retmode=json&retmax=500&term='+term,parse)
+def fetch(ids):
+ def parse(data):
+  node=ET.fromstring(data)
+  if any(e.tag.lower()=='error' for e in node.iter()) or len(node.findall('EXPERIMENT_PACKAGE'))!=len(ids):raise ValueError()
+  return data
+ return request('efetch.fcgi?db=sra&retmode=xml&id='+','.join(ids),parse)
+def block(ids,start):
+ try:data=fetch(ids)
+ except RuntimeError:
+  if len(ids)<=5:raise
+  mid=len(ids)//2
+  block(ids[:mid],start)
+  block(ids[mid:],start+mid)
+ else:(out/f'set{start}.xml').write_bytes(data)
+def main():
+ os.chdir(Path(__file__).resolve().parent)
+ out.mkdir(exist_ok=True)
  k=os.environ.pop('PRIVATE_MANIFEST').split()[0]
- assert re.fullmatch('SRR[0-9]+',k)
- root='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
- uid=json.loads(get(root+'esearch.fcgi?db=sra&retmode=json&term='+k,'lookup'))['esearchresult']['idlist'][0]
- xml=get(root+'efetch.fcgi?db=sra&retmode=xml&id='+uid,'study.xml')
- project=re.search(r'PRJNA\d+',xml)[0]
- ids=json.loads(get(root+"esearch.fcgi?db=sra&retmode=json&retmax=500&term="+project,"project"))["esearchresult"]["idlist"]
- import time
- for i in range(0,len(ids),40):
-  time.sleep(1)
-  get(root+"efetch.fcgi?db=sra&retmode=xml&id="+",".join(ids[i:i+40]),f"set{i}.xml")
-except Exception:(out/"error").write_text(traceback.format_exc())
-finally:package.save(out,package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT'])))
+ if not re.fullmatch('SRR[0-9]+',k):raise ValueError()
+ uid,=lookup(k)
+ project=re.search(rb'PRJNA\d+',fetch([uid]))[0].decode()
+ ids=lookup(project)
+ for i in range(0,len(ids),20):block(ids[i:i+20],i)
