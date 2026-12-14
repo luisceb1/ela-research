@@ -6,7 +6,7 @@
 | `reproduced` | Meets all six conditions of [REPRODUCED_CRITERION.md](REPRODUCED_CRITERION.md). Technical label only. |
 | `discarded` | The report's own text rejects the candidate, source or approach, or reports no eligible source. Bounded; not proof of global absence. |
 | `pending` | The report states the question is unanswered, blocked or not selected. |
-| `superseded` | The report (or its interpretation) was replaced or corrected by a named later report; counts are preserved where stated. |
+| `superseded` | The report (or its interpretation, labelling or access status) was replaced or corrected by a named later report. **The basis names the scope**: most rows keep their counts and tables and are superseded only in interpretation, labelling or availability; it is not a retraction of the numbers. |
 | `archived` | Operational, software, recovery or bookkeeping record with no standing scientific claim; kept for provenance. |
 | `n/a` | Not an experiment (literature digests, generated inventories). |
 | `unclassified` | No basis recorded yet. |
