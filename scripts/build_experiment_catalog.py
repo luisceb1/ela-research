@@ -5,6 +5,10 @@ Objective columns (dates, hashes, file counts, evidence files, state citations)
 are computed. The status column is NEVER inferred: it comes only from
 research/catalog/status_overrides.tsv, each row carrying a quoted basis;
 everything else is 'unclassified'. Nothing under reports/ is moved or edited.
+Files written by the daily watcher (literature digests, geo-inventory.md) are not
+experiments and are excluded, so the daily bot commits never make the catalogue stale.
+The primary file of a directory is REPORT.md, else FINAL_REPORT.md, else the first
+top-level .md file; it is empty if there is none (nested files are never used).
 
 Usage: build_experiment_catalog.py [--check]   (--check fails if outputs are stale)
 """
@@ -16,12 +20,19 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EXCLUDED = re.compile(r'^(\d{4}-\d{2}-\d{2}-pubmed\.md|geo-inventory\.md)$')
 STATUSES = {'current', 'reproduced', 'discarded', 'pending', 'superseded', 'archived', 'unclassified', 'n/a'}
 REPRODUCED_SCOPES = ('technical-same-host', 'technical-independent-host', 'numerical-recomputation')
 COLUMNS = ['entry', 'kind', 'date', 'title', 'n_files', 'primary_file', 'primary_sha256',
-           'tree_sha256', 'has_tests', 'has_validation', 'cited_in_state', 'status',
+           'tree_sha256', 'has_tests_file', 'has_validation_file', 'cited_in_state', 'status',
            'status_source', 'status_basis']
 PRIMARY = ['REPORT.md', 'FINAL_REPORT.md']
+REQUIRED = ('entry', 'status', 'basis')
+
+
+def named(rel, word):
+    """True if the file name carries `word` as a whole token (tests.txt, x-validation.json)."""
+    return re.search(rf'(^|[-_.]){word}([-_.]|$)', rel.rsplit('/', 1)[-1].lower()) is not None
 
 
 def sha(path):
@@ -50,15 +61,20 @@ def load_overrides(path):
     out = {}
     if path.exists():
         with path.open(encoding='utf-8', newline='') as fh:
-            for row in csv.DictReader(fh, delimiter='\t'):
+            reader = csv.DictReader(fh, delimiter='\t')
+            for row in reader:
+                where = f'{path.name} line {reader.line_num}'
+                for col in REQUIRED:
+                    if not (row.get(col) or '').strip():
+                        raise ValueError(f'{where}: missing {col}')
+                if row['entry'] in out:
+                    raise ValueError(f"{where}: duplicate entry {row['entry']}")
                 if row['status'] not in STATUSES:
-                    raise ValueError(f"invalid status {row['status']!r} for {row['entry']}")
+                    raise ValueError(f"{where}: invalid status {row['status']!r} for {row['entry']}")
                 if row['status'] == 'reproduced' and not any(
                         f'scope: {s}' in row['basis'] for s in REPRODUCED_SCOPES):
-                    raise ValueError(f"reproduced without 'scope: <scope>' in basis: {row['entry']}"
-                                     ' (see research/catalog/REPRODUCED_CRITERION.md)')
-                if not row['basis'].strip():
-                    raise ValueError(f"override without basis: {row['entry']}")
+                    raise ValueError(f"{where}: reproduced without 'scope: <scope>' in basis: "
+                                     f"{row['entry']} (see research/catalog/REPRODUCED_CRITERION.md)")
                 out[row['entry']] = row
     return out
 
@@ -70,6 +86,8 @@ def build(root=ROOT):
     overrides = load_overrides(root / 'research/catalog/status_overrides.tsv')
     rows = []
     for entry in sorted(reports.iterdir(), key=lambda p: p.name):
+        if EXCLUDED.match(entry.name):
+            continue
         files = files_of(entry)
         rels = [p.relative_to(entry).as_posix() if entry.is_dir() else entry.name for p in files]
         tree = hashlib.sha256()
@@ -84,25 +102,22 @@ def build(root=ROOT):
                     primary = entry / name
                     break
             else:
-                mds = [p for p in files if p.suffix == '.md']
+                mds = sorted(p for p in entry.iterdir() if p.is_file() and p.suffix == '.md')
                 primary = mds[0] if mds else None
-        is_digest = entry.is_file() and entry.name.endswith('pubmed.md')
-        kind = 'pubmed-digest' if is_digest else ('directory' if entry.is_dir() else 'file')
+        kind = 'directory' if entry.is_dir() else 'file'
         row = {
             'entry': entry.name, 'kind': kind, 'date': date_of(entry.name),
             'title': title_of(primary) if primary else '', 'n_files': len(files),
             'primary_file': primary.relative_to(entry.parent).as_posix() if primary else '',
             'primary_sha256': sha(primary) if primary else '', 'tree_sha256': tree.hexdigest(),
-            'has_tests': any('tests' in r.lower() for r in rels),
-            'has_validation': any('validation' in r.lower() for r in rels),
+            'has_tests_file': any(named(r, 'tests?') for r in rels),
+            'has_validation_file': any(named(r, 'validation') for r in rels),
             'cited_in_state': f'reports/{entry.name}' in state_text or f'{entry.name}/' in state_text,
         }
         if entry.name in overrides:
             o = overrides[entry.name]
             row.update(status=o['status'], status_source=o.get('source') or 'manual:status_overrides.tsv',
                        status_basis=o['basis'])
-        elif is_digest:
-            row.update(status='n/a', status_source='rule:literature-digest', status_basis='')
         else:
             row.update(status='unclassified', status_source='', status_basis='')
         rows.append(row)
@@ -154,9 +169,9 @@ def render_summary(rows):
     return '\n'.join(lines) + '\n'
 
 
-def main(argv):
-    rows = build()
-    out = ROOT / 'research/catalog'
+def main(argv, root=ROOT):
+    rows = build(root)
+    out = root / 'research/catalog'
     outputs = {out / 'EXPERIMENT_CATALOG.tsv': render_tsv(rows), out / 'README.md': render_summary(rows)}
     if '--check' in argv:
         stale = [p.name for p, t in outputs.items() if not p.exists() or p.read_text(encoding='utf-8') != t]

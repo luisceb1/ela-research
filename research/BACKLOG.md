@@ -1,5 +1,9 @@
 # Current backlog — 14 December 2026
 
+## Experiment catalogue review — 14 December 2026
+
+Human review of the [draft catalogue](catalog/README.md) is pending: the six `reproduced` rows, the scoped `discarded`/`superseded` rows, and the 58 `archived` rows classified from title and opening paragraph only (they may hide scientific content under an operational title). Next safe task: individual review of those 58 rows. If the original git history is recoverable, verify plan-before-result order for the `reproduced` rows and drop the squashed-history limitation.
+
 ## Paired cervical–lumbar plan — 14 December 2026
 
 [Pre-registration draft](plans/2026-12-14-paired-cord-region.md) for 38 unobserved ALS donors with both regions (GSE272626). Offline contrast code and tests added; exploratory, power 39% in the stated scenario. No server provisioned, no spend authorised, no outcome data. Launching batch 1 needs explicit approval and a new workflow profile.

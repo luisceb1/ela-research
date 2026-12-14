@@ -1,5 +1,9 @@
 # Current research state — 14 December 2026
 
+## Experiment catalogue draft — 14 December 2026
+
+[Draft catalogue](catalog/README.md) of every `reports/` entry with date, hashes and a manual status (current / reproduced / discarded / superseded / pending / archived). Status comes only from [status_overrides.tsv](catalog/status_overrides.tsv), each row with a quoted basis; 58 rows were reviewed individually, 65 by family with correction trail and citations, 58 by title and opening paragraph only. `reproduced` is a technical label ([criterion](catalog/REPRODUCED_CRITERION.md)) and rests on plan files and recorded hashes because the git history here is squashed. Not human-reviewed; not a validation of any finding. No new analysis.
+
 ## Paired cervical–lumbar plan — 14 December 2026
 
 [Pre-registration draft](plans/2026-12-14-paired-cord-region.md) for 38 unobserved ALS donors with both regions (GSE272626). Offline contrast code and tests added; exploratory, power 39% in the stated scenario. No server provisioned, no spend authorised, no outcome data. Launching batch 1 needs explicit approval and a new workflow profile.
