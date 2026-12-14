@@ -1,7 +1,7 @@
-name: Expand balanced cohort with twenty new libraries
+name: Paired regional coverage - batch one
 on:
   push:
-    branches: ['pilot/expand-49285039616']
+    branches: ['pilot/paired-1-49285636541']
 permissions:
   contents: read
 concurrency:
@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/expand-49285039616' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'ab3008d9daf03bba7f96aa24274aa30690ca37b3' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/paired-1-49285636541' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'c036f1abc15223ed2cdb75de239b83de39f45002' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 359
     env:
@@ -41,6 +41,8 @@ jobs:
           HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
         run: |
           /usr/bin/python3 infrastructure/private-four/launch.py run > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+      - name: Seal canonical coverage separately
+        run: /usr/bin/python3 infrastructure/private-four/coverage.py > "$RUNNER_TEMP/coverage.log" 2>&1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -49,11 +51,12 @@ jobs:
           path: |
             infrastructure/private-four/sealed.bin
             infrastructure/private-four/checkpoint.bin
+            infrastructure/private-four/coverage.bin
           retention-days: 7
           compression-level: 0
   verify-cleanup:
     needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/expand-49285039616' && github.actor == github.repository_owner
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/paired-1-49285636541' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -63,4 +66,5 @@ jobs:
       - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
         env:
           HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+
 

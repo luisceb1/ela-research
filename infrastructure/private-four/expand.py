@@ -8,7 +8,7 @@ def select(canonical):
  pilots={line.split()[0] for line in canonical.splitlines()}
  found={}
  donors=set()
- groups=collections.Counter()
+ regions={}
  for f in Path('output').glob('set*.xml'):
   for x in ET.parse(f).iter('EXPERIMENT_PACKAGE'):
    attrs={a.findtext('TAG'):a.findtext('VALUE') for a in x.iter('SAMPLE_ATTRIBUTE')}
@@ -22,11 +22,13 @@ def select(canonical):
      if pin not in pins:continue
      assert pin not in found and k not in pilots and re.fullmatch('SRR[0-9]{8}',k)
      assert int(run.get('total_bases'))==200*int(row[1])
-     groups[attrs['disease'],attrs['tissue'].split()[0]]+=1
+     assert attrs['disease']=='ALS'
+     regions[pin]=attrs['tissue'].split()[0]
      found[pin]=(row,attrs['isolate'])
- assert groups=={(g,r):5 for g in ('ALS','CTL') for r in ('lumbar','cervical')}
+ assert [regions[p] for p in pins]==['cervical','lumbar']*10
+ assert all(found[a][1]==found[b][1] for a,b in zip(pins[::2],pins[1::2]))
  subjects={s for _,s in found.values()}
- assert len(donors)==4 and len(subjects)==16 and subjects.isdisjoint(donors)
+ assert len(donors)==4 and len(subjects)==10 and subjects.isdisjoint(donors)
  return [found[p][0] for p in pins]
 
 def prepare(canonical):
@@ -39,3 +41,4 @@ def prepare(canonical):
   csv.writer(stream).writerows([['run_accession','read_count','size','md5'],*rows])
  for p in Path('output').glob('*.xml'):p.unlink()
  Path('sealed.bin').unlink()
+
