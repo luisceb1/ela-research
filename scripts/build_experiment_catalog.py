@@ -139,10 +139,14 @@ def render_summary(rows):
              f'- directories without a markdown report: {sum(1 for r in dirs if not r["primary_file"])}',
              '', '| status | entries |', '|---|---:|']
     lines += [f'| {k} | {v} |' for k, v in sorted(c.items())]
-    src = Counter('family-rule' if r['status_source'].startswith('family-rule') else
-                  ('individual' if r['status_source'] else 'none') for r in rows)
+    def kind(r):
+        for k in ('family-rule', 'family-review'):
+            if r['status_source'].startswith(k):
+                return k
+        return 'individual' if r['status_source'] else 'none'
+    src = Counter(kind(r) for r in rows)
     lines += ['', 'Classification source: ' + ', '.join(f'{k}={v}' for k, v in sorted(src.items())),
-              '(`family-rule` = assigned from title and opening paragraph only; see '
+              '(`family-rule` = title and opening paragraph only; `family-review` = plus correction trail and citations; see '
               '[STATUS_VOCABULARY.md](STATUS_VOCABULARY.md).)']
     gap = [r['entry'] for r in dirs if r['cited_in_state'] and r['status'] == 'unclassified']
     lines += ['', f'Cited in STATE but still unclassified: {len(gap)}']
