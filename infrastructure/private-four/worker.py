@@ -71,10 +71,12 @@ from concurrent.futures import ThreadPoolExecutor
 from profiles import Profile
 
 
-def prepare_archive(row):
+def prepare_archive(row, remote=False):
     import sra_stage
 
     k = row["run_accession"]
+    if remote and not Path(k + ".sra").is_file():
+        sra_stage.acquire(row)  # size and MD5 are checked against the pinned manifest
     deadline = time.monotonic() + 13800
     while not Path(k + ".sra").is_file():
         if time.monotonic() >= deadline:
@@ -108,14 +110,14 @@ def main(profile):
     rows = profile.rows()
     with ThreadPoolExecutor(max_workers=1) as pool:
         first = (
-            pool.submit(prepare_archive, rows[0])
+            pool.submit(prepare_archive, rows[0], profile.remote)
             if profile.staged
             else None
         )
-        align(rows, pool, first)
+        align(rows, pool, first, profile.remote)
 
 
-def align(rows, pool, first):
+def align(rows, pool, first, remote=False):
     start = time.monotonic()
     index_start = time.monotonic()
     download(
@@ -161,7 +163,7 @@ def align(rows, pool, first):
             options = []
             extra = {"conversion": first.result()}
             if i + 1 < len(rows):
-                first = pool.submit(prepare_archive, rows[i + 1])
+                first = pool.submit(prepare_archive, rows[i + 1], remote)
         ready = time.monotonic()
         print("Aligning", flush=True)
         run(

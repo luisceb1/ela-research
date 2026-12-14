@@ -17,6 +17,7 @@ class Profile(Enum):
     FOUR = ("four", 4, 14400)
     EXPANSION = ("expand", 20, 14100)
     PAIRED = ("paired", 20, 14100)
+    PAIRED_REMOTE = ("paired-remote", 20, 14100)
 
     def __init__(self, command, libraries, seconds):
         self.command = command
@@ -27,6 +28,15 @@ class Profile(Enum):
     def staged(self):
         """Profiles whose SRA archives are staged by the owner and sent to the host."""
         return self is not Profile.FOUR
+
+    @property
+    def remote(self):
+        """The host downloads and checks the SRA archives itself (no staging)."""
+        return self is Profile.PAIRED_REMOTE
+
+    @property
+    def paired(self):
+        return self in (Profile.PAIRED, Profile.PAIRED_REMOTE)
 
     def rows(self):
         with open("pilot.csv", newline="") as stream:
@@ -45,7 +55,7 @@ class Profile(Enum):
                     raise ValueError("Invalid archive metadata")
             elif len(row["fastq_ftp"].split(";")) != 2:
                 raise ValueError("Expected paired ENA files")
-        if self is Profile.PAIRED:
+        if self.paired:
             import paired
 
             paired.parse(paired.canonical_from_rows(

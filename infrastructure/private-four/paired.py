@@ -75,14 +75,14 @@ def parse(canonical, libraries=20):
     return rows
 
 
-def prepare(canonical, expected_sha256, workdir="."):
+def prepare(canonical, expected_sha256, workdir=".", check_disk=True):
     """Validate the private manifest against the pinned hash and write pilot.csv."""
     import shutil
 
     if digest(canonical) != expected_sha256:
         raise ValueError("wrong manifest")
     rows = parse(canonical)
-    if shutil.disk_usage(workdir).free < sum(int(r["size"]) for r in rows) + 5000000000:
+    if check_disk and shutil.disk_usage(workdir).free < sum(int(r["size"]) for r in rows) + 5000000000:
         raise RuntimeError("disk")
     with open(Path(workdir) / "pilot.csv", "w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS)

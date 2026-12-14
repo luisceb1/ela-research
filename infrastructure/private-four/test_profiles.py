@@ -70,7 +70,7 @@ class PilotTests(unittest.TestCase):
         )
         return Profile.PAIRED.rows()
 
-    def controller(self, command, invalid=False):
+    def controller(self, command, invalid=False, manifest=None):
         env = dict(
             GITHUB_RUN_ID="12345",
             GITHUB_RUN_ATTEMPT="1",
@@ -81,6 +81,8 @@ class PilotTests(unittest.TestCase):
         )
         if command == "run":
             env["PRIVATE_MANIFEST"] = self.spec
+        if command == "paired-remote":
+            env["PRIVATE_MANIFEST"] = manifest
         with (
             patch.dict(os.environ, env, clear=True),
             patch.object(sys, "argv", ["launch.py", command]),
@@ -116,6 +118,19 @@ class PilotTests(unittest.TestCase):
         self.stage_paired()
         self.controller("paired")
         self.simulate(Profile.PAIRED)
+
+    def test_paired_remote(self):
+        import paired
+        import profiles
+
+        text = paired.canonical_from_rows(self.paired_rows())
+        with patch.object(profiles, "PAIRED_MANIFEST_SHA256", paired.digest(text)):
+            self.controller("paired-remote", manifest=text)
+            self.assertFalse(Path("SRR30000000.sra").exists())
+            self.assertFalse(Path("verified.json").exists())  # nothing staged locally
+            self.simulate(Profile.PAIRED_REMOTE)
+            tampered = text.replace("D3", "D9", 1)
+            self.controller("paired-remote", True, manifest=tampered)
 
     def test_paired_requires_complete_balanced_donors(self):
         import paired
@@ -192,6 +207,13 @@ class PilotTests(unittest.TestCase):
                 Path(prefix + f"mate{i}.fq").write_bytes(b"x")
             return dict(pairs=1, bases=200)
 
+        acquired = []
+
+        def acquire(row):
+            acquired.append(row["run_accession"])
+            Path(row["run_accession"] + ".sra").write_bytes(b"x")
+            return self.digest
+
         def run(*cmd, **kwargs):
             if "--readFilesIn" in cmd:
                 self.assertEqual("zcat" in cmd, profile is Profile.FOUR)
@@ -204,6 +226,7 @@ class PilotTests(unittest.TestCase):
             patch.object(worker, "run", side_effect=run),
             patch.object(worker, "download", side_effect=download),
             patch.object(sra_stage, "convert", side_effect=convert),
+            patch.object(sra_stage, "acquire", side_effect=acquire),
         ):
             disk.return_value.free = 200 * 10**9
             worker.main(profile)
@@ -214,6 +237,7 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(summary["pairs"], 1)
             self.assertEqual(summary["sha256"], worker.digest(folder / "SJ.out.tab.gz"))
             self.assertEqual("conversion" in summary, profile.staged)
+        self.assertEqual(len(acquired), 20 if profile.remote else 0)
 
     def test_encrypted_checkpoints(self):
         import shutil
