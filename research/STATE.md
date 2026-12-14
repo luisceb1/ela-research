@@ -1,4 +1,9 @@
-# Current research state — 12 December 2026
+# Current research state — 14 December 2026
+
+## Paired cervical–lumbar plan — 14 December 2026
+
+[Pre-registration draft](plans/2026-12-14-paired-cord-region.md) for 38 unobserved ALS donors with both regions (GSE272626). Offline contrast code and tests added; exploratory, power 39% in the stated scenario. No server provisioned, no spend authorised, no outcome data. Launching batch 1 needs explicit approval and a new workflow profile.
+
 
 ## Cervical pilot feasibility — 12 December 2026
 
