@@ -4,6 +4,7 @@ Offline preparation only by default. Prior attempts, charges and clocks remain
 immutable. Exact SHA and an additional 40-minute window are required to execute.
 """
 import argparse
+import ctrl_r2_common as common
 import json
 import math
 import os
@@ -51,7 +52,7 @@ def inspect(original, guard=lambda: None):
     if hashes['recovery-plan.json'] != PRIOR_PLAN_SHA:
         raise ValueError('Exact accepted interrupted recovery required')
     plan = read(original/'recovery-plan.json')
-    if previous.validate_plan(plan) != original:
+    if previous.validate_plan(plan, predecessor=True) != original:
         raise ValueError('Interrupted recovery root changed')
     audit = previous.inspect(plan['original_root'], guard)
     if audit != plan['original_audit']:
@@ -129,7 +130,7 @@ def prepare(original):
             'scope': SCOPE, 'time_review': TIME_REVIEW, 'address_family': 'IPv4'}
 
 
-def validate_plan(plan):
+def validate_plan(plan, *, predecessor=False):
     keys = {'schema', 'execution_enabled', 'original_root', 'root', 'original_audit', 'source',
             'limits', 'identity', 'range_start', 'range_end', 'scope', 'time_review', 'address_family'}
     if (not isinstance(plan, dict) or set(plan) != keys or plan['schema'] != 'ctrl-r2-interrupted-resume-v1' or
@@ -139,7 +140,9 @@ def validate_plan(plan):
     if (not original.is_absolute() or original != original.resolve() or root != recovery_root(original) or
         root != root.resolve() or obs['root'] != str(original)):
         raise ValueError('Exclusive canonical lineage required')
-    if (plan['source'] != SOURCE or plan['limits'] != LIMITS or plan['identity'] != identity() or
+    current = identity()
+    valid = common.matches_receipt(plan['identity'], current) if predecessor else plan['identity'] == current
+    if (plan['source'] != SOURCE or plan['limits'] != LIMITS or not valid or
         plan['scope'] != SCOPE or plan['time_review'] != TIME_REVIEW or plan['address_family'] != 'IPv4'):
         raise ValueError('Fixed source/IPv4/resources/code changed')
     if (type(plan['range_start']) is not int or plan['range_start'] != PARTIAL_BYTES or
@@ -196,75 +199,12 @@ class Budget(transport.base.Budget):
 
 
 def recover(budget):
-    p, root = budget.plan, budget.root
-    target = root/'recovered-CTRL_R2.partial'
-    try:
-        budget.begin('copy')
-        if inspect(p['original_root'], budget.guard) != p['original_audit']:
-            raise ValueError('Original changed')
-        transport.base.copy_prefix(Path(p['original_root'])/'recovered-CTRL_R2.partial', target,
-                                   {'bytes': p['range_start'], 'sha256': p['original_audit']['partial_sha256']}, budget.guard)
-        budget.finish('copy')
-        budget.begin('range')
-        range_append(budget, target, p['source'], p['range_start'])
-        budget.finish('range')
-        budget.begin('verify')
-        actual = transport.whole_hash(target, budget.guard)
-        if actual['bytes'] != p['source']['bytes'] or actual['md5'] != p['source']['md5']:
-            raise ValueError('Whole recovered FASTQ MD5/size mismatch')
-        if inspect(p['original_root'], budget.guard) != p['original_audit']:
-            raise ValueError('Original changed during recovery')
-        budget.guard()
-        os.replace(target, root/'CTRL_R2.fastq.gz')
-        directory = os.open(root, os.O_DIRECTORY)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
-        budget.finish('verify')
-        budget.state['status'] = 'verified'
-        budget.save()
-        atomic_json(root/'recovery-result.json', {
-            'status': 'verified_ctrl_r2_ipv4_pending_outer_seal', 'file': 'CTRL_R2.fastq.gz', **actual,
-            'state_sha256': sha(root/'recovery-state.json'),
-            'cumulative_body_bytes': budget.state['transfer_bytes_consumed'],
-            'additional_body_bytes': budget.state['transfer_bytes_consumed']-p['original_audit']['charged_body_bytes'],
-            'prior_transfer_elapsed_seconds': p['original_audit']['prior_transfer_elapsed_seconds'],
-            'additional_transfer_elapsed_seconds': budget.state['phases']['range']['finished_epoch']-budget.state['phases']['range']['started_epoch'],
-            'source_verified': True, 'raw_execution_ready': False})
-    except BaseException as exc:
-        for phase in budget.state['phases'].values():
-            if phase['status'] == 'started':
-                phase.update(status='failed', error_type=type(exc).__name__, finished_epoch=budget.clock())
-        budget.state.update(status='failed', error_type=type(exc).__name__)
-        budget.save()
-        raise
+    return common.recover(budget, inspect=inspect, range_append=range_append)
 
 
 def monitor(plan, start):
-    last_disk = [float('-inf')]
-    def guard():
-        if time.monotonic()-start >= plan['limits']['wall_seconds']:
-            raise RuntimeError('External monotonic total cap')
-        path = Path(plan['root'])/'recovery-state.json'
-        if path.exists():
-            state = read(path)
-            if (state.get('limits') != plan['limits'] or
-                state.get('prior_transfer_elapsed_seconds') != plan['original_audit']['prior_transfer_elapsed_seconds'] or
-                state.get('original_deadline_epoch') != plan['original_audit']['prior_global_deadline_epoch']):
-                raise RuntimeError('External historical accounting changed')
-            now = time.time()
-            if now < state['last_epoch'] or now >= state['deadline_epoch'] or not CHARGED <= state['transfer_bytes_consumed'] <= LIMITS['transfer_bytes']:
-                raise RuntimeError('External clock/body cap')
-            for name, phase in state['phases'].items():
-                cap = plan['limits'][{'copy': 'copy_seconds', 'range': 'transfer_seconds', 'verify': 'verify_seconds'}[name]]
-                if phase['status'] == 'started' and now >= min(phase['deadline_epoch'], phase['started_epoch']+cap):
-                    raise RuntimeError('External phase deadline')
-        tick = time.monotonic()
-        if tick - last_disk[0] >= .1:
-            disk_guard(plan)
-            last_disk[0] = tick
-    return guard
+    return common.monitor(plan, start, charged=CHARGED,
+                          transfer_limit=LIMITS['transfer_bytes'], disk_guard=disk_guard)
 
 
 def accept_outer(root, plan, record):

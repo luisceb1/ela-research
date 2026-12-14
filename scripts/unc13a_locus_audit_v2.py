@@ -5,6 +5,7 @@ No HTTP, TDP, target change or coverage-gate promotion. Exact-plan acceptance,
 exclusive root, CLOCK_BOOTTIME, supervised native producer, bounded inventory.
 """
 import argparse
+from ctrl_r2_common import matches_receipt
 import copy
 import gzip
 import hashlib
@@ -66,6 +67,10 @@ def failed_binding(control):
     job=small(root/'audit-plan.json');state=small(root/'audit-state.json');rec=small(root/'supervision/run.json')
     acceptance=small(root/'operator-acceptance.json')
     expected=previous.make_job(control);expected['clock_policy']=job['clock_policy']
+    if job.get('identity') != expected.get('identity'):
+        if not matches_receipt(job['identity'], expected['identity']):
+            raise ValueError('Failed audit code changed')
+        expected['identity'] = job['identity']
     if job!=expected or acceptance.get('prepared_sha256')!=sha(root/'audit-plan.json') or acceptance.get('accepted_local_audit_window') is not True:raise ValueError('Failed audit fixed descriptor/acceptance changed')
     if (rec.get('status')!='finished' or rec.get('exit_code')!=-9 or rec.get('live_group_members_after_cleanup')!=[] or
         rec.get('supervisor_error')!='RuntimeError: Audit phase elapsed cap' or rec.get('violation') is not None):raise ValueError('Expected cleaned-up phase timeout required')

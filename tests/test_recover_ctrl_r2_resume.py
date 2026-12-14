@@ -117,6 +117,16 @@ class ProposalTests(unittest.TestCase):
         self.obs={'root':str(self.original),'partial_bytes':900375051,'partial_sha256':'a'*64,'charged_body_bytes':mod.CHARGED,'prior_transfer_elapsed_seconds':14500.072928190231,'prior_global_deadline_epoch':1793707865.1037116,'previous_transfer_elapsed_seconds':12700.072928190231,'interrupted_transfer_window_seconds_reserved':1800,'previous_audit':{},'prior_wsl_charged_bytes':mod.WSL_CHARGED,'manual_browser_reserved_body_bytes':mod.MANUAL_BROWSER_RESERVE,'manual_browser_exact_body_known':False}
     def plan(self):
         with patch.object(mod,'inspect',return_value=self.obs),patch.object(mod,'identity',return_value={}),patch.object(mod.shutil,'disk_usage',return_value=type('D',(),{'free':100*mod.GiB})()):return mod.prepare(self.original)
+    def test_predecessor_cannot_authorize_execution(self):
+        plan = self.plan()
+        plan['identity'] = mod.common.historical_identity(mod.identity())
+        self.assertEqual(mod.validate_plan(plan, predecessor=True), mod.recovery_root(self.original))
+        with self.assertRaises(ValueError):
+            mod.validate_plan(plan)
+        plan['range_start'] += 1
+        with self.assertRaises(ValueError):
+            mod.validate_plan(plan, predecessor=True)
+
     def test_prepare_never_network_or_process(self):
         with patch.object(mod.transport.urllib.request,'build_opener',side_effect=AssertionError('No network')),patch.object(mod,'supervise',side_effect=AssertionError('No process')):p=self.plan()
         self.assertFalse(p['execution_enabled']);self.assertEqual(p['source']['bytes']-p['range_start'],97174406)
