@@ -1,45 +1,225 @@
-import os,subprocess,csv,hashlib,time,json,shutil,gzip
+import gzip
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import time
 from pathlib import Path
-def run(*a,timeout=3600):
- subprocess.run(list(map(str,a)),check=True,timeout=timeout)
-def digest(path,alg='sha256'):
- h=hashlib.new(alg)
- with open(path,'rb') as f:
-  for b in iter(lambda:f.read(2**20),b''):h.update(b)
- return h.hexdigest()
-def download(url,p,md,size=None,alg='md5'):
- run('curl','-fsSL','--retry','2','--connect-timeout','20','--max-time','1200',url,'-o',p,timeout=2400)
- if (size and os.stat(p).st_size!=int(size)) or digest(p,alg)!=md:raise ValueError('checksum '+str(p))
-def main():
- start=time.monotonic()
- assert shutil.disk_usage('.').free>120*10**9
- rows=list(csv.DictReader(open('pilot.csv')))
- assert len(rows)==4 and len(set(r['run_accession'] for r in rows))==4
- download('https://raw.githubusercontent.com/alexdobin/STAR/2.7.11b/bin/Linux_x86_64_static/STAR','STAR','36e94b899a56b0ea5de5d65e722f55bc552b6713bd2d1e83a5c2abbd06c9881a',alg='sha256')
- os.chmod('STAR',0o700)
- download('https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz','hg38.fa.gz','1c9dcaddfa41027f17cd8f7a82c7293b')
- run('gzip','-d','hg38.fa.gz')
- Path('index').mkdir()
- run('./STAR','--runMode','genomeGenerate','--runThreadN',14,'--genomeDir','index','--genomeFastaFiles','hg38.fa','--limitGenomeGenerateRAM',56000000000,timeout=7200)
- print('Index ready',round(time.monotonic()-start),flush=True)
- for r in rows:
-  k=r['run_accession'];begin=time.monotonic()
-  files=['mate1.gz','mate2.gz']
-  for i,p in enumerate(files):
-   url,size,md=[r[x].split(';')[i] for x in ('fastq_ftp','fastq_bytes','fastq_md5')]
-   assert url.startswith('ftp.sra.ebi.ac.uk/vol1/fastq/') and url.endswith(k+'_'+str(i+1)+'.fastq.gz')
-   download('https://'+url,p,md,size)
-  ready=time.monotonic()
-  run('./STAR','--runThreadN',14,'--genomeDir','index','--readFilesIn',*files,'--readFilesCommand','zcat','--outSAMtype','None','--outSJfilterReads','All','--outFileNamePrefix','align.')
-  info=Path('align.Log.final.out').read_text()
-  n=int(next(s.split('|')[1] for s in info.splitlines() if 'Number of input reads' in s))
-  if n!=int(float(r['read_count'])):raise ValueError('input count mismatch')
-  data={}
-  tmp=Path(k+'.part');tmp.mkdir()
-  with open('align.SJ.out.tab','rb') as src,gzip.open(tmp/'SJ.out.tab.gz','wb') as dst:shutil.copyfileobj(src,dst)
-  (tmp/'Log.final.out').write_text(info)
-  (tmp/'summary.json').write_text(json.dumps(dict(run=k,pairs=n,download_s=ready-begin,alignment_s=time.monotonic()-ready,index_s=begin-start if r==rows[0] else None,targets=data,sha256=digest(tmp/'SJ.out.tab.gz')),indent=2))
-  tmp.rename(k)
-  for p in files:os.remove(p)
-  print('Verified',flush=True)
-if __name__=='__main__':main()
+
+
+def run(*a, timeout=3600):
+    subprocess.run(list(map(str, a)), check=True, timeout=timeout)
+
+
+def digest(path, alg="sha256"):
+    h = hashlib.new(alg)
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(2**20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def download(url, p, md, size=None, alg="md5"):
+    dest = Path(p)
+    tmp = Path(p + ".partial")
+    sources = [url]
+    if url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/"):
+        sources.append(url.replace("https://", "ftp://", 1))
+    for attempt in range(5):
+        source = sources[attempt % len(sources)]
+        print("Download", p, attempt + 1, source.split(":")[0], flush=True)
+        tmp.unlink(missing_ok=True)
+        try:
+            run(
+                "curl",
+                "-fsSL",
+                "--proto",
+                "=https,ftp",
+                "--connect-timeout",
+                "20",
+                "--max-time",
+                "1200",
+                "--speed-limit",
+                "10000",
+                "--speed-time",
+                "60",
+                source,
+                "-o",
+                tmp,
+                timeout=1220,
+            )
+            actual = tmp.stat().st_size
+            if size and actual != int(size):
+                raise ValueError(("bytes", actual, size))
+            found = digest(tmp, alg)
+            if found != md:
+                raise ValueError(("digest", found, md))
+            tmp.replace(dest)
+            return
+        except (subprocess.SubprocessError, ValueError, OSError) as exc:
+            print("Rejected", str(exc), flush=True)
+            tmp.unlink(missing_ok=True)
+            if attempt == 4:
+                raise
+            time.sleep(5 * 2**attempt)
+
+
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+from profiles import Profile
+
+
+def prepare_archive(row):
+    import sra_stage
+
+    k = row["run_accession"]
+    deadline = time.monotonic() + 13800
+    while not Path(k + ".sra").is_file():
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Archive transfer")
+        time.sleep(5)
+    if sra_stage.md5(k + ".sra") != row["md5"]:
+        raise ValueError("SRA transfer verification failed")
+    return sra_stage.convert(row, True, k + "_")
+
+
+def prepare_pair(r):
+    k = r["run_accession"]
+    files = ["mate1.gz", "mate2.gz"]
+    for i, p in enumerate(files):
+        url, size, md = [
+            r[x].split(";")[i] for x in ("fastq_ftp", "fastq_bytes", "fastq_md5")
+        ]
+        if not (
+            url.startswith("ftp.sra.ebi.ac.uk/vol1/fastq/")
+            and url.endswith(k + "_" + str(i + 1) + ".fastq.gz")
+        ):
+            raise ValueError("Unexpected ENA path")
+        download("https://" + url, p, md, size)
+
+    return files
+
+
+def main(profile):
+    if shutil.disk_usage(".").free <= 120 * 10**9:
+        raise RuntimeError("Insufficient disk space")
+    rows = profile.rows()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        first = (
+            pool.submit(prepare_archive, rows[0])
+            if profile is Profile.EXPANSION
+            else None
+        )
+        align(rows, pool, first)
+
+
+def align(rows, pool, first):
+    start = time.monotonic()
+    index_start = time.monotonic()
+    download(
+        "https://raw.githubusercontent.com/alexdobin/STAR/2.7.11b/bin/Linux_x86_64_static/STAR",
+        "STAR",
+        "36e94b899a56b0ea5de5d65e722f55bc552b6713bd2d1e83a5c2abbd06c9881a",
+        alg="sha256",
+    )
+    os.chmod("STAR", 0o700)
+    download(
+        "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+        "hg38.fa.gz",
+        "1c9dcaddfa41027f17cd8f7a82c7293b",
+    )
+    run("gzip", "-d", "hg38.fa.gz")
+    Path("index").mkdir()
+    print("Indexing", flush=True)
+    run(
+        "./STAR",
+        "--runMode",
+        "genomeGenerate",
+        "--runThreadN",
+        14,
+        "--genomeDir",
+        "index",
+        "--genomeFastaFiles",
+        "hg38.fa",
+        "--limitGenomeGenerateRAM",
+        56000000000,
+        timeout=7200,
+    )
+    print("Index ready", round(time.monotonic() - start), flush=True)
+    for i, r in enumerate(rows):
+        k = r["run_accession"]
+        begin = time.monotonic()
+
+        if first is None:
+            files = prepare_pair(r)
+            options = ["--readFilesCommand", "zcat"]
+            extra = {}
+        else:
+            files = [k + "_mate1.fq", k + "_mate2.fq"]
+            options = []
+            extra = {"conversion": first.result()}
+            if i + 1 < len(rows):
+                first = pool.submit(prepare_archive, rows[i + 1])
+        ready = time.monotonic()
+        print("Aligning", flush=True)
+        run(
+            "./STAR",
+            "--runThreadN",
+            14,
+            "--genomeDir",
+            "index",
+            "--readFilesIn",
+            *files,
+            *options,
+            "--outSAMtype",
+            "None",
+            "--outSJfilterReads",
+            "All",
+            "--outFileNamePrefix",
+            "align.",
+        )
+        info = Path("align.Log.final.out").read_text()
+        n = int(
+            next(
+                s.split("|")[1]
+                for s in info.splitlines()
+                if "Number of input reads" in s
+            )
+        )
+        if n != int(float(r["read_count"])):
+            raise ValueError("input count mismatch")
+        data = {}
+        tmp = Path(k + ".part")
+        tmp.mkdir()
+        with (
+            open("align.SJ.out.tab", "rb") as src,
+            gzip.open(tmp / "SJ.out.tab.gz", "wb") as dst,
+        ):
+            shutil.copyfileobj(src, dst)
+        (tmp / "Log.final.out").write_text(info)
+        (tmp / "summary.json").write_text(
+            json.dumps(
+                dict(
+                    run=k,
+                    pairs=n,
+                    **extra,
+                    download_s=None if extra else ready - begin,
+                    **({"wait_s": ready - begin} if extra else {}),
+                    alignment_s=time.monotonic() - ready,
+                    index_s=begin - index_start if r == rows[0] else None,
+                    targets=data,
+                    sha256=digest(tmp / "SJ.out.tab.gz"),
+                ),
+                indent=2,
+            )
+        )
+        tmp.rename(k)
+        for p in files:
+            os.remove(p)
+        print("Verified", flush=True)
+
+
+if __name__ == "__main__":
+    main({p.command: p for p in Profile}[sys.argv[1]])

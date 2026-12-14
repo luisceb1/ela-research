@@ -1,0 +1,248 @@
+"""Offline regression tests. No credentials, real samples or network."""
+
+import csv
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import launch
+import package
+import sra_stage
+import worker
+from profiles import Profile, verify_stage
+
+
+class PilotTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(tmp.name)
+        self.spec = "\n".join(
+            f"SRR{10000000 + i} 1 1;1 {'a' * 32};{'b' * 32}" for i in range(4)
+        )
+        self.key = package.X25519PrivateKey.generate()
+        self.digest = hashlib.md5(b"x").hexdigest()
+
+    def stage(self):
+        runs = [f"SRR{20000000 + i}" for i in range(20)]
+        with open("pilot.csv", "w") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(["run_accession", "read_count", "size", "md5"])
+            for k in runs:
+                writer.writerow([k, 1, 1, self.digest])
+                Path(k + ".sra").write_bytes(b"x")
+        Path("verified.json").write_text(json.dumps(dict.fromkeys(runs, self.digest)))
+        Path("output").mkdir()
+        Path("output/conversion.json").write_text(
+            json.dumps(dict(run=runs[0], md5=self.digest, pairs=1, bases=200))
+        )
+        return Profile.EXPANSION.rows()
+
+    def controller(self, command, invalid=False):
+        env = dict(
+            GITHUB_RUN_ID="12345",
+            GITHUB_RUN_ATTEMPT="1",
+            HCLOUD_TOKEN="dummy",
+            RECIPIENT=self.key.public_key()
+            .public_bytes(package.Encoding.Raw, package.PublicFormat.Raw)
+            .hex(),
+        )
+        if command == "run":
+            env["PRIVATE_MANIFEST"] = self.spec
+        with (
+            patch.dict(os.environ, env, clear=True),
+            patch.object(sys, "argv", ["launch.py", command]),
+            patch.object(launch.os, "chdir"),
+            patch.object(launch.os, "umask"),
+            patch.object(launch.signal, "signal"),
+            patch.object(launch.signal, "alarm"),
+            patch.object(launch.cloud, "run") as provision,
+        ):
+            if invalid:
+                with self.assertRaises((ValueError, FileNotFoundError)):
+                    launch.main()
+                provision.assert_not_called()
+                return
+            launch.main()
+            provision.assert_called_once()
+            self.assertEqual(
+                provision.call_args.kwargs["lease_seconds"],
+                14400 if command == "run" else 14100,
+            )
+            self.assertTrue(package.unseal(Path("sealed.bin").read_bytes(), self.key))
+
+    def test_four(self):
+        self.controller("run")
+        self.simulate(Profile.FOUR)
+
+    def test_expansion(self):
+        self.stage()
+        self.controller("expand")
+        self.simulate(Profile.EXPANSION)
+
+    def simulate(self, profile):
+        def download(url, name, *args, **kwargs):
+            Path(name).write_bytes(b"x")
+
+        def convert(row, save, prefix):
+            for i in (1, 2):
+                Path(prefix + f"mate{i}.fq").write_bytes(b"x")
+            return dict(pairs=1, bases=200)
+
+        def run(*cmd, **kwargs):
+            if "--readFilesIn" in cmd:
+                self.assertEqual("zcat" in cmd, profile is Profile.FOUR)
+                self.assertIn("--outSJfilterReads", cmd)
+                Path("align.Log.final.out").write_text("Number of input reads | 1")
+                Path("align.SJ.out.tab").write_text("synthetic")
+
+        with (
+            patch.object(worker.shutil, "disk_usage") as disk,
+            patch.object(worker, "run", side_effect=run),
+            patch.object(worker, "download", side_effect=download),
+            patch.object(sra_stage, "convert", side_effect=convert),
+        ):
+            disk.return_value.free = 200 * 10**9
+            worker.main(profile)
+        for row in profile.rows():
+            folder = Path(row["run_accession"])
+            summary = json.loads((folder / "summary.json").read_text())
+            self.assertEqual(summary["run"], folder.name)
+            self.assertEqual(summary["pairs"], 1)
+            self.assertEqual(summary["sha256"], worker.digest(folder / "SJ.out.tab.gz"))
+            self.assertEqual("conversion" in summary, profile is Profile.EXPANSION)
+
+    def test_encrypted_checkpoints(self):
+        import shutil
+        from types import SimpleNamespace
+
+        root = Path(__file__).resolve().parent
+        for file in ("worker.py", "profiles.py", "sra_stage.py"):
+            shutil.copy(root / file, file)
+        rows = self.stage()
+        sent = []
+
+        def remote(args, **kw):
+            cmd = args[-1]
+            if "stdin" in kw:
+                sent.append(kw["stdin"].name)
+            if "pgrep" in cmd:
+                return SimpleNamespace(stdout="ready")
+            if "stdout" in kw:
+                accession, name = cmd.split("/")[-2:]
+                content = b"junctions"
+                if name == "summary.json":
+                    content = json.dumps(
+                        dict(
+                            run=accession,
+                            pairs=1,
+                            sha256=hashlib.sha256(content).hexdigest(),
+                        )
+                    ).encode()
+                kw["stdout"].write(content)
+
+        with patch.object(launch.subprocess, "run", side_effect=remote):
+            launch.execute(
+                ["ssh"], Path("output"), Profile.EXPANSION, rows, self.key.public_key()
+            )
+        self.assertEqual(sent, [row["run_accession"] + ".sra" for row in rows])
+        self.assertEqual(len(list(Path("output").glob("*/summary.json"))), 20)
+        sealed = Path("checkpoint.bin").read_bytes()
+        self.assertNotIn(b"junctions", sealed)
+        self.assertTrue(package.unseal(sealed, self.key))
+
+    def test_import_has_no_network_or_directory_change(self):
+        import importlib
+
+        before = Path.cwd()
+        with patch(
+            "subprocess.run", side_effect=AssertionError("network during import")
+        ):
+            for module in ("roster", "archive", "expand"):
+                importlib.reload(importlib.import_module(module))
+        self.assertEqual(Path.cwd(), before)
+        self.assertFalse(Path("output").exists())
+
+    def test_cohort_balance_and_donor_overlap(self):
+        import hmac
+        import expand
+
+        canonical = self.spec
+        pins = []
+        records = []
+        for i in range(24):
+            k = f"SRR{10000000 + i}"
+            donor = i if i < 20 else i - 5
+            disease = "CTL" if i >= 14 else "ALS"
+            tissue = "lumbar" if (i - 4) % 10 < 5 else "cervical"
+            attrs = {"disease": disease, "tissue": tissue, "isolate": f"D{donor}"}
+            tags = "".join(
+                f"<SAMPLE_ATTRIBUTE><TAG>{name}</TAG><VALUE>{value}</VALUE></SAMPLE_ATTRIBUTE>"
+                for name, value in attrs.items()
+            )
+            records.append(
+                f'<EXPERIMENT_PACKAGE>{tags}<RUN accession="{k}" total_spots="1" total_bases="200"><SRAFile semantic_name="SRA Normalized" size="1" md5="{self.digest}"/></RUN></EXPERIMENT_PACKAGE>'
+            )
+            if i >= 4:
+                pins.append(
+                    hmac.digest(
+                        canonical.encode(), f"{k}:1:1:{self.digest}".encode(), "sha256"
+                    ).hex()
+                )
+        Path("cohort_pins.json").write_text(json.dumps(pins))
+        xml = "<root>" + "".join(records) + "</root>"
+        path = Path("set0.xml")
+        path.write_text(xml)
+        self.assertEqual(len(expand.select(canonical, Path.cwd())), 20)
+        for invalid in [xml.replace("D4<", "D0<"), xml.replace("CTL", "ALS")]:
+            path.write_text(invalid)
+            with self.assertRaises(ValueError):
+                expand.select(canonical, Path.cwd())
+
+    def test_incomplete(self):
+        self.stage()
+        Path("SRR20000001.sra").unlink()
+        self.controller("expand", True)
+
+    def test_same_size_corruption(self):
+        self.stage()
+        Path("SRR20000001.sra").write_bytes(b"y")
+        self.controller("expand", True)
+
+    def test_wrong_ledger(self):
+        self.stage()
+        Path("verified.json").write_text("{}")
+        self.controller("expand", True)
+
+    def test_manifest_injection(self):
+        self.stage()
+        path = Path("pilot.csv")
+        path.write_text(path.read_text().replace("SRR20000000", "../arbitrary"))
+        self.controller("expand", True)
+
+    def test_conversion(self):
+        rows = self.stage()
+        path = Path("output/conversion.json")
+        path.write_text(path.read_text().replace("SRR20000000", "SRR20000001"))
+        with self.assertRaises(ValueError):
+            verify_stage(rows)
+
+    def test_wrong_profile(self):
+        package.prepare(self.spec)
+        self.controller("expand", True)
+
+    def test_duplicate(self):
+        self.stage()
+        path = Path("pilot.csv")
+        path.write_text(path.read_text().replace("SRR20000000", "SRR20000001"))
+        self.controller("expand", True)
+
+
+if __name__ == "__main__":
+    unittest.main()
