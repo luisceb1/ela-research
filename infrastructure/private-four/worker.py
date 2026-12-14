@@ -64,7 +64,7 @@ def main():
  start=time.monotonic()
  assert shutil.disk_usage('.').free>120*10**9
  rows=list(csv.DictReader(open('pilot.csv')))
- assert len(rows)==20 and len(set(r['run_accession'] for r in rows))==20
+ assert len(rows)==18 and len(set(r['run_accession'] for r in rows))==18
  import sra_stage
  hashes=json.loads(Path('verified.json').read_text())
  def prepare(row):
@@ -105,5 +105,6 @@ def main():
   for p in files:os.remove(p)
   print('Verified',flush=True)
 if __name__=='__main__':main()
+
 
 

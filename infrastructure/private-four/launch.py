@@ -111,7 +111,7 @@ def main():
  recipient=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT']))
  package.seal(b'check',recipient)
  hashes=json.loads(Path('verified.json').read_text())
- assert len(hashes)==20 and all(Path(k+'.sra').is_file() for k in hashes)
+ assert len(hashes)==18 and all(Path(k+'.sra').is_file() for k in hashes)
  assert Path('output/conversion.json').is_file()
  out=Path('output')
  out.mkdir(exist_ok=True)
@@ -132,5 +132,6 @@ def main():
   signal.alarm(0)
   package.save(out,recipient)
 if __name__=='__main__':main()
+
 
 

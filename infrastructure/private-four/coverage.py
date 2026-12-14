@@ -16,7 +16,7 @@ def counts(path):
 def main():
  os.chdir(Path(__file__).resolve().parent)
  rows=list(csv.DictReader(open('pilot.csv')))
- assert len(rows)==len(set(r['run_accession'] for r in rows))==20
+ assert len(rows)==len(set(r['run_accession'] for r in rows))==18
  key=package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT']))
  with tempfile.TemporaryDirectory() as tmp:
   report=Path(tmp)/'qc.csv'
@@ -30,9 +30,10 @@ def main():
     sj=d/'SJ.out.tab.gz'
     assert m['run']==k and m['pairs']==int(r['read_count'])
     assert hashlib.sha256(sj.read_bytes()).hexdigest()==m['sha256']
-    w.writerow([f'P{i//2+11:02d}',('cervical','lumbar')[i%2],k,*counts(sj)])
+    w.writerow([f'P{i//2+21:02d}',('cervical','lumbar')[i%2],k,*counts(sj)])
   buf=io.BytesIO()
   with tarfile.open(fileobj=buf,mode='w:gz') as ar:ar.add(report,arcname='output/qc.csv')
   Path('coverage.bin').write_bytes(package.seal(buf.getvalue(),key))
 if __name__=='__main__':main()
+
 

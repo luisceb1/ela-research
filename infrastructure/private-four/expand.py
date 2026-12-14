@@ -4,7 +4,7 @@ from pathlib import Path
 
 def select(canonical):
  pins=json.loads(Path('cohort_pins.json').read_text())
- assert len(pins)==len(set(pins))==20
+ assert len(pins)==len(set(pins))==18
  pilots={line.split()[0] for line in canonical.splitlines()}
  found={}
  donors=set()
@@ -25,10 +25,10 @@ def select(canonical):
      assert attrs['disease']=='ALS'
      regions[pin]=attrs['tissue'].split()[0]
      found[pin]=(row,attrs['isolate'])
- assert [regions[p] for p in pins]==['cervical','lumbar']*10
+ assert [regions[p] for p in pins]==['cervical','lumbar']*9
  assert all(found[a][1]==found[b][1] for a,b in zip(pins[::2],pins[1::2]))
  subjects={s for _,s in found.values()}
- assert len(donors)==4 and len(subjects)==10 and subjects.isdisjoint(donors)
+ assert len(donors)==4 and len(subjects)==9 and subjects.isdisjoint(donors)
  return [found[p][0] for p in pins]
 
 def prepare(canonical):
@@ -41,5 +41,6 @@ def prepare(canonical):
  with open('pilot.csv','w') as stream:
   csv.writer(stream).writerows([['run_accession','read_count','size','md5'],*rows])
  for p in Path('output').glob('*.xml'):p.unlink()
+
 
 
