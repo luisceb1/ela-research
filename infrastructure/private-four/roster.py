@@ -14,10 +14,10 @@ try:
  uid=json.loads(get(root+'esearch.fcgi?db=sra&retmode=json&term='+k,'lookup'))['esearchresult']['idlist'][0]
  xml=get(root+'efetch.fcgi?db=sra&retmode=xml&id='+uid,'study.xml')
  project=re.search(r'PRJNA\d+',xml)[0]
- gse=re.search(r'GSE\d+',xml)[0]
- get(f'https://ftp.ncbi.nlm.nih.gov/geo/series/{gse[:-3]}nnn/{gse}/matrix/{gse}_series_matrix.txt.gz','geo.gz')
- try:get('https://www.ebi.ac.uk/ena/portal/api/filereport?accession='+project+'&result=read_run&fields=run_accession,sample_title,read_count','ena.tsv')
- except Exception:pass
- get('https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc='+project,'run.csv')
-except Exception:(out/'error').write_text(traceback.format_exc())
+ ids=json.loads(get(root+"esearch.fcgi?db=sra&retmode=json&retmax=500&term="+project,"project"))["esearchresult"]["idlist"]
+ import time
+ for i in range(0,len(ids),40):
+  time.sleep(1)
+  get(root+"efetch.fcgi?db=sra&retmode=xml&id="+",".join(ids[i:i+40]),f"set{i}.xml")
+except Exception:(out/"error").write_text(traceback.format_exc())
 finally:package.save(out,package.X25519PublicKey.from_public_bytes(bytes.fromhex(os.environ['RECIPIENT'])))

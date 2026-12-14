@@ -1,7 +1,7 @@
 name: Check cohort metadata privately
 on:
   push:
-    branches: ['pilot/cohort-49267159241']
+    branches: ['pilot/subjects-49284901855']
 permissions:
   contents: read
 concurrency:
@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/cohort-49267159241' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == '38a1ea94ddfa95a62ebc2461ac7ce543e8c6b5e4' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/subjects-49284901855' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'bd918ef2087a29beb3d11a615d32a5414cea2fb0' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
