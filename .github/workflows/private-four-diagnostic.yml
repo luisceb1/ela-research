@@ -1,7 +1,7 @@
-name: Four-library pilot with overlapping transfers
+name: Four-library pilot with staged MD5 validation
 on:
   push:
-    branches: ['pilot/overlap-49158697457']
+    branches: ['pilot/validated-49172608887']
 permissions:
   contents: read
 concurrency:
@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/pilot/overlap-49158697457' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == '91682c5a3349607243aad289cf64c88ba494b279' && github.repository == 'luisceb1/ela-research'
+    if: github.ref == 'refs/heads/pilot/validated-49172608887' && github.actor == github.repository_owner && github.run_attempt == '1' && github.event.before == 'e20ea70947136ff75dba7857478f6acfd5addc4c' && github.repository == 'luisceb1/ela-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 359
     env:
@@ -21,6 +21,7 @@ jobs:
       - run: /usr/bin/python3 infrastructure/private-four/check.py
       - run: /usr/bin/python3 infrastructure/private-four/test_ranges.py
       - run: /usr/bin/python3 infrastructure/private-four/test_overlap.py
+      - run: /usr/bin/python3 infrastructure/private-four/test_staged.py
       - name: Verify first range of both files
         env:
           PRIVATE_MANIFEST: ${{ secrets.ELA_FOUR_MANIFEST }}
@@ -33,6 +34,9 @@ jobs:
         run: /usr/bin/python3 infrastructure/private-four/pair_only.py 75 > "$RUNNER_TEMP/transfer.log" 2>&1
       - name: Verify full size, MD5 and gzip for both files
         run: /usr/bin/python3 infrastructure/private-four/pair_only.py 100 > "$RUNNER_TEMP/transfer.log" 2>&1
+      - name: Validate staged pair using the remote worker before provisioning
+        working-directory: infrastructure/private-four
+        run: /usr/bin/python3 -c "import csv,worker; worker.pair(next(csv.DictReader(open('pilot.csv'))),True)" > "$RUNNER_TEMP/validate.log" 2>&1
       - name: Execute with private inputs
         timeout-minutes: 249
         env:
@@ -51,7 +55,7 @@ jobs:
           compression-level: 0
   verify-cleanup:
     needs: pilot
-    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/overlap-49158697457' && github.actor == github.repository_owner
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/pilot/validated-49172608887' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
