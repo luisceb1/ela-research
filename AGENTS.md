@@ -51,4 +51,4 @@ This section narrows, for one workflow, the general ban on assuming costs. It au
 
 **Not authorised here:** other spending, raising the price cap or lease, extra libraries, contacting third parties, publishing results, or interpreting results beyond the recovery gate in the pilot plan.
 
-Open point for the owner: who holds the private key for the sealed output. This record does not decide it; until it is decided the agent launches nothing.
+**Key handling (owner decision, 15 December 2026).** The owner generates every X25519 key pair and keeps the private key. The agent receives only public keys (64 hex characters), one per launch; to allow the retries above, the owner supplies up to two in advance. A public key is used for one launch only. The owner may paste a private key in chat only to let the agent read that one launch's sealed log; that key is then spent and is never reused. The agent never generates, stores or commits private keys, uses a pasted key only to list the package and read the worker log, and deletes any decrypted copy from its scratchpad after reading. With no unused public key from the owner, the agent launches nothing.
