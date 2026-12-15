@@ -1,4 +1,8 @@
-# Current backlog — 14 December 2026
+# Current backlog — 15 December 2026
+
+## Script organisation follow-ups — 15 December 2026
+
+Optional, none blocks research. (1) Review the family assignments, especially `verify_stmn2_control_audit.py` and `audit_gse121569_design.py`. (2) The seven `recover_ctrl_r2*` variants share 29–51% of their code; consolidate only with human approval because their reports cite exact hashes. (3) Moving scripts into subfolders needs a rewrite of paths in reports, runbooks, workflows and imports; not planned.
 
 ## AARS_2 junction support — 15 December 2026
 
