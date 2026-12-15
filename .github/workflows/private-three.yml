@@ -28,10 +28,9 @@ jobs:
       - name: Execute with private inputs
         env:
           HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
-          PRIVATE_MANIFEST: ${{ secrets.ELA_THREE_MANIFEST }}
           RECIPIENT: ${{ inputs.recipient }}
         run: |
-          /usr/bin/python3 infrastructure/private-four/launch.py three > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+          /usr/bin/python3 infrastructure/private-four/launch.py three-sra > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
       - name: Public-safe status (stage names and error classes only)
         if: always()
         run: |

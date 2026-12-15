@@ -37,7 +37,7 @@ For a translated report, preserve its source version/hash, numerical results, un
 
 This section narrows, for one workflow, the general ban on assuming costs. It authorises nothing else, and it takes effect only when the owner merges it.
 
-**Scope.** Only the workflow `.github/workflows/private-three.yml` (profile `three`, PRJNA644618, one CCX43 in nbg1). No other workflow, profile, server type, location, provider or paid service.
+**Scope.** Only the workflow `.github/workflows/private-three.yml` (profile `three-sra` from the merge of the SRA-route change, previously `three`; the same three PRJNA644618 libraries, one CCX43 in nbg1). The host reads the public NCBI SRA archives anonymously from the AWS open-data bucket (no account or credentials). No other workflow, profile, server type, location, provider or paid service.
 
 **Envelope.** EUR 5 cumulative for this pilot, the ceiling already recorded in `infrastructure/private-four/README.md`. Spend is tracked in [research/SPEND_LEDGER.md](research/SPEND_LEDGER.md). Figures there are estimates from elapsed time and the code's rate cap, not provider invoices.
 

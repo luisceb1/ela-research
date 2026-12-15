@@ -13,13 +13,27 @@ def md5(p):
         return hashlib.file_digest(f, "md5").hexdigest()
 
 
+def archive_url(k):
+    return f"https://sra-pub-run-odp.s3.amazonaws.com/sra/{k}/{k}"
+
+
+def canary(row):
+    """Fetch the first MiB of the first archive with a checked Content-Range; keep nothing."""
+    import archive
+
+    archive.fetch(archive_url(row["run_accession"]), 0, 2**20 - 1, int(row["size"]))
+    print("CANARY sra range", 2**20, flush=True)
+
+
 def acquire(row):
     import archive
 
     k = row["run_accession"]
-    url = f"https://sra-pub-run-odp.s3.amazonaws.com/sra/{k}/{k}"
+    from profiles import MAX_SRA_BYTES
+
+    url = archive_url(k)
     size = int(row["size"])
-    if not 0 < size < 6000000000:
+    if not 0 < size < MAX_SRA_BYTES:
         raise ValueError("size")
     path = Path(k + ".sra")
     step = 32 * 1024**2
@@ -32,7 +46,7 @@ def acquire(row):
     return expected
 
 
-def split(stream, outputs, pairs):
+def split(stream, outputs, pairs, length=100):
     n = bases = 0
     read = stream.readline
     while True:
@@ -46,8 +60,8 @@ def split(stream, outputs, pairs):
             if (
                 h[:1] != b"@"
                 or plus[:1] != b"+"
-                or len(seq) != 101
-                or len(quality) != 101
+                or len(seq) != length + 1
+                or len(quality) != length + 1
                 or not quality.endswith(b"\n")
             ):
                 raise ValueError(("invalid FASTQ", n, i))
@@ -60,7 +74,7 @@ def split(stream, outputs, pairs):
             if out:
                 out.write(h + seq + plus + quality)
         n += 1
-    if n != pairs or bases != pairs * 200:
+    if n != pairs or bases != pairs * 2 * length:
         raise ValueError(("counts", n, bases, pairs))
     return n, bases
 
@@ -88,7 +102,8 @@ def convert(row, save=False, prefix=""):
         ]
         with subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=1048576) as p:
             try:
-                n, b = split(p.stdout, outputs, int(row["read_count"]))
+                n, b = split(p.stdout, outputs, int(row["read_count"]),
+                             int(row.get("read_length") or 100))
             except BaseException:
                 p.kill()
                 raise

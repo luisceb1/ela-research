@@ -101,7 +101,7 @@ class PilotTests(unittest.TestCase):
             provision.assert_called_once()
             self.assertEqual(
                 provision.call_args.kwargs["lease_seconds"],
-                14400 if command in ("run", "three") else 14100,
+                14400 if command in ("run", "three", "three-sra") else 14100,
             )
             self.assertTrue(package.unseal(Path("sealed.bin").read_bytes(), self.key))
 
@@ -128,6 +128,45 @@ class PilotTests(unittest.TestCase):
             self.controller("three", True, manifest="\n".join(reversed(text.splitlines())))
             self.controller("three", True, manifest=text.replace(" 1 ", " 2 ", 1))
             self.controller("three", True, manifest="\n".join(text.splitlines()[:2]))
+
+    def three_sra_text(self):
+        return "\n".join(f"SRR{12165000 + i} 1 {6763193107 - i} {self.digest} 125" for i in range(3))
+
+    def test_three_sra(self):
+        import profiles
+
+        text = self.three_sra_text()
+        pin = hashlib.sha256(text.encode()).hexdigest()
+        Path("three-sra-manifest.txt").write_text(text + "\n")
+        with patch.object(profiles, "THREE_SRA_MANIFEST_SHA256", pin):
+            self.controller("three-sra")
+            rows = Profile.THREE_SRA.rows()
+            self.assertEqual([r["read_length"] for r in rows], ["125"] * 3)
+            self.assertFalse(Path("verified.json").exists())  # the host fetches the archives
+            self.simulate(Profile.THREE_SRA)
+            # any change to the committed manifest is rejected before provisioning
+            Path("three-sra-manifest.txt").write_text(text.replace(" 125", " 100", 1))
+            self.controller("three-sra", True)
+
+    def test_three_sra_rejects_oversize_or_bad_read_length(self):
+        import profiles
+
+        for text in (self.three_sra_text().replace("6763193107", "7000000001"),
+                     self.three_sra_text().replace(" 125", " 999", 1)):
+            Path("three-sra-manifest.txt").write_text(text)
+            with patch.object(profiles, "THREE_SRA_MANIFEST_SHA256", hashlib.sha256(text.encode()).hexdigest()):
+                with self.assertRaises(ValueError):
+                    profiles.prepare_three_sra()
+
+    def test_three_sra_pinned_real_manifest(self):
+        import profiles
+
+        real = Path(__file__).with_name("three-sra-manifest.txt")
+        rows = profiles.prepare_three_sra(real)
+        self.assertEqual([r["run_accession"] for r in rows], ["SRR12165711", "SRR12165782", "SRR12167460"])
+        # same libraries and pair counts as the pinned ENA manifest
+        ena = [l.split()[:2] for l in Path(__file__).with_name("three-manifest.txt").read_text().split("\n") if l]
+        self.assertEqual([[r["run_accession"], r["read_count"]] for r in rows], ena)
 
     def test_three_pinned_real_manifest(self):
         import hashlib
@@ -244,6 +283,7 @@ class PilotTests(unittest.TestCase):
 
         def acquire(row):
             acquired.append(row["run_accession"])
+            order.append("acquire " + row["run_accession"])
             Path(row["run_accession"] + ".sra").write_bytes(b"x")
             return self.digest
 
@@ -263,6 +303,7 @@ class PilotTests(unittest.TestCase):
             patch.object(worker, "canary", side_effect=lambda *a, **k: order.append("canary")),
             patch.object(sra_stage, "convert", side_effect=convert),
             patch.object(sra_stage, "acquire", side_effect=acquire),
+            patch.object(sra_stage, "canary", side_effect=lambda row: order.append("canary-sra")),
         ):
             disk.return_value.free = 200 * 10**9
             worker.main(profile)
@@ -273,7 +314,11 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(summary["pairs"], 1)
             self.assertEqual(summary["sha256"], worker.digest(folder / "SJ.out.tab.gz"))
             self.assertEqual("conversion" in summary, profile.staged)
-        self.assertEqual(len(acquired), 20 if profile.remote else 0)
+        self.assertEqual(len(acquired), profile.libraries if profile.remote else 0)
+        if profile.remote:
+            # S3 is probed and the first archive fetched before the index build
+            self.assertLess(order.index("canary-sra"), order.index("acquire " + acquired[0]))
+            self.assertLess(order.index("acquire " + acquired[0]), order.index("index"))
         if not profile.staged:
             # the first library is fetched and verified before the index build
             self.assertLess(order.index("canary"), order.index("mate1.gz"))
