@@ -52,3 +52,48 @@ This section narrows, for one workflow, the general ban on assuming costs. It au
 **Not authorised here:** other spending, raising the price cap or lease, extra libraries, contacting third parties, publishing results, or interpreting results beyond the recovery gate in the pilot plan.
 
 **Key handling (owner decision, 15 December 2026).** The owner generates every X25519 key pair and keeps the private key. The agent receives only public keys (64 hex characters), one per launch; to allow the retries above, the owner supplies up to two in advance. A public key is used for one launch only. The owner may paste a private key in chat only to let the agent read that one launch's sealed log; that key is then spent and is never reused. The agent never generates, stores or commits private keys, uses a pasted key only to list the package and read the worker log, and deletes any decrypted copy from its scratchpad after reading. With no unused public key from the owner, the agent launches nothing.
+
+## Spending authorisation — powered cohort expansion (proposed amendment, owner decision pending)
+
+This is a draft amendment prepared by the agent at the owner's request ("Opción B"). Like the
+section above, **it authorises nothing and takes effect only when the owner merges it** — and the
+owner should set the final figures (envelope, cohort size, maximum runs) in this text before
+merging. Until then the three-library envelope (EUR 5.00) and its EUR 2.34 launch rule remain the
+only spend authority, and nothing larger launches.
+
+**Purpose.** Replace the single-replay three-library gate with a powered contrast now that the
+recovery gate has passed on real reads (run 49572433497; see
+`reports/private-three-pilot-run-20261215/REPORT.md`): estimate the STMN2 (and, where depth allows,
+UNC13A) cryptic-positive fraction in ALS-spectrum versus non-neurological-control postmortem lumbar
+spinal cord, per the pre-registration `research/plans/2026-12-15-three-pilot-expansion.md`.
+
+**Envelope (owner to confirm).** Proposed **EUR 15.00 cumulative** for the whole expansion,
+replacing the EUR 5.00 ceiling (the EUR 3.27 already spent on the four prior runs counts against it;
+remaining would be EUR 11.73). Arithmetic: a powered contrast of about 20 ALS + 20 controls + the
+two validated anchors (~42 libraries) at the measured throughput of roughly 10–12 libraries per
+4-hour lease needs about 4 runs; at the EUR 0.56/h gross cap that is ~EUR 9–10, and EUR 15 leaves
+margin for retries. If the owner wants a different cohort size, change this figure accordingly.
+
+**Scope.** The same proven transport path and host as `three-sra`: profile reusing
+`.github/workflows/private-three.yml` mechanics (single CCX43 in nbg1; anonymous reads from the
+public NCBI SRA AWS open-data bucket), driven by an **owner-pinned expanded manifest** of the
+selected NYGC GSE153960 (SRP270799 / PRJNA644618) lumbar-cord libraries plus the two anchors
+(SRR12165711 positive, SRR12165782 negative). Selection follows the deterministic rule in the
+pre-registration. No new provider, location, server type or paid service. The optional `paired`
+cervical+lumbar design stays out of scope here because it needs a separate GitHub Environment and
+secrets; add it only as its own later owner decision.
+
+**Per-run rules (carried over).** Launch a run only if the ledger's remaining envelope is at least
+EUR 2.34. In every run the two anchors are included and their recovery gate is checked first
+(positive recovers the STMN2 cryptic junction, negative stays at 0); if the gate fails, that run's
+candidate counts are not interpreted. The retry rule, the stop conditions, the per-launch dispatch
+requirements, the post-run report, the ledger-PR update, the cleanup-and-verify steps and the key
+handling of the three-library section all apply unchanged, once per run, across the sequence of runs.
+
+**Still not authorised.** Any other provider, location or server type; raising the per-run price cap
+or the 4-hour lease; the `paired`/`expand` environments without their own decision; contacting third
+parties; publishing results; clinical interpretation; and interpreting results beyond the
+pre-registered cryptic-fraction readout and its failure criteria.
+
+**Stop at once** when the cumulative envelope is exhausted, the owner says stop, a resource may
+remain undeleted, the recovery gate fails in a run, or any rule above cannot be met.
