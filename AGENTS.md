@@ -32,3 +32,23 @@ Código ejecutado y probado, tabla verificable, auditoría de fuentes, hipótesi
 New scientific and public-facing documentation, and new code comments/docstrings, use English. Spanish originals, internal working material and historical reports remain available. Do not rename data keys, identifiers or existing executors merely for language consistency.
 
 For a translated report, preserve its source version/hash, numerical results, units, thresholds, negative statements, uncertainty and correction history. Compare against the original before submission; update affected translations and current summaries when a source conclusion changes. A translation is not a new analysis or independent expert review. Follow [the English guide](docs/ENGLISH_GUIDE.md#translation-policy-and-review).
+
+## Spending authorisation — three-library pilot (owner decision, 15 December 2026)
+
+This section narrows, for one workflow, the general ban on assuming costs. It authorises nothing else, and it takes effect only when the owner merges it.
+
+**Scope.** Only the workflow `.github/workflows/private-three.yml` (profile `three`, PRJNA644618, one CCX43 in nbg1). No other workflow, profile, server type, location, provider or paid service.
+
+**Envelope.** EUR 5 cumulative for this pilot, the ceiling already recorded in `infrastructure/private-four/README.md`. Spend is tracked in [research/SPEND_LEDGER.md](research/SPEND_LEDGER.md). Figures there are estimates from elapsed time and the code's rate cap, not provider invoices.
+
+**Launch rule.** Launch only if the ledger's remaining envelope is at least EUR 2.34: the 4-hour lease at the EUR 0.56/h gross cap (EUR 2.24) plus EUR 0.10 for IPv4 and rounding. A run that ends early frees the difference once the ledger is updated. If the remaining envelope is lower, stop and ask.
+
+**Retry rule.** After a failed run, relaunch without asking only if the last `STAGE` line in `safe-status.txt` is `canary` or `prefetch` (a transport failure before indexing), and at most 2 consecutive launches without a new owner approval. A failure at any other stage, a `CONTROLLER` line, a failed cleanup job, or no status file means stop and report.
+
+**Every launch.** Dispatch from `main` with `confirm` = `RUN-THREE` and a fresh X25519 recipient key; never reuse a key that has appeared in chat or in a log. Afterwards report the run id, outcome, public-safe status, estimated cost and remaining envelope, update the ledger in a pull request, and remind the owner to check the Hetzner console, which the agent cannot see. The agent does not read or share anything beyond what the protocol needs, and checks the positive and negative controls before looking at the candidate library.
+
+**Stop at once** when the envelope is exhausted, the owner says stop, a resource may remain undeleted, or any rule above cannot be met.
+
+**Not authorised here:** other spending, raising the price cap or lease, extra libraries, contacting third parties, publishing results, or interpreting results beyond the recovery gate in the pilot plan.
+
+Open point for the owner: who holds the private key for the sealed output. This record does not decide it; until it is decided the agent launches nothing.
