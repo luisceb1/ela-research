@@ -15,3 +15,31 @@
 - `has_named_test = no` means no test file carries the script's name; it may still be covered by a shared test.
 - Scope is `scripts/` only (not `infrastructure/`).
 - It describes references, not correctness, and it is not a refactoring permission.
+
+## Script families
+The last column of the TSV, `family`, comes from [script_families.tsv](script_families.tsv), a hand-maintained
+one-script-one-family map. The generator (and `--check`) fails if a script has no family or the map names a script that
+no longer exists, so new scripts must be classified. Nothing is moved: families are a reading aid for the flat `scripts/`
+directory, not a package layout, and a family says nothing about freeze status.
+
+**Limits.** Families were assigned from file names and each script's first docstring line, not by reading every script
+or cross-checking each report; a few borderline cases (for example `verify_stmn2_control_audit.py`, filed with the
+GSE252892 local run, and `audit_gse121569_design.py`, filed under junction/catalogue audits) may deserve a second look.
+
+| Family | What it groups |
+|---|---|
+| `ctrl-pilot-lineage` | The interrupted real CTRL R1/R2 pilot: recovery variants, cached-index and recovered-read pilots, shared `ctrl_r2_common`. Historical. |
+| `execution-infrastructure` | Sealed/supervised local workflow, bounded transport, paired-FASTQ and compact PE contracts, synthetic gates. |
+| `alignment-controls` | HISAT2/depth synthetic controls and reference or mappability checks. |
+| `unc13a-local-locus` | Local UNC13A locus audits, reference contract, miniature genome run, RefSeq/annotation comparisons, Humphrey gate/plan. |
+| `unc13a-independent-gate` | Public processed-data UNC13A scans (NYGC, RiMOD, TARGET ALS, recount3) and the independent-source gate. |
+| `stmn2-papa-humphrey` | Humphrey PPAU/TPM fetch and reproduction. |
+| `stmn2-local-replay` | Local STMN2 replay, selected-replay QC, remaining-libraries run and their audits. |
+| `gse252892-local-run` | GSE252892 local measurement, interrupt/sampler/range-transport evidence, audit packaging and verification. |
+| `gse122069-culture-control` | GSE122069 fixed culture control: fetch, ranges, pilot, full control, QC, reporting projection. |
+| `gse296714-design` | GSE296714 design, metadata and archive indexing. |
+| `k26-ikegami-functional-rescue` | K26 Fig.4d replay, Ikegami/Koike source-data replay and subtype association, functional-rescue input gates. |
+| `junction-catalog-audits` | Published/culture junction catalogues, DEXSeq bins, shared junctions, isoform mapping, STMN2 junction contract, gene-identity audits. |
+| `paired-region-tissue` | Paired cervical/lumbar contrast, within-region and RIN sensitivity, tissue coverage normalisation. |
+| `published-literature-replications` | Asadollahi, ELK1, CAMK2B, Fratta dox, issue-14 aggregates, timing audits, MEA and image-metadata QC. |
+| `repo-tooling` | Catalogue and freeze-index builders, shared hash/JSON helpers, test runner, watchers, source-quote and originality checks. |

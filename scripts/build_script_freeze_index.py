@@ -30,13 +30,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_REL = Path('research/catalog/SCRIPT_FREEZE_INDEX.tsv')
+FAMILIES_REL = Path('research/catalog/script_families.tsv')
 SKIP_DIRS = {'.git', '__pycache__', 'node_modules'}
 CODE_DIRS = ('scripts', 'tests', 'infrastructure', '.github')
 MAX_BYTES = 8 * 1024 * 1024
 HEX64 = re.compile(r'(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])')
 HEX40 = re.compile(r'(?<![0-9a-fA-F])[0-9a-f]{40}(?![0-9a-fA-F])')
 COLUMNS = ['script', 'lines', 'sha256', 'git_blob', 'freeze_class', 'pinned_in_code',
-           'recorded_in', 'has_named_test']
+           'recorded_in', 'has_named_test', 'family']
+UNASSIGNED = 'UNASSIGNED'
 
 
 def git_blob(data):
@@ -58,7 +60,28 @@ def iter_text_files(root):
         yield p.relative_to(root).as_posix(), data
 
 
+def load_families(root=ROOT):
+    """Read the hand-maintained script -> family map (two-column TSV with header)."""
+    path = root / FAMILIES_REL
+    if not path.exists():
+        return {}
+    fams = {}
+    for line in path.read_text(encoding='utf-8').splitlines()[1:]:
+        if line.strip():
+            script, family = line.split('\t')
+            fams[script] = family
+    return fams
+
+
+def family_problems(rows, families):
+    """Scripts without a family and family rows naming a script that does not exist."""
+    present = {r['script'] for r in rows}
+    return (sorted(r['script'] for r in rows if r['family'] == UNASSIGNED),
+            sorted(set(families) - present))
+
+
 def build_rows(root=ROOT):
+    families = load_families(root)
     scripts = {}
     for p in sorted((root / 'scripts').iterdir()):
         if p.is_file() and p.suffix in {'.py', '.R'}:
@@ -92,7 +115,8 @@ def build_rows(root=ROOT):
         rows.append({'script': rel, 'lines': str(d['lines']), 'sha256': d['sha'],
                      'git_blob': d['blob'], 'freeze_class': cls,
                      'pinned_in_code': ';'.join(code), 'recorded_in': ';'.join(docs),
-                     'has_named_test': 'yes' if named else 'no'})
+                     'has_named_test': 'yes' if named else 'no',
+                     'family': families.get(rel, UNASSIGNED)})
     return rows
 
 
@@ -106,7 +130,13 @@ def main(argv=None, root=ROOT):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true', help='fail if the committed index is stale')
     args = ap.parse_args(argv)
-    text = render(build_rows(root))
+    rows = build_rows(root)
+    missing, orphan = family_problems(rows, load_families(root))
+    if missing or orphan:
+        print('script_families.tsv is incomplete; add a family row for:', missing,
+              '| remove rows for missing scripts:', orphan)
+        return 1
+    text = render(rows)
     target = root / OUT_REL
     if args.check:
         if not target.exists() or target.read_text(encoding='utf-8') != text:
