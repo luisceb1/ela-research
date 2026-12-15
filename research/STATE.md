@@ -1,5 +1,9 @@
 # Current research state — 14 December 2026
 
+## AARS_2 junction support — 15 December 2026
+
+[Aggregate-only record](../reports/aars2-junction-support-20261215/REPORT.md): in the 47 ALS and 44 control `STMN2_1`-zero lumbar profiles the 18/47 vs 0/44 observation reproduces, but only 3 of the 18 have ≥1 read at both junctions (1 has ≥2). Private authors' table, not committed; no message sent. [Pilot pre-registration draft](plans/2026-12-15-aars2-junction-pilot.md): no server, no spend, no reads downloaded; needs owner approval.
+
 ## Experiment catalogue draft — 14 December 2026
 
 [Draft catalogue](catalog/README.md) of every `reports/` entry with date, hashes and a manual status (current / reproduced / discarded / superseded / pending / archived). Status comes only from [status_overrides.tsv](catalog/status_overrides.tsv), each row with a quoted basis; all 181 rows were reviewed individually (the last 65 were read in full on 14 December 2026: no status changed, scope caveats were added to the bases, and one citation error in `stmn2-junction-contract-20261031` was found and corrected with a dated note); none rests on title and opening paragraph alone. `reproduced` is a technical label ([criterion](catalog/REPRODUCED_CRITERION.md)) and rests on plan files and recorded hashes because the git history here is squashed. Not human-reviewed; not a validation of any finding. No new analysis.

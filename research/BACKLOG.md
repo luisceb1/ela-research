@@ -1,5 +1,9 @@
 # Current backlog — 14 December 2026
 
+## AARS_2 junction support — 15 December 2026
+
+[Aggregate-only record](../reports/aars2-junction-support-20261215/REPORT.md): in the 47 ALS and 44 control `STMN2_1`-zero lumbar profiles the 18/47 vs 0/44 observation reproduces, but only 3 of the 18 have ≥1 read at both junctions (1 has ≥2). Private authors' table, not committed; no message sent. [Pilot pre-registration draft](plans/2026-12-15-aars2-junction-pilot.md): no server, no spend, no reads downloaded; needs owner approval.
+
 ## Experiment catalogue review — 14 December 2026
 
 Human review of the [draft catalogue](catalog/README.md) is pending: the six `reproduced` rows, the scoped `discarded`/`superseded` rows, and the 6 rows reclassified out of `archived` in the individual review of the former 58 title-only rows (`independent-marker-source-screen`, `integration-20261030`, `integration-20261111`, `unc13a-minigenome`, and the two HISAT2 technical gates). The 65 former `family-review` rows have since been read in full (no status changed). If the original git history is recoverable, verify plan-before-result order for the `reproduced` rows and drop the squashed-history limitation.
