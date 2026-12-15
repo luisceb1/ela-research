@@ -1,0 +1,16 @@
+# Zeng 2025 — bounded NMD factorial source admission (8 December 2026)
+
+Status: **pending, not admitted**. No target-level measurements, effects, inference, or new public finding. This is a new question, not reopening the closed E-MTAB-15433 or GSE304550 analyses.
+
+## Decision and source
+Zeng et al., preprint v1, 2025-07-09: https://doi.org/10.1101/2025.07.09.664014 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12265704/ ; PMID 40672339. The paper describes human iNeuron RNA-seq in the four TDP-43 knockdown × NMD inhibition arms. Its data availability statement promises GEO deposition but does not identify the new accession. GSE126542 and ERP126666 are reused source data; GSE252892 is the same group's separate APA study and is already audited here. None substitutes for the new factorial libraries. The preprint was indexed in research/references/originality_search_20261029.json, not newly discovered.
+
+Public searches using the exact title, DOI, PMID and author + GEO did not locate the new accession; this is a search limitation, not proof of non-deposition. The article lists S5–S8 as pairwise cryptic splicing results and S9–S10 as selected events. Supplement links could not be opened from the browser; direct container networking failed DNS. The actual table schema and sample identity remain unknown. No outcome rows inspected.
+
+## Bounded zero-cost recovery
+Use one public standard GitHub-hosted runner, no cloud lease, credentials, FASTQ, or clinical data. Query article XML, PMID→GEO links and exact GEO title, and inspect only supplementary spreadsheet/table headers where accessible (bounded downloads, no target rows). Record source URLs, SHA-256, bytes, schemas and errors. A successful retrieval job is not an admission decision. No retries or additional candidate sweeps authorized by this memo.
+
+## Scientific decision
+If source identity and independent biological units (at least three per arm, or documented independent blocks supporting all four arms), comparable perturbation controls and exact event-level counts are established, define a prospective replicate-level gene-by-TDP-43-by-NMD interaction. Measure the two UNC13A edges independently using matching canonical competitors, and STMN2 cryptic/canonical support with explicit event geometry and denominator. Do not equate group support to molecular PSI. Define scale, QC, minimum informative coverage, effect and equivalence margins, uncertainty and failure rules before inspecting target results. A larger UNC13A interaction would support differential detectability under NMD perturbation, not prove intrinsic splicing sensitivity or quantify a causal fraction of degradation; a precise negligible or opposite interaction would weaken the prediction. Controls must establish comparability of TDP-43 depletion and NMD perturbation. Confounding, unverified units, group summaries, insufficient coverage or missing arms leave the result indeterminate.
+
+The existing gate in research/NEXT_STUDY_GATE.md is not relaxed. No raw-data processing, expense, external contact, main merge or findings catalog change is authorized by this admission record. If the bounded retrieval does not resolve eligibility, stop and request a concrete new input.
