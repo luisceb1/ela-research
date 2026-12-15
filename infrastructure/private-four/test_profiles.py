@@ -229,7 +229,10 @@ class PilotTests(unittest.TestCase):
         self.controller("paired", True)
 
     def simulate(self, profile):
+        order = []
+
         def download(url, name, *args, **kwargs):
+            order.append(name)
             Path(name).write_bytes(b"x")
 
         def convert(row, save, prefix):
@@ -245,6 +248,8 @@ class PilotTests(unittest.TestCase):
             return self.digest
 
         def run(*cmd, **kwargs):
+            if "genomeGenerate" in cmd:
+                order.append("index")
             if "--readFilesIn" in cmd:
                 self.assertEqual("zcat" in cmd, not profile.staged)
                 self.assertIn("--outSJfilterReads", cmd)
@@ -268,6 +273,12 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(summary["sha256"], worker.digest(folder / "SJ.out.tab.gz"))
             self.assertEqual("conversion" in summary, profile.staged)
         self.assertEqual(len(acquired), 20 if profile.remote else 0)
+        if not profile.staged:
+            # the first library is fetched and verified before the index build
+            self.assertLess(order.index("mate1.gz"), order.index("index"))
+            self.assertLess(order.index("mate2.gz"), order.index("index"))
+            first = json.loads((Path(profile.rows()[0]["run_accession"]) / "summary.json").read_text())
+            self.assertIn("prefetch_s", first)
 
     def test_encrypted_checkpoints(self):
         import shutil

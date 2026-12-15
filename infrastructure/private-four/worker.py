@@ -20,35 +20,50 @@ def digest(path, alg="sha256"):
     return h.hexdigest()
 
 
+# curl exit codes after which a partial file cannot be continued: 22 is an HTTP error
+# (for example 416 on a complete file) and 33 means the server ignored the range.
+RESTART_CODES = (22, 33)
+
+
 def download(url, p, md, size=None, alg="md5"):
+    """Fetch url to p, keeping partial bytes between attempts and verifying the digest."""
     dest = Path(p)
     tmp = Path(p + ".partial")
+    if dest.is_file():
+        if digest(dest, alg) == md:
+            return
+        dest.unlink()
     sources = [url]
     if url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/"):
         sources.append(url.replace("https://", "ftp://", 1))
     for attempt in range(5):
         source = sources[attempt % len(sources)]
-        print("Download", p, attempt + 1, source.split(":")[0], flush=True)
-        tmp.unlink(missing_ok=True)
+        have = tmp.stat().st_size if tmp.is_file() else 0
+        if size and have > int(size):
+            tmp.unlink()
+            have = 0
+        print("Download", p, attempt + 1, source.split(":")[0], "from", have, flush=True)
         try:
-            run(
-                "curl",
-                "-fsSL",
-                "--proto",
-                "=https,ftp",
-                "--connect-timeout",
-                "20",
-                "--max-time",
-                "1200",
-                "--speed-limit",
-                "10000",
-                "--speed-time",
-                "60",
-                source,
-                "-o",
-                tmp,
-                timeout=1220,
-            )
+            if not (size and have == int(size)):
+                run(
+                    "curl",
+                    "-fsSL",
+                    "--proto",
+                    "=https,ftp",
+                    *(("-C", "-") if have else ()),
+                    "--connect-timeout",
+                    "20",
+                    "--max-time",
+                    "1200",
+                    "--speed-limit",
+                    "10000",
+                    "--speed-time",
+                    "60",
+                    source,
+                    "-o",
+                    tmp,
+                    timeout=1220,
+                )
             actual = tmp.stat().st_size
             if size and actual != int(size):
                 raise ValueError(("bytes", actual, size))
@@ -59,7 +74,13 @@ def download(url, p, md, size=None, alg="md5"):
             return
         except (subprocess.SubprocessError, ValueError, OSError) as exc:
             print("Rejected", str(exc), flush=True)
-            tmp.unlink(missing_ok=True)
+            # Transport failures keep the partial file for the next attempt; a wrong
+            # size or digest, or a server that cannot resume, restarts from zero.
+            if isinstance(exc, ValueError) or (
+                isinstance(exc, subprocess.CalledProcessError)
+                and exc.returncode in RESTART_CODES
+            ):
+                tmp.unlink(missing_ok=True)
             if attempt == 4:
                 raise
             time.sleep(5 * 2**attempt)
@@ -118,6 +139,13 @@ def main(profile):
 
 
 def align(rows, pool, first, remote=False):
+    prefetch_s = {}
+    if first is None:
+        # Fetch and verify the first library before the 25-minute index build, so a
+        # transfer failure costs minutes of lease rather than the whole index time.
+        begin = time.monotonic()
+        prepare_pair(rows[0])
+        prefetch_s[rows[0]["run_accession"]] = time.monotonic() - begin
     start = time.monotonic()
     index_start = time.monotonic()
     download(
@@ -209,6 +237,7 @@ def align(rows, pool, first, remote=False):
                     **extra,
                     download_s=None if extra else ready - begin,
                     **({"wait_s": ready - begin} if extra else {}),
+                    **({"prefetch_s": prefetch_s[k]} if k in prefetch_s else {}),
                     alignment_s=time.monotonic() - ready,
                     index_s=begin - index_start if r == rows[0] else None,
                     targets=data,
