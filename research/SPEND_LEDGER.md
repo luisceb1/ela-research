@@ -1,8 +1,8 @@
-# Spend ledger — three-library pilot
+# Spend ledger — three-library pilot and powered cohort expansion
 
-Estimates, not invoices. Rate used for estimates: the code's gross cap of EUR 0.56/h (`cloud.check_price`); the net reference in the README is EUR 0.4423/h and was not verified. IPv4 and traffic are not included. The owner must check the Hetzner console. Rules: [AGENTS.md](../AGENTS.md#spending-authorisation--three-library-pilot-owner-decision-15-december-2026).
+Estimates, not invoices. Rate used for estimates: the code's gross cap of EUR 0.56/h (`cloud.check_price`); the net reference in the README is EUR 0.4423/h and was not verified. IPv4 and traffic are not included. The owner must check the Hetzner console. Rules: [three-library pilot](../AGENTS.md#spending-authorisation--three-library-pilot-owner-decision-15-december-2026) and [powered cohort expansion](../AGENTS.md#spending-authorisation--powered-cohort-expansion-owner-decision-15-december-2026).
 
-Envelope: EUR 5.00.
+Envelope: **EUR 15.00** (raised from EUR 5.00 on 15 December 2026 for the powered cohort expansion — AGENTS.md "powered cohort expansion", PR #170, merged by the owner). The runs below were incurred under the original EUR 5.00 ceiling and their "Remaining (EUR)" column is on that basis. Cumulative spend to date **EUR 2.32**; remaining under the EUR 15.00 envelope **≈ EUR 12.68**.
 
 | Date | Run | Workflow | Duration | Outcome | Estimated cost (EUR) | Remaining (EUR) |
 |---|---|---|---|---|---|---|
