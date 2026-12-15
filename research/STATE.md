@@ -1,4 +1,8 @@
-# Current research state — 14 December 2026
+# Current research state — 15 December 2026
+
+## Script organisation tooling — 15 December 2026
+
+Code-maintenance only; no analysis and no change to any result. [Script freeze index](catalog/SCRIPT_FREEZE_INDEX.md): of 205 files in `scripts/`, 143 have their exact current bytes recorded in reports (so editing them would break that link), 62 have no hash reference, none is pinned in code. "Unreferenced" is not "safe to edit": 60 of those 62 are still cited by name or path in reports, runbooks, workflows, tests, infrastructure or sibling imports, so nothing was moved. Each script now has one of 15 [families](catalog/script_families.tsv) (assigned from file names and first docstring lines, not read script by script) and the index generator fails for an unclassified script. New code should import hashing/JSON helpers from `scripts/ela_common.py`; existing scripts were deliberately not migrated. Test import styles are documented in [TEST_IMPORT_CONVENTIONS](../docs/TEST_IMPORT_CONVENTIONS.md).
 
 ## AARS_2 junction support — 15 December 2026
 
