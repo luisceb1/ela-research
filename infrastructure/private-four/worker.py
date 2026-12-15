@@ -81,6 +81,79 @@ def canary(url, size, rounds=3):
 RESTART_CODES = (22, 33)
 
 
+# Large ENA files are fetched in fixed-size ranges. A dropped connection then costs at
+# most one chunk, whatever the server does with long transfers (curl exit 18 twice on
+# 4.7 GB mates in the first two pilot runs).
+CHUNK_BYTES = 2**26
+CHUNK_MIN_FILE = 4 * CHUNK_BYTES
+CHUNK_ATTEMPTS = 8
+FILE_BUDGET_S = 3000
+
+
+def chunk_ranges(size, chunk=None):
+    chunk = chunk or CHUNK_BYTES
+    return [(a, min(a + chunk, size) - 1) for a in range(0, size, chunk)]
+
+
+def download_chunked(url, p, md, size, alg="md5"):
+    """Fetch url in CHUNK_BYTES ranges appended to p.partial, then verify size and digest.
+
+    Progress is kept only in whole chunks: a chunk is downloaded to its own file, its
+    length is checked, and only then appended. A resumed run truncates the partial file
+    back to a chunk boundary. Each chunk is tried on both sources (HTTPS then FTP)
+    up to CHUNK_ATTEMPTS times; the whole file has a time budget.
+    """
+    size = int(size)
+    tmp, piece = Path(p + ".partial"), Path(p + ".chunk")
+    ranges = chunk_ranges(size)
+    sources = sources_for(url)
+    have = (tmp.stat().st_size // CHUNK_BYTES) * CHUNK_BYTES if tmp.is_file() else 0
+    if have > size:
+        have = 0
+    with open(tmp, "ab") as f:
+        f.truncate(have)
+    begin, src = time.monotonic(), 0
+    print("Chunked", p, "chunks", len(ranges), "resume at", have // CHUNK_BYTES, flush=True)
+    try:
+        for i in range(have // CHUNK_BYTES, len(ranges)):
+            a, b = ranges[i]
+            for attempt in range(CHUNK_ATTEMPTS):
+                if time.monotonic() - begin > FILE_BUDGET_S:
+                    raise RuntimeError("download budget")
+                piece.unlink(missing_ok=True)
+                try:
+                    run("curl", "-fsSL", "--proto", "=https,ftp", "--connect-timeout", "20",
+                        "--max-time", "300", "--speed-limit", "10000", "--speed-time", "60",
+                        "--max-filesize", b - a + 1, "-r", f"{a}-{b}", sources[src], "-o", piece,
+                        timeout=320)
+                    if piece.stat().st_size != b - a + 1:
+                        raise ValueError(("chunk bytes", i, piece.stat().st_size, b - a + 1))
+                    break
+                except (subprocess.SubprocessError, ValueError, OSError) as exc:
+                    print("Chunk rejected", i, attempt + 1, sources[src].split(":")[0],
+                          type(exc).__name__, getattr(exc, "returncode", ""), flush=True)
+                    src = (src + 1) % len(sources)
+                    if attempt == CHUNK_ATTEMPTS - 1:
+                        raise
+                    time.sleep(min(5 * 2**attempt, 60))
+            with open(tmp, "ab") as f, open(piece, "rb") as g:
+                shutil.copyfileobj(g, f, 2**20)
+                f.flush()
+                os.fsync(f.fileno())
+            if i % 10 == 0 or i == len(ranges) - 1:
+                print("Chunk done", i + 1, "of", len(ranges), flush=True)
+    finally:
+        piece.unlink(missing_ok=True)
+    actual = tmp.stat().st_size
+    if actual != size:
+        raise ValueError(("bytes", actual, size))
+    found = digest(tmp, alg)
+    if found != md:
+        tmp.unlink()
+        raise ValueError(("digest", found, md))
+    tmp.replace(p)
+
+
 def download(url, p, md, size=None, alg="md5"):
     """Fetch url to p, keeping partial bytes between attempts and verifying the digest."""
     dest = Path(p)
@@ -89,6 +162,8 @@ def download(url, p, md, size=None, alg="md5"):
         if digest(dest, alg) == md:
             return
         dest.unlink()
+    if size and int(size) >= CHUNK_MIN_FILE and len(sources_for(url)) > 1:
+        return download_chunked(url, p, md, size, alg)
     sources = sources_for(url)
     for attempt in range(5):
         source = sources[attempt % len(sources)]
