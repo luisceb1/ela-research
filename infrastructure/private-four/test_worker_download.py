@@ -115,5 +115,100 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual({c["source"].split(":")[0] for c in curl.calls}, {"https"})
 
 
+
+class CanaryTests(unittest.TestCase):
+    URL = "https://ftp.sra.ebi.ac.uk/vol1/fastq/x_1.fastq.gz"
+    TOTAL = 4_700_000_000
+
+    def setUp(self):
+        self._cwd = os.getcwd()
+        self.tmp = tempfile.TemporaryDirectory()
+        os.chdir(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(os.chdir, self._cwd)
+        patcher = patch.object(worker.time, "sleep")
+        self.sleeps = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def probe(self, outcomes):
+        """outcomes: per call, 'ok', 'ok-badsize', 'short', 'norange' or an int curl exit code."""
+        calls = []
+        outcomes = list(outcomes)
+
+        def fake(*args, **kw):
+            source = args[args.index("-o") - 1]
+            calls.append(source.split(":")[0])
+            outcome = outcomes.pop(0)
+            if isinstance(outcome, int):
+                raise subprocess.CalledProcessError(outcome, "curl")
+            n = worker.CANARY_BYTES - (1 if outcome == "short" else 0)
+            Path(args[args.index("-o") + 1]).write_bytes(b"x" * n)
+            total = self.TOTAL + (1 if outcome == "ok-badsize" else 0)
+            if outcome != "norange":
+                Path(args[args.index("-D") + 1]).write_text(
+                    f"HTTP/1.1 206 Partial Content\r\nContent-Range: bytes 0-{worker.CANARY_BYTES - 1}/{total}\r\n\r\n"
+                )
+            else:
+                Path(args[args.index("-D") + 1]).write_text("HTTP/1.1 200 OK\r\n\r\n")
+
+        with patch.object(worker, "run", fake):
+            try:
+                result = worker.canary(self.URL, self.TOTAL)
+            except RuntimeError as exc:
+                result = exc
+        return result, calls
+
+    def test_https_range_with_matching_total_passes(self):
+        result, calls = self.probe(["ok"])
+        self.assertEqual((result, calls), ("https", ["https"]))
+        self.assertEqual(sorted(os.listdir(".")), [])
+
+    def test_falls_back_to_ftp_when_https_refused(self):
+        result, calls = self.probe([7, "short"] * 3)
+        self.assertIsInstance(result, RuntimeError)  # ftp returned a short body too
+        result, calls = self.probe([7, "ok"])
+        self.assertEqual((result, calls), ("ftp", ["https", "ftp"]))
+
+    def test_wrong_total_or_ignored_range_rejects_https(self):
+        for bad in ("ok-badsize", "norange", "short"):
+            with self.subTest(bad=bad):
+                result, calls = self.probe([bad, "ok"])
+                self.assertEqual(result, "ftp")
+
+    def test_fails_after_three_rounds_on_both_sources(self):
+        result, calls = self.probe([7, 18] * 3)
+        self.assertIsInstance(result, RuntimeError)
+        self.assertEqual(calls, ["https", "ftp"] * 3)
+        self.assertEqual([c.args[0] for c in self.sleeps.call_args_list], [10, 20])
+        self.assertEqual(sorted(os.listdir(".")), [])
+
+    def test_other_hosts_probe_only_https(self):
+        calls = []
+
+        def fake(*args, **kw):
+            calls.append(args[args.index("-o") - 1])
+            raise subprocess.CalledProcessError(7, "curl")
+
+        with patch.object(worker, "run", fake), self.assertRaises(RuntimeError):
+            worker.canary("https://example.invalid/x", self.TOTAL, rounds=1)
+        self.assertEqual(calls, ["https://example.invalid/x"])
+
+
+class FailureMarkerTests(unittest.TestCase):
+    def test_failure_line_has_class_and_curl_code_only(self):
+        import io
+        from contextlib import redirect_stdout
+
+        for exc, expected in (
+            (subprocess.CalledProcessError(7, ["curl", "https://secret.invalid/SRR12345678"]), "FAILURE CalledProcessError rc=7"),
+            (RuntimeError("Worker stopped: /root/pilot/SRR12345678"), "FAILURE RuntimeError"),
+        ):
+            with self.subTest(expected=expected), patch.object(worker, "main", side_effect=exc):
+                out = io.StringIO()
+                with redirect_stdout(out), self.assertRaises(type(exc)):
+                    worker.run_profile(object())
+                self.assertEqual(out.getvalue().strip(), expected)
+
+
 if __name__ == "__main__":
     unittest.main()

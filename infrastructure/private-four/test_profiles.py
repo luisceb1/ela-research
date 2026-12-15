@@ -260,6 +260,7 @@ class PilotTests(unittest.TestCase):
             patch.object(worker.shutil, "disk_usage") as disk,
             patch.object(worker, "run", side_effect=run),
             patch.object(worker, "download", side_effect=download),
+            patch.object(worker, "canary", side_effect=lambda *a, **k: order.append("canary")),
             patch.object(sra_stage, "convert", side_effect=convert),
             patch.object(sra_stage, "acquire", side_effect=acquire),
         ):
@@ -275,6 +276,7 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(len(acquired), 20 if profile.remote else 0)
         if not profile.staged:
             # the first library is fetched and verified before the index build
+            self.assertLess(order.index("canary"), order.index("mate1.gz"))
             self.assertLess(order.index("mate1.gz"), order.index("index"))
             self.assertLess(order.index("mate2.gz"), order.index("index"))
             first = json.loads((Path(profile.rows()[0]["run_accession"]) / "summary.json").read_text())

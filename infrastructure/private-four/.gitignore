@@ -8,3 +8,4 @@ pilot.csv
 *.gz
 verified.json
 headers-*
+safe-status.txt
