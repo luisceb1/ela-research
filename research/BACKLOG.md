@@ -1,5 +1,9 @@
 # Current backlog — 15 December 2026
 
+## Pilot expansion — awaiting owner go/no-go — 15 December 2026
+
+[Pre-registration drafted](plans/2026-12-15-three-pilot-expansion.md); frozen junctions + tested counter ready in `plans/three-pilot-expansion/`. Decision needed: **Option A** (one run, ~8–10 lumbar-cord libraries, fits the EUR 2.68 envelope, underpowered first fraction) or **Option B** (powered cohort / `paired` cervical-lumbar, needs a raised EUR 5 ceiling). No launch, manifest or workflow change until the owner picks one. STMN2 is the primary marker; UNC13A is secondary (rarer, needs depth).
+
 ## MATR3 screen follow-ups — 15 December 2026
 
 [Screen executed and reported](../reports/matr3-splicing-loss-screen-20261215/REPORT.md): positive control passes, blind discovery is confounded by neural identity, ALS-vs-healthy is null. Follow-ups, none urgent: (1) **done** — applied the four-reporter panel to SRP132715 (MATR3 overexpression / F115C, H4 neuroglioma): WT overexpression represses as expected (direction confirmed a fourth way); F115C represses like WT (no splicing-repression LOF on this panel). Extend to other MATR3-mutant RNA-seq with matched controls as it appears; (2) build a neural-identity covariate (PTBP1-target / microexon index) to regress out neuronal splicing before any future tissue screen; (3) seek MATR3-linked ALS/distal-myopathy RNA-seq rather than c9orf72/sporadic cortex for a MATR3-specific ALS test. The **PTBP1 arm** remains blocked on inaccessible event supplements (Ling 2016, Attig 2018 S1–S4) — unchanged by this result.
