@@ -19,6 +19,7 @@ class PrivatePilotTests(unittest.TestCase):
             ["check.py"],
             ["test_sra.py"],
             ["test_profiles.py"],
+            ["test_worker_download.py"],
             ["-O", "test_profiles.py"],
         ):
             with self.subTest(args=args):
