@@ -25,11 +25,14 @@ class RangeCurl:
         a = [str(x) for x in args]
         a_, b_ = map(int, a[a.index("-r") + 1].split("-"))
         out, source = Path(a[a.index("-o") + 1]), a[a.index("-r") + 2]
-        maxsize = int(a[a.index("--max-filesize") + 1])
+        maxsize = int(a[a.index("--max-filesize") + 1]) if "--max-filesize" in a else None
+        if maxsize is not None and source.startswith("ftp:") and len(self.data) > maxsize:
+            raise subprocess.CalledProcessError(63, "curl")  # real curl: size of the whole file
         n = len(self.calls)
         self.calls.append((a_, b_, source.split(":")[0], maxsize))
-        body = self.data if self.ignore_range else self.data[a_:b_ + 1]
-        if self.ignore_range and len(body) > maxsize:
+        ignored = self.ignore_range and source.startswith("https:")  # FTP always honours REST
+        body = self.data if ignored else self.data[a_:b_ + 1]
+        if ignored and maxsize is not None and len(body) > maxsize:
             raise subprocess.CalledProcessError(63, "curl")
         if n in self.fail:
             keep, code = self.fail[n]
@@ -71,6 +74,11 @@ class ChunkedTests(unittest.TestCase):
         retried = [c for c in curl.calls if c[:2] == (2000, 2999)]
         self.assertEqual([c[2] for c in retried], ["https", "ftp"])
 
+    def test_max_filesize_is_sent_over_https_only(self):
+        curl = self.fetch(RangeCurl(fail={0: (0, 7)}))  # https refused, then ftp works
+        self.assertEqual([(c[2], c[3]) for c in curl.calls[:2]], [("https", CHUNK), ("ftp", None)])
+        self.assertEqual(Path(self.dest).read_bytes(), DATA)
+
     def test_short_chunk_without_error_is_rejected_not_appended(self):
         class Short(RangeCurl):
             def __call__(self, *args, **kw):
@@ -87,10 +95,10 @@ class ChunkedTests(unittest.TestCase):
         self.assertEqual(Path(self.dest).read_bytes(), DATA)
         self.assertEqual(curl.calls[0][:2], (2000, 2999))
 
-    def test_server_that_ignores_ranges_is_stopped_by_max_filesize(self):
-        with self.assertRaises(subprocess.CalledProcessError):
-            self.fetch(RangeCurl(ignore_range=True))
-        self.assertEqual(self.left(), ["m1.gz.partial"])
+    def test_https_server_that_ignores_ranges_is_stopped_and_ftp_takes_over(self):
+        curl = self.fetch(RangeCurl(ignore_range=True))
+        self.assertEqual(Path(self.dest).read_bytes(), DATA)
+        self.assertEqual([c[2] for c in curl.calls[:2]], ["https", "ftp"])
 
     def test_persistent_failure_raises_and_keeps_completed_chunks(self):
         fail = {n: (0, 18) for n in range(2, 2 + worker.CHUNK_ATTEMPTS)}

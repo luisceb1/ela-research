@@ -122,9 +122,12 @@ def download_chunked(url, p, md, size, alg="md5"):
                     raise RuntimeError("download budget")
                 piece.unlink(missing_ok=True)
                 try:
+                    # --max-filesize only on HTTPS: over FTP curl compares it with the
+                    # size of the whole file, not the range, and fails with 63.
+                    cap = ("--max-filesize", b - a + 1) if sources[src].startswith("https:") else ()
                     run("curl", "-fsSL", "--proto", "=https,ftp", "--connect-timeout", "20",
                         "--max-time", "300", "--speed-limit", "10000", "--speed-time", "60",
-                        "--max-filesize", b - a + 1, "-r", f"{a}-{b}", sources[src], "-o", piece,
+                        *cap, "-r", f"{a}-{b}", sources[src], "-o", piece,
                         timeout=320)
                     if piece.stat().st_size != b - a + 1:
                         raise ValueError(("chunk bytes", i, piece.stat().st_size, b - a + 1))
