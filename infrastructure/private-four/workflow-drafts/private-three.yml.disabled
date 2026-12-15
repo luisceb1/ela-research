@@ -1,0 +1,53 @@
+name: Private three-library pilot (DRAFT, inert)
+on:
+  workflow_dispatch:
+    inputs:
+      recipient:
+        description: X25519 public key (64 hex characters)
+        required: true
+        type: string
+      confirm:
+        description: Type RUN-THREE to provision one temporary CCX43 for the three-library pilot
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: bounded-private-three
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.run_attempt == '1' && inputs.confirm == 'RUN-THREE'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 265
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/check.py
+      - name: Execute with private inputs
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIVATE_MANIFEST: ${{ secrets.ELA_THREE_MANIFEST }}
+          RECIPIENT: ${{ inputs.recipient }}
+        run: |
+          /usr/bin/python3 infrastructure/private-four/launch.py three > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('infrastructure/private-four/sealed.bin') != ''
+        with:
+          name: sealed-three
+          path: infrastructure/private-four/sealed.bin
+          retention-days: 7
+          compression-level: 0
+  verify-cleanup:
+    needs: pilot
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}

@@ -81,7 +81,7 @@ class PilotTests(unittest.TestCase):
         )
         if command == "run":
             env["PRIVATE_MANIFEST"] = self.spec
-        if command == "paired-remote":
+        if command in ("paired-remote", "three"):
             env["PRIVATE_MANIFEST"] = manifest
         with (
             patch.dict(os.environ, env, clear=True),
@@ -101,13 +101,43 @@ class PilotTests(unittest.TestCase):
             provision.assert_called_once()
             self.assertEqual(
                 provision.call_args.kwargs["lease_seconds"],
-                14400 if command == "run" else 14100,
+                14400 if command in ("run", "three") else 14100,
             )
             self.assertTrue(package.unseal(Path("sealed.bin").read_bytes(), self.key))
 
     def test_four(self):
         self.controller("run")
         self.simulate(Profile.FOUR)
+
+    def test_three(self):
+        import hashlib
+        import profiles
+
+        text = "\n".join(
+            f"SRR{12165000 + i} 1 {5 * 10**9};{4 * 10**9} {'a' * 32};{'b' * 32}" for i in range(3)
+        )
+        pin = hashlib.sha256(text.encode()).hexdigest()
+        with patch.object(profiles, "THREE_MANIFEST_SHA256", pin):
+            self.controller("three", manifest=text)
+            rows = Profile.THREE.rows()
+            self.assertEqual([r["run_accession"] for r in rows],
+                             [f"SRR{12165000 + i}" for i in range(3)])
+            self.simulate(Profile.THREE)
+            # a changed accession, order, size or count is rejected before provisioning
+            self.controller("three", True, manifest=text.replace("SRR12165001", "SRR12165009"))
+            self.controller("three", True, manifest="\n".join(reversed(text.splitlines())))
+            self.controller("three", True, manifest=text.replace(" 1 ", " 2 ", 1))
+            self.controller("three", True, manifest="\n".join(text.splitlines()[:2]))
+
+    def test_three_pinned_real_manifest(self):
+        import hashlib
+        import profiles
+
+        text = Path(__file__).with_name("three-manifest.txt").read_text().strip()
+        self.assertEqual(hashlib.sha256(text.encode()).hexdigest(), profiles.THREE_MANIFEST_SHA256)
+        package.prepare(text, 3, profiles.THREE_MANIFEST_SHA256, profiles.THREE_MAX_FASTQ_BYTES)
+        with self.assertRaises(ValueError):  # the four-library size cap would reject these files
+            package.prepare(text, 3, profiles.THREE_MANIFEST_SHA256)
 
     def test_expansion(self):
         self.stage()
@@ -216,7 +246,7 @@ class PilotTests(unittest.TestCase):
 
         def run(*cmd, **kwargs):
             if "--readFilesIn" in cmd:
-                self.assertEqual("zcat" in cmd, profile is Profile.FOUR)
+                self.assertEqual("zcat" in cmd, not profile.staged)
                 self.assertIn("--outSJfilterReads", cmd)
                 Path("align.Log.final.out").write_text("Number of input reads | 1")
                 Path("align.SJ.out.tab").write_text("synthetic")

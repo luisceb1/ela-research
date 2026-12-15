@@ -32,5 +32,8 @@ Same STAR/junction counting as the paired-region plan (inclusive coordinates; un
 ## Alternatives
 Alignment differences (STAR vs SGSeq's aligner), mismapping or paralogous sequence, RNA degradation, chance at count 2.
 
+## Execution profile
+`Profile.THREE` in `infrastructure/private-four` (inert draft workflow, manifest pinned by SHA-256, tests on synthetic data). Launch steps are in its README. The sealed output must be opened positive and negative first.
+
 ## Cost and approval gate
 Cost reference EUR 0.4423/h for a CCX43 (not verified here); GPT estimated EUR 1.77–3.54 for 4–8 h with an 8 h/EUR 5 cap, IPv4 and retries extra. **Nothing here authorises spend or provisioning; owner approval is required.** The private package from the prior chat is not in the repository and was not audited.

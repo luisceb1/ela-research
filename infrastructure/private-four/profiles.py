@@ -10,11 +10,16 @@ from pathlib import Path
 
 # SHA-256 of the canonical private batch-1 manifest (see paired.py); the manifest
 # itself is a private secret and is never committed.
+# SHA-256 of the canonical three-library manifest (positive, negative, candidate), built from
+# public ENA metadata on 15 December 2026; see the pre-registration plan.
+THREE_MANIFEST_SHA256 = "cb75b9e8417758e62c1c8c91f606c56ab58215cb4f73811aa138db52c5da4656"
+THREE_MAX_FASTQ_BYTES = 6000000000
 PAIRED_MANIFEST_SHA256 = "baf01afcbb395d6918089ddc7e409375f6c027b50c181975ab3a1672d99540f5"
 
 
 class Profile(Enum):
     FOUR = ("four", 4, 14400)
+    THREE = ("three", 3, 14400)
     EXPANSION = ("expand", 20, 14100)
     PAIRED = ("paired", 20, 14100)
     PAIRED_REMOTE = ("paired-remote", 20, 14100)
@@ -27,7 +32,7 @@ class Profile(Enum):
     @property
     def staged(self):
         """Profiles whose SRA archives are staged by the owner and sent to the host."""
-        return self is not Profile.FOUR
+        return self not in (Profile.FOUR, Profile.THREE)
 
     @property
     def remote(self):
