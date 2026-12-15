@@ -267,6 +267,15 @@ def main(profile):
     if shutil.disk_usage(".").free <= 120 * 10**9:
         raise RuntimeError("Insufficient disk space")
     rows = profile.rows()
+    if profile.remote:
+        import sra_stage
+
+        # Probe S3 and fetch the first archive before the index build, so a transfer
+        # failure costs minutes of lease rather than the whole index time.
+        stage("canary")
+        sra_stage.canary(rows[0])
+        stage("prefetch")
+        sra_stage.acquire(rows[0])
     with ThreadPoolExecutor(max_workers=1) as pool:
         first = (
             pool.submit(prepare_archive, rows[0], profile.remote)
