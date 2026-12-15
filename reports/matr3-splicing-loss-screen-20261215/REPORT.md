@@ -80,10 +80,35 @@ ALS elevation:
 
 No reporter shows the predicted ALS-specific increase surviving direction and the small sample size.
 
+### Gate 5 — orthogonal test: MATR3 overexpression and the ALS mutant F115C (SRP132715, H4 neuroglioma)
+
+Added after the owner approved a follow-up (15 December 2026). SRP132715 overexpresses MATR3-YFP
+(wild-type and the ALS/distal-myopathy mutant F115C) in H4 neuroglioma cells, with YFP and
+untransfected controls, 3 replicates each (`f115c_results.tsv`). Two independent predictions:
+
+- **Direction (third, orthogonal confirmation).** For MATR3-repressed exons, adding MATR3 should
+  *lower* inclusion — the opposite of knockdown. Wild-type MATR3-YFP overexpression reduced PSI vs
+  YFP control for every clean reporter with headroom: SETD5 −0.056, ZBTB38 −0.074, PLEKHA3 −0.041
+  (PIGX already at the ~0 floor), and the flagged C7orf44 −0.25. This confirms the panel's direction
+  a third way, complementing the three knockdown systems in Gate 2.
+- **F115C loss of function — not supported.** If F115C abolished MATR3's splicing-repression
+  activity, F115C overexpression should repress *less* than wild-type (F115C PSI > WT). It does not:
+  F115C − WT is −0.002 (SETD5), −0.003 (ZBTB38), +0.017 (PLEKHA3), +0.010 (PIGX) — no difference on
+  the clean reporters. The only hint of reduced repression is C7orf44 (+0.11), the flagged, variable
+  exon at n=2. On this cassette-exon readout the F115C mutant retains wild-type-like repressor
+  activity.
+
 ## Interpretation
 
 The panel is a validated reporter of MATR3 loss of function **in cell-line knockdown**: depletion
-reproducibly de-represses these cassette exons, replicated across HeLa, HepG2 and K562 (Gate 2).
+reproducibly de-represses these cassette exons, replicated across HeLa, HepG2 and K562 (Gate 2),
+and wild-type overexpression represses them further (Gate 5) — the direction is confirmed four ways.
+
+On the ALS mutation, the data give a falsifiable negative: **F115C does not behave as a splicing-
+repression loss-of-function** on this panel (Gate 5). This is consistent with F115C being a
+relatively mild MATR3 mutation whose pathogenicity is attributed more to protein interaction,
+localization and aggregation than to a clean splicing defect; it does not test those other
+functions.
 
 It is **not** usable as a blind context flag in public data. The dominant axis of variation across
 SRA for these exons is neural versus non-neural tissue identity (Gate 3): these exons are part of
@@ -111,8 +136,10 @@ hypothesis that these exons report MATR3 loss of function in ALS brain.
 ## Next experiment
 
 1. Reframe the panel as a MATR3-activity reporter **within matched perturbation designs**, not as a
-   blind tissue flag: apply it to any additional MATR3-knockdown or MATR3-mutant RNA-seq (e.g.
-   SRP132715 MATR3-F115C overexpression, already in srav3h) with matched controls.
+   blind tissue flag. Done for SRP132715 (MATR3 overexpression / F115C, Gate 5); extend to any
+   other MATR3-mutant RNA-seq with matched controls as it appears. A deeper F115C test would need a
+   panel member with more dynamic range above the ~0 PSI floor, or endogenous (not overexpression)
+   F115C-knock-in data.
 2. For ALS specifically, test MATR3-linked ALS/distal-myopathy tissue if any public RNA-seq exists,
    rather than c9orf72/sporadic cortex.
 3. Build a neural-identity covariate (a PTBP1-target or microexon index) so that any future tissue
