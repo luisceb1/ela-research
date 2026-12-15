@@ -81,8 +81,12 @@ def canary(url, size, rounds=3):
 RESTART_CODES = (22, 33)
 
 
-def download(url, p, md, size=None, alg="md5"):
-    """Fetch url to p, keeping partial bytes between attempts and verifying the digest."""
+def download(url, p, md, size=None, alg="md5", attempts=5, deadline_s=None):
+    """Fetch url to p, keeping partial bytes between attempts and verifying the digest.
+
+    `deadline_s` bounds the time spent on this file: no new attempt starts after it.
+    """
+    deadline = None if deadline_s is None else time.monotonic() + deadline_s
     dest = Path(p)
     tmp = Path(p + ".partial")
     if dest.is_file():
@@ -90,7 +94,7 @@ def download(url, p, md, size=None, alg="md5"):
             return
         dest.unlink()
     sources = sources_for(url)
-    for attempt in range(5):
+    for attempt in range(attempts):
         source = sources[attempt % len(sources)]
         have = tmp.stat().st_size if tmp.is_file() else 0
         if size and have > int(size):
@@ -135,9 +139,9 @@ def download(url, p, md, size=None, alg="md5"):
                 and exc.returncode in RESTART_CODES
             ):
                 tmp.unlink(missing_ok=True)
-            if attempt == 4:
+            if attempt == attempts - 1 or (deadline and time.monotonic() >= deadline):
                 raise
-            time.sleep(5 * 2**attempt)
+            time.sleep(min(5 * 2**attempt, 60))
 
 
 import sys
@@ -177,10 +181,16 @@ def mate_specs(r):
         yield name, "https://" + url, size, md
 
 
+# Run 49532808725: ENA dropped every attempt after 0.4-2.6 GB, so a 4.7 GB mate needs
+# more than five resumed attempts. The deadline keeps the lease cost bounded.
+MATE_ATTEMPTS = 15
+MATE_DEADLINE_S = 2700
+
+
 def prepare_pair(r):
     files = []
     for name, url, size, md in mate_specs(r):
-        download(url, name, md, size)
+        download(url, name, md, size, attempts=MATE_ATTEMPTS, deadline_s=MATE_DEADLINE_S)
         files.append(name)
     return files
 

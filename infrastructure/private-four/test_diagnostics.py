@@ -36,6 +36,10 @@ class Tests(unittest.TestCase):
             ],
         )
 
+    def test_two_digit_attempt_numbers_are_kept_three_are_not(self):
+        self.assertEqual(diagnostics.safe_lines("Download mate2.gz 15 ftp from 3017203712"), ["Download mate2.gz 15 ftp from 3017203712"])
+        self.assertEqual(diagnostics.safe_lines("Download mate2.gz 150 ftp from 1"), [])
+
     def test_smuggled_text_is_dropped(self):
         for line in (
             "STAGE index https://ftp.sra.ebi.ac.uk/SRR12165711",

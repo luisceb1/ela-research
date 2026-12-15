@@ -33,7 +33,7 @@ class Curl:
             raise subprocess.CalledProcessError(code, "curl")
 
 
-class DownloadTests(unittest.TestCase):
+class DownloadFixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -48,6 +48,8 @@ class DownloadTests(unittest.TestCase):
             worker.download("https://ftp.sra.ebi.ac.uk/vol1/fastq/x_1.fastq.gz", self.dest, MD5, SIZE, **kw)
         return curl
 
+
+class DownloadTests(DownloadFixture):
     def test_resumes_after_dropped_transfer_without_refetching(self):
         cut = SIZE * 84 // 100
         curl = self.fetch([(DATA[:cut], 18), (DATA[cut:], 0)])
@@ -114,6 +116,55 @@ class DownloadTests(unittest.TestCase):
             worker.download("https://example.invalid/x", self.dest, MD5, SIZE)
         self.assertEqual({c["source"].split(":")[0] for c in curl.calls}, {"https"})
 
+
+
+class AttemptBudgetTests(DownloadFixture):
+    """More attempts, a per-file deadline and a capped backoff."""
+
+    def test_default_is_still_five_attempts(self):
+        curl = Curl([(b"", 7)] * 5)
+        with patch.object(worker, "run", curl), self.assertRaises(subprocess.CalledProcessError):
+            worker.download("https://ftp.sra.ebi.ac.uk/vol1/fastq/x_1.fastq.gz", self.dest, MD5, SIZE)
+        self.assertEqual(len(curl.calls), 5)
+
+    def test_many_dropped_transfers_complete_when_progress_accumulates(self):
+        step = SIZE // 13
+        steps = [(DATA[i * step:(i + 1) * step], 18) for i in range(12)] + [(DATA[12 * step:], 0)]
+        curl = Curl(steps)
+        with patch.object(worker, "run", curl):
+            worker.download("https://ftp.sra.ebi.ac.uk/vol1/fastq/x_1.fastq.gz", self.dest, MD5, SIZE, attempts=15)
+        self.assertEqual(Path(self.dest).read_bytes(), DATA)
+        self.assertEqual(len(curl.calls), 13)
+        self.assertTrue(all(c["resume"] for c in curl.calls[1:]))
+
+    def test_backoff_is_capped_at_sixty_seconds(self):
+        curl = Curl([(b"", 7)] * 9)
+        with patch.object(worker, "run", curl), patch.object(worker.time, "sleep") as sleep, self.assertRaises(
+            subprocess.CalledProcessError
+        ):
+            worker.download("https://ftp.sra.ebi.ac.uk/vol1/fastq/x_1.fastq.gz", self.dest, MD5, SIZE, attempts=9)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [5, 10, 20, 40, 60, 60, 60, 60])
+
+    def test_deadline_stops_new_attempts(self):
+        clock = iter([0, 10, 5000, 5001, 5002, 5003])
+        curl = Curl([(b"", 7)] * 15)
+        with patch.object(worker, "run", curl), patch.object(worker.time, "monotonic", lambda: next(clock)), self.assertRaises(
+            subprocess.CalledProcessError
+        ):
+            worker.download("https://ftp.sra.ebi.ac.uk/vol1/fastq/x_1.fastq.gz", self.dest, MD5, SIZE, attempts=15, deadline_s=2700)
+        self.assertEqual(len(curl.calls), 2)
+
+    def test_mates_use_the_larger_budget(self):
+        row = {
+            "run_accession": "SRR12165711",
+            "fastq_ftp": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR121/011/SRR12165711/SRR12165711_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR121/011/SRR12165711/SRR12165711_2.fastq.gz",
+            "fastq_bytes": "10;10",
+            "fastq_md5": "a" * 32 + ";" + "b" * 32,
+        }
+        with patch.object(worker, "download") as fake:
+            self.assertEqual(worker.prepare_pair(row), ["mate1.gz", "mate2.gz"])
+        for call in fake.call_args_list:
+            self.assertEqual(call.kwargs, {"attempts": 15, "deadline_s": 2700})
 
 
 class CanaryTests(unittest.TestCase):

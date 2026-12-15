@@ -10,7 +10,7 @@ SAFE = re.compile(
     r"STAGE [a-z]{1,12}( [0-9]{1,3}/[0-9]{1,3})?"
     r"|CANARY (https|ftp) range [0-9]{1,12}"
     r"|FAILURE [A-Za-z]{1,40}( rc=-?[0-9]{1,3})?"
-    r"|Download mate[12]\.gz [1-5] (https|ftp) from [0-9]{1,12}"
+    r"|Download mate[12]\.gz [0-9]{1,2} (https|ftp) from [0-9]{1,12}"
     r"|CONTROLLER [A-Za-z]{1,40}"
 )
 
