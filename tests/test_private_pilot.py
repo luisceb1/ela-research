@@ -20,6 +20,7 @@ class PrivatePilotTests(unittest.TestCase):
             ["test_sra.py"],
             ["test_profiles.py"],
             ["test_worker_download.py"],
+            ["test_worker_chunked.py"],
             ["test_diagnostics.py"],
             ["-O", "test_profiles.py"],
         ):
