@@ -3,13 +3,23 @@
 **15 December 2026 · Draft. Exploratory; one candidate library cannot generalise.** No server provisioned, no spend authorised, no reads downloaded. Supersedes nothing; it is a candidate reason to reopen the paused A1/C1 pilot only if the decision test below is accepted.
 
 ## Question
-Do independent alignments of public reads from SRR12167460 (ALS, `STMN2_1` VF = 0) support both AARS1 junctions, and does the procedure recover the signal in SRR12165711 (ALS, positive control) and give none in SRR12165782 (control, negative control)? Roles were taken from the private table and the GEO/ENA labels; no per-sample counts are reproduced here; confirm GSM clinical groups in GEO before launch.
+Do independent alignments of public reads from SRR12167460 (ALS, `STMN2_1` VF = 0) support both AARS1 junctions, and does the procedure recover the signal in SRR12165711 (ALS, positive control) and give none in SRR12165782 (control, negative control)? Roles were taken from the private table and the GEO/ENA labels; no per-sample counts are reproduced here. GEO groups were confirmed on 15 December 2026 (see Data).
 
 ## Decision test (why spend anything)
 STATE says the real-read pilot is paused absent a decision-changing question. This is one: whether the 15 single-junction low-VF ALS signals can be treated as real (**read level evidence needed**) or discarded. Only continue if the owner accepts that one library is informative for method recovery and not for prevalence.
 
 ## Data
 PRJNA644618, paired-end HiSeq 2500, post mortem (not i3N). SRR12167460 (GSM4659374, 35.4 M reads, 6.55 GB), SRR12165711 (GSM4659163, 49.7 M, 9.42 GB), SRR12165782 (GSM4659234, 48.2 M, 9.30 GB); 25.3 GB; ENA lists the MD5s, which have **not** yet been checked against a download (nothing has been downloaded). Order: positive, negative, candidate.
+
+**GEO confirmation (15 December 2026, public GEO records).** All three are Spinal Cord Lumbar, project Target ALS PM core, series GSE137810 and GSE153960, library preparation "Manual KAPA Total", each from a different subject:
+
+| Run | GSM | GEO group |
+|---|---|---|
+| SRR12167460 | GSM4659374 | ALS Spectrum MND |
+| SRR12165711 | GSM4659163 | ALS Spectrum MND |
+| SRR12165782 | GSM4659234 | Non-Neurological Control |
+
+This confirms ALS/control membership and shared preparation only. The positive/negative control roles still rest on the private junction table; they are not a GEO label. Three libraries from three donors cannot estimate prevalence.
 
 ## Method
 Same STAR/junction counting as the paired-region plan (inclusive coordinates; unique reads, `SJ.out.tab`); also count with concordant, uniquely mapped pairs and ≥1 base each side to match the authors' filter. Do not edit thresholds after viewing candidate counts.
