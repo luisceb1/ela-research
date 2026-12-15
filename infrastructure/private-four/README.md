@@ -42,14 +42,16 @@ It does not establish equivalence on real reads or verify live provider cleanup.
 
 `workflow-drafts/private-paired.yml.disabled` runs `launch.py paired-remote`: the controller checks the private manifest against the pinned hash and the Hetzner host downloads and MD5-verifies the 20 SRA archives itself, because 54 GB does not fit on a hosted runner. This skips the local pre-staging check, so a bad archive would fail after provisioning (cost bounded by the four-hour lease). The file is not under `.github/workflows`, so nothing can run it. Before activating it with explicit approval: create the Environment `paired-batch1` (required reviewer, deployment branch `main` only), store `HETZNER_ELA_PILOT_TOKEN` and `ELA_PAIRED_MANIFEST` there, protect `main`, then `git mv` the file into `.github/workflows/private-paired.yml`. Tests simulate the controller and host with mocks only.
 
-### Three-library pilot (profile `three`, not launched)
+### Three-library pilot (profile `three`, workflow enabled, not yet run)
 
 `Profile.THREE` replays three ENA paired libraries from PRJNA644618 in this fixed order: positive control SRR12165711, negative control SRR12165782, candidate SRR12167460. The manifest (`three-manifest.txt`, public ENA metadata fetched on 15 December 2026) is pinned by SHA-256 (`THREE_MANIFEST_SHA256`); a changed accession, order, size, count or MD5 fails before any server exists. FASTQ files up to 6 GB are allowed for this profile only (the four-library cap is 4 GB). It reuses the four-library worker: same STAR binary, reference and junction flags, sealed output only. Preparation in `launch.py three` reads the manifest from the `PRIVATE_MANIFEST` environment variable, which the draft workflow takes from the secret `ELA_THREE_MANIFEST`.
 
-**There is deliberately no active workflow.** `workflow-drafts/private-three.yml.disabled` is inert. To launch (owner only, after explicitly approving the spend):
+**Spend bound.** The workflow is `.github/workflows/private-three.yml`. It runs only from `main`, only for the repository owner, only on the first attempt, and only if `confirm` is `RUN-THREE`. The controller refuses to create anything if the gross hourly CCX43 price in nbg1 is above EUR 0.56 (`cloud.check_price`), and the lease/worker limit is 4 hours: at most EUR 2.24 plus IPv4, below the EUR 5 ceiling approved for this pilot. This is a code check and a lease, not a provider billing cap; the Hetzner console is the final check. Reference: EUR 0.4423/h net, not verified here.
+
+To launch (owner only):
 1. Create the repository secret `ELA_THREE_MANIFEST` with the exact contents of `three-manifest.txt` (the tests check it against the pin). `HETZNER_ELA_PILOT_TOKEN` must already exist and belong to the ELA Research project only.
 2. Generate an X25519 key pair; keep the private key offline. The public key (64 hex characters) is entered at dispatch.
-3. `git mv infrastructure/private-four/workflow-drafts/private-three.yml.disabled .github/workflows/private-three.yml`, merge to `main` through a reviewed PR, then Actions > "Private three-library pilot" > Run workflow on `main` with `confirm` = `RUN-THREE`.
+3. Actions > "Private three-library pilot" > Run workflow on `main` with `confirm` = `RUN-THREE`.
 4. Download the `sealed-three` artifact (kept 7 days) and open it with `package.unseal` and the private key. **Check the positive and negative libraries first** (recovery gate in the plan) before looking at the candidate.
 5. Confirm in the Hetzner console that no server, primary IP or SSH key from the run remains. The workflow's cleanup job checks by label but is not a billing cap.
 
