@@ -16,3 +16,8 @@ PubMed (15 December 2026) shows no archive-wide screen of PTBP1- or MATR3-regula
 
 ## Hashes
 Computed over the two frozen tables (see SHA256SUMS). Editing either table changes its hash and breaks this record, which is the point.
+
+## MATR3 events frozen at hg19 (15 December 2026)
+`events_matr3_hg19.tsv` holds the 10 MATR3-repressed cassette exons extracted from Coelho 2015 Supplementary Table S3 (file embj0034-0653-sd4.xlsx, obtained via Europe PMC on www.ebi.ac.uk). Deterministic selection rule: event class "Cassette Exon"; single-interval hg19 inclusion and skip junctions present; mean HJAY inclusion in MATR3-knockdown (G5-7/M3) greater than in control (G1-3/C2), i.e. MATR3-repressed; ranked by inclusion increase on knockdown; top 10 (of 248 qualifying). Effect sizes (ctrl %, KD %, delta) are copied from the table.
+
+hg38 coordinates are `PENDING`: UCSC liftOver needs the hg19ToHg38 chain from hgdownload.soe.ucsc.edu (host approved 15 December 2026), but the download/convert step was blocked by the session's auto-mode classifier. Until the hg38 junctions are filled and this file's hash recomputed, no Snaptron/recount3 query runs. PTBP1 and the PTBP1/MATR3-overlap and exonized-TE events (Attig 2018) are not yet extracted and remain pending.
