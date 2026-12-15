@@ -1,5 +1,9 @@
 # Current backlog — 15 December 2026
 
+## MATR3 screen follow-ups — 15 December 2026
+
+[Screen executed and reported](../reports/matr3-splicing-loss-screen-20261215/REPORT.md): positive control passes, blind discovery is confounded by neural identity, ALS-vs-healthy is null. Follow-ups, none urgent: (1) apply the four-reporter panel to other matched MATR3-perturbation designs already in srav3h (SRP132715 MATR3-F115C overexpression) as additional positive/negative controls; (2) build a neural-identity covariate (PTBP1-target / microexon index) to regress out neuronal splicing before any future tissue screen; (3) seek MATR3-linked ALS/distal-myopathy RNA-seq rather than c9orf72/sporadic cortex for a MATR3-specific ALS test. The **PTBP1 arm** remains blocked on inaccessible event supplements (Ling 2016, Attig 2018 S1–S4) — unchanged by this result.
+
 ## Script organisation follow-ups — 15 December 2026
 
 Optional, none blocks research. (1) Review the family assignments, especially `verify_stmn2_control_audit.py` and `audit_gse121569_design.py`. (2) The seven `recover_ctrl_r2*` variants share 29–51% of their code; consolidate only with human approval because their reports cite exact hashes. (3) Moving scripts into subfolders needs a rewrite of paths in reports, runbooks, workflows and imports; not planned.

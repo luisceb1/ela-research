@@ -29,3 +29,14 @@ The PTBP1-repressed cryptic/cassette exon coordinates could not be frozen from o
 - **Coelho 2015** supplies MATR3 events only; no standalone PTB(P1) splicing table.
 
 To freeze PTBP1, the owner can supply one of: Ling 2016 `NIHMS813368-supplement-1.xlsx`, or Attig 2018 Tables S1–S4, or allow a host that serves them. Alternatively the screen can run with the frozen MATR3 panel alone — MATR3 is the cleaner target (no physiological-downregulation confound), so a MATR3-only first pass is scientifically reasonable.
+
+## Screen executed — MATR3 arm (15 December 2026)
+The MATR3-only screen was run (owner-approved) on public Snaptron/recount3 data; see
+[report](../../../reports/matr3-splicing-loss-screen-20261215/REPORT.md) and `screen/`
+(scripts, frozen junction triplets, per-gate result tables, `DATA_PROVENANCE.txt`,
+`screen/SHA256SUMS`). Outcome: the four-reporter panel (SETD5, ZBTB38, PLEKHA3, PIGX) passes the
+MATR3-knockdown positive-control gate with replication across three independent systems, but the
+blind discovery sweep is confounded by neural-tissue identity and the ALS-vs-healthy contrast is
+null. ST7/KIAA1712 were dropped at the specificity gate (constitutive in normal tissue), DDAH1 for
+a mis-formed triplet, NEDD9/PNPLA8 at junction resolution. The panel is a validated knockdown
+reporter, not a blind context flag.
