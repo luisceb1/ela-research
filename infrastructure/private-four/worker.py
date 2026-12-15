@@ -26,6 +26,79 @@ def stage(name):
     print("STAGE", name, flush=True)
 
 
+# Frozen hg38 target junctions, in STAR SJ.out.tab intron coordinates (column 2 is the
+# first intronic base, column 3 the last). STMN2 cryptic polyadenylation junction and
+# the full-length canonical junction; UNC13A cryptic-exon flanking junctions lifted from
+# the hg19 cryptic exon chr19:17753223-17753350 (Brown et al., Acta Neuropathol 2023,
+# doi:10.1007/s00401-023-02655-0). These coordinates are pinned and version-controlled in
+# research/plans/three-pilot-expansion/junctions.json (see FREEZE_junctions.md); the copy
+# here keeps the worker self-contained on the host. Validated against run 49572433497:
+# STMN2 cryptic uniq 79/0/0, UNC13A canonical uniq 13/23/9, UNC13A cryptic uniq 0/0/0.
+TARGET_JUNCTIONS = {
+    "STMN2": {
+        "cryptic": ("chr8", 79611215, 79616821),
+        "canonical": ("chr8", 79611215, 79636801),
+    },
+    "UNC13A": {
+        "cryptic_up": ("chr19", 17641557, 17642413),
+        "cryptic_down": ("chr19", 17642542, 17642844),
+        "canonical": ("chr19", 17641557, 17642844),
+    },
+}
+
+
+def count_targets(sj_path="align.SJ.out.tab", targets=TARGET_JUNCTIONS):
+    """Count the frozen target junctions in a STAR SJ.out.tab (uncompressed).
+
+    Matches on (chrom, intron start, intron end) exactly. Returns, per gene, each named
+    junction's uniquely- and multi-mapped read counts plus STAR's strand/motif/annotation
+    flags, and a `cryptic_uniq` convenience field: the cryptic junction's uniquely-mapped
+    count for STMN2, and for UNC13A the smaller of the two cryptic-exon flank counts (an
+    inclusion event needs both the upstream and downstream splice to be observed).
+    """
+    want = {}
+    for gene, junctions in targets.items():
+        for name, key in junctions.items():
+            want[key] = (gene, name)
+    hits = {}
+    with open(sj_path) as handle:
+        for line in handle:
+            field = line.rstrip("\n").split("\t")
+            if len(field) < 9:
+                continue
+            try:
+                key = (field[0], int(field[1]), int(field[2]))
+            except ValueError:
+                continue
+            tag = want.get(key)
+            if tag is not None:
+                hits[tag] = {
+                    "strand": int(field[3]),
+                    "motif": int(field[4]),
+                    "annotated": int(field[5]),
+                    "uniq": int(field[6]),
+                    "multi": int(field[7]),
+                    "overhang": int(field[8]),
+                }
+    out = {}
+    for gene, junctions in targets.items():
+        counts = {}
+        for name in junctions:
+            counts[name] = hits.get(
+                (gene, name),
+                {"strand": None, "motif": None, "annotated": None,
+                 "uniq": 0, "multi": 0, "overhang": 0},
+            )
+        if "cryptic" in counts:
+            counts["cryptic_uniq"] = counts["cryptic"]["uniq"]
+        elif "cryptic_up" in counts and "cryptic_down" in counts:
+            counts["cryptic_uniq"] = min(
+                counts["cryptic_up"]["uniq"], counts["cryptic_down"]["uniq"]
+            )
+        out[gene] = counts
+    return out
+
+
 def sources_for(url):
     sources = [url]
     if url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/"):
@@ -374,7 +447,7 @@ def align(rows, pool, first, remote=False):
         )
         if n != int(float(r["read_count"])):
             raise ValueError("input count mismatch")
-        data = {}
+        data = count_targets("align.SJ.out.tab")
         tmp = Path(k + ".part")
         tmp.mkdir()
         with (
