@@ -53,13 +53,14 @@ This section narrows, for one workflow, the general ban on assuming costs. It au
 
 **Key handling (owner decision, 15 December 2026).** The owner generates every X25519 key pair and keeps the private key. The agent receives only public keys (64 hex characters), one per launch; to allow the retries above, the owner supplies up to two in advance. A public key is used for one launch only. The owner may paste a private key in chat only to let the agent read that one launch's sealed log; that key is then spent and is never reused. The agent never generates, stores or commits private keys, uses a pasted key only to list the package and read the worker log, and deletes any decrypted copy from its scratchpad after reading. With no unused public key from the owner, the agent launches nothing.
 
-## Spending authorisation — powered cohort expansion (proposed amendment, owner decision pending)
+## Spending authorisation — powered cohort expansion (owner decision, 15 December 2026)
 
-This is a draft amendment prepared by the agent at the owner's request ("Opción B"). Like the
-section above, **it authorises nothing and takes effect only when the owner merges it** — and the
-owner should set the final figures (envelope, cohort size, maximum runs) in this text before
-merging. Until then the three-library envelope (EUR 5.00) and its EUR 2.34 launch rule remain the
-only spend authority, and nothing larger launches.
+Like the section above, this narrows the general ban on assuming costs for one workflow and
+authorises nothing else. The owner merged it on 15 December 2026, so it is in effect and it
+replaces the three-library EUR 5.00 ceiling as the governing envelope for this expansion. (This
+section was finalised from the merged draft by a follow-up owner-merged PR that only removed the
+draft wording and corrected the spend arithmetic below; it did not change the envelope, scope or
+any rule.)
 
 **Purpose.** Replace the single-replay three-library gate with a powered contrast now that the
 recovery gate has passed on real reads (run 49572433497; see
@@ -67,12 +68,14 @@ recovery gate has passed on real reads (run 49572433497; see
 UNC13A) cryptic-positive fraction in ALS-spectrum versus non-neurological-control postmortem lumbar
 spinal cord, per the pre-registration `research/plans/2026-12-15-three-pilot-expansion.md`.
 
-**Envelope (owner to confirm).** Proposed **EUR 15.00 cumulative** for the whole expansion,
-replacing the EUR 5.00 ceiling (the EUR 3.27 already spent on the four prior runs counts against it;
-remaining would be EUR 11.73). Arithmetic: a powered contrast of about 20 ALS + 20 controls + the
-two validated anchors (~42 libraries) at the measured throughput of roughly 10–12 libraries per
-4-hour lease needs about 4 runs; at the EUR 0.56/h gross cap that is ~EUR 9–10, and EUR 15 leaves
-margin for retries. If the owner wants a different cohort size, change this figure accordingly.
+**Envelope.** **EUR 15.00 cumulative** for the whole expansion, replacing the EUR 5.00 ceiling. The
+spend already incurred under that ceiling counts against it: the five pilot runs recorded in
+`research/SPEND_LEDGER.md` (four failed transport runs plus the one successful `three-sra` run)
+total **EUR 2.32**, so the remaining envelope is **≈ EUR 12.68** (the earlier four-library pilots of
+13–14 December ran under separate approvals and are not counted). Arithmetic for the plan: a powered
+contrast of about 20 ALS + 20 controls + the two validated anchors (~42 libraries) at the measured
+throughput of roughly 10–12 libraries per 4-hour lease needs about 4 runs; at the EUR 0.56/h gross
+cap that is ~EUR 9–10, and EUR 15 leaves margin for retries.
 
 **Scope.** The same proven transport path and host as `three-sra`: profile reusing
 `.github/workflows/private-three.yml` mechanics (single CCX43 in nbg1; anonymous reads from the
