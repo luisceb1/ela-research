@@ -17,6 +17,11 @@ LOCATION = "nbg1"
 SERVER_TYPE = "ccx43"
 LEASE_SECONDS = 5 * 3600
 NAME = re.compile(r"ela-four-[0-9]+-[0-9]+\Z")
+# Run 49544649742 left its server up for 47 minutes because one HTTP 504 stopped both
+# the controller's cleanup and the verification job. Cleanup now retries.
+TRANSIENT_HTTP = (429, 500, 502, 503, 504)
+REQUEST_RETRIES = 5
+CLEANUP_BUDGET_S = 900
 
 
 class Cloud:
@@ -25,23 +30,36 @@ class Cloud:
             raise ValueError("HCLOUD_TOKEN is missing")
         self.token = token
 
-    def request(self, method, path, payload=None, missing_ok=False):
-        request = urllib.request.Request(
-            API + path,
-            data=None if payload is None else json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {self.token}",
-                     "Content-Type": "application/json"},
-            method=method,
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                body = response.read()
-                return json.loads(body) if body else {}
-        except urllib.error.HTTPError as error:
-            if missing_ok and error.code == 404:
-                return None
-            # API responses may contain secrets; log status only.
-            raise RuntimeError(f"Hetzner {method} {path.split('?')[0]}: HTTP {error.code}") from None
+    def request(self, method, path, payload=None, missing_ok=False, retries=None):
+        """Call the API. GET and DELETE are retried on transient errors (429, 5xx,
+        network); POST is not, so a retry can never create a second resource."""
+        if retries is None:
+            retries = REQUEST_RETRIES if method in ("GET", "DELETE") else 0
+        for attempt in range(retries + 1):
+            request = urllib.request.Request(
+                API + path,
+                data=None if payload is None else json.dumps(payload).encode(),
+                headers={"Authorization": f"Bearer {self.token}",
+                         "Content-Type": "application/json"},
+                method=method,
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    body = response.read()
+                    return json.loads(body) if body else {}
+            except urllib.error.HTTPError as error:
+                if missing_ok and error.code == 404:
+                    return None
+                # API responses may contain secrets; log status only.
+                failure = RuntimeError(f"Hetzner {method} {path.split('?')[0]}: HTTP {error.code}")
+                if error.code not in TRANSIENT_HTTP:
+                    raise failure from None
+            except (urllib.error.URLError, OSError) as error:
+                failure = RuntimeError(f"Hetzner {method} {path.split('?')[0]}: {type(error).__name__}")
+            if attempt == retries:
+                raise failure from None
+            print("Hetzner retry", method, path.split("?")[0], attempt + 1, flush=True)
+            time.sleep(min(5 * 2**attempt, 60))
 
     def managed(self, kind):
         page = 1
@@ -75,8 +93,28 @@ def wait_until(predicate, seconds):
     raise TimeoutError("Resource did not reach expected state")
 
 
-def cleanup(cloud, name=None, now=None):
-    """Remove only resources with the exact pilot name and ownership labels."""
+def cleanup(cloud, name=None, now=None, budget=None):
+    """Remove only resources with the exact pilot name and ownership labels.
+
+    The whole pass is repeated on API or timeout errors for up to CLEANUP_BUDGET_S
+    seconds; after that the last error is raised, so a failure is never silent.
+    """
+    budget = CLEANUP_BUDGET_S if budget is None else budget
+    deadline = time.monotonic() + budget
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return _cleanup_once(cloud, name, now)
+        except (RuntimeError, TimeoutError, OSError) as error:
+            if time.monotonic() >= deadline:
+                print("Cleanup failed after", attempt, "passes:", type(error).__name__, flush=True)
+                raise
+            print("Cleanup pass", attempt, "failed:", type(error).__name__, "- retrying", flush=True)
+            time.sleep(30)
+
+
+def _cleanup_once(cloud, name=None, now=None):
     if name is None and now is None:
         now = int(time.time())
     for kind in ("servers", "primary_ips", "ssh_keys"):

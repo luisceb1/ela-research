@@ -142,6 +142,10 @@ def main():
     if sys.argv[1] == "cleanup":
         cloud.cleanup(api, name=name)
         return
+    if sys.argv[1] == "expire":
+        # Safety net for the scheduled sweep: any pilot resource past its lease label.
+        cloud.cleanup(api, name=None)
+        return
 
     if len(sys.argv) != 2 or os.environ["GITHUB_RUN_ATTEMPT"] != "1":
         raise ValueError("Manual first attempt only")
