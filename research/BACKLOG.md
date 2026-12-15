@@ -105,6 +105,19 @@ Existing requests already sent; no reminder/contact scheduled. Without qualifyin
 4. Commit question, estimator/unit, exclusions, controls, resources and stop rule before target analysis. The 20-group diagnostic is descriptive, not replication/significance; conditional ~200 canonical is not a hard gate. The earlier three-background rule applies only to its original question, not universally.
 5. Retain negatives/uncertainty/corrections and propagate changes to summaries. No more models/thresholds on closed donor datasets or simulations substituting for experimental evidence.
 
+## Blocked on external data — 15 December 2026
+
+Four issues track blockers that no further analysis of data already held can resolve. Their bodies were last reviewed on 3 November 2026 and the issues have no comments and no commit message since then mentions these datasets. Reopen work only with the stated new input; do not repeat the completed audits.
+
+| Issue | Blocker | Reopen only with |
+|---|---|---|
+| [#1](https://github.com/luisceb1/ela-research/issues/1) | Scale and parity of the GSE310723/GSE315972 uniqueCounts, and read-level QC. Matrix, GTF and mapping audits are complete. | A primary file or documentation that explains the count scale and supports read-level verification. |
+| [#2](https://github.com/luisceb1/ela-research/issues/2) | Direct junction support, coverage and event identity for STMN2/UNC13A in the Iso-Seq data. | Reads, alignments or junction counts with verifiable metadata. |
+| [#20](https://github.com/luisceb1/ela-research/issues/20) | Coverage, assignment and direct support for the global junction catalogue. The 821 keys without a match in limited references are not discoveries. | A new primary source resolving those points. |
+| [#14](https://github.com/luisceb1/ela-research/issues/14) | Two separate blockers: the design and dependencies of a GSE121569 refit, and a primary file resolving four UNC13A aliases and two STMN2 strand conflicts in SH-SY5Y. | The matching new input for each part. |
+
+#1, #2 and #20 concern the same GSE310723/GSE315972 data and the same missing input. The evidence is in [the GEO audit](../reports/geo-audit/REPORT.md), [isoform mapping](../reports/isoforms/REPORT.md) and [global junction geometry](../reports/global-junction-geometry/REPORT.md). These pointers add no analysis and no new conclusion. All four issue bodies point to STATE and BACKLOG for their operating state; this section provides it.
+
 ## Deferred / housekeeping
 
 AGRN, CAMK2B, synthetic MEA and UNC13A post-deficit v0.4 remain deferred; see [archived backlog](history/BACKLOG-before-condensation-20261116-main-4dad800.md). Keep current pages concise; archive superseded versions. Correct current-document spacing only after checking numbers/identifiers. Do not rewrite sealed references, raw metadata, hash manifests or historical reports. Retention undecided. No outreach/spend/personal-data/laboratory/clinical/external distribution without specific authorization.
