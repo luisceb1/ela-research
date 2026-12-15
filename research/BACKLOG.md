@@ -2,7 +2,7 @@
 
 ## Pilot expansion — awaiting owner go/no-go — 15 December 2026
 
-[Pre-registration drafted](plans/2026-12-15-three-pilot-expansion.md); frozen junctions + tested counter ready in `plans/three-pilot-expansion/`. Decision needed: **Option A** (one run, ~8–10 lumbar-cord libraries, fits the EUR 2.68 envelope, underpowered first fraction) or **Option B** (powered cohort / `paired` cervical-lumbar, needs a raised EUR 5 ceiling). No launch, manifest or workflow change until the owner picks one. STMN2 is the primary marker; UNC13A is secondary (rarer, needs depth).
+[Pre-registration drafted](plans/2026-12-15-three-pilot-expansion.md); frozen junctions + tested counter ready in `plans/three-pilot-expansion/`. Owner chose **Option B** (powered cohort). Spending amendment drafted as PR [#170](https://github.com/luisceb1/ela-research/pull/170): envelope EUR 5 → EUR 15 (owner to confirm the figure), reusing the `three-sra` path with an owner-pinned expanded NYGC lumbar-cord manifest + the two anchors. **Authorises nothing until the owner merges it**; after merge the owner still creates the manifest secret and supplies X25519 public keys per run before any launch. STMN2 is the primary marker; UNC13A is secondary (rarer, needs depth).
 
 ## MATR3 screen follow-ups — 15 December 2026
 
