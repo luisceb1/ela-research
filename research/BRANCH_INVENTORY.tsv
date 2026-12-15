@@ -138,7 +138,7 @@ research	research/evidence-lineage-gate-20261211	2026-12-12	89000b7	PR merged (s
 research	research/gse287256-feasibility-20261212	2026-12-12	f40261a	PR merged (squash)	not in main	#133
 web	web/public-findings-catalog	2026-11-26	c65fa81	PR merged (squash)	not in main	#90
 refactor	refactor/retention-experiment	2026-12-14	d3da83b	PR open	not in main	#137
-claude	claude/stoic-newton-sfdx63	2026-12-15	faf97c9	no PR	not in main	
+claude	claude/stoic-newton-sfdx63	2026-12-15	faf97c9	PR open	not in main	#161
 codex	codex/unc13a-single-background-A-20261112	2026-11-12	faac2ea	no PR	not in main	
 fix	fix/staged-md5-49172608887	2026-12-14	e20ea70	no PR	not in main	
 main	main	2026-12-15	c429aae	no PR	tip in main	
