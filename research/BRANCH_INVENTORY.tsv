@@ -1,0 +1,166 @@
+prefix	branch	last_commit	sha	pr_status	git_ancestry	prs
+codex	codex/unc13a-remaining-20261116	2026-11-16	92a1fd7	PR closed, not merged	not in main	#83
+codex	codex/synaptosome-source-gate-20261208	2026-12-08	1cb5db9	PR closed, not merged	not in main	#115
+codex	codex/fus-neuron-type-source-20261209	2026-12-09	4bf49ad	PR closed, not merged	not in main	#119
+codex	codex/pal-mn-fus-rest-source-20261209	2026-12-09	8c0faf8	PR closed, not merged	not in main	#118
+feature	feature/ela-agent-lab-mvp-20261110	2026-11-10	2f560f5	PR closed, not merged	not in main	#51
+research	research/accepted-keuss-timeline-20261029	2026-10-29	d289e38	PR closed, not merged	not in main	#8
+research	research/camk2b-aggregate-reproduction-20261029	2026-10-29	b40105d	PR closed, not merged	not in main	#13
+research	research/chan-rescue-timing-20261029	2026-10-29	1f180a8	PR closed, not merged	not in main	#12
+research	research/descriptive-sensitivity-20261029	2026-10-29	7245844	PR closed, not merged	not in main	#5
+research	research/event-reference-and-count-scale-20261029	2026-10-29	6ea5ae6	PR closed, not merged	not in main	#6
+research	research/functional-evidence-20261029	2026-10-29	64b8e1c	PR closed, not merged	not in main	#7
+research	research/gencode-junction-annotation-20261029	2026-10-29	963b176	PR closed, not merged	not in main	#25
+research	research/image-metadata-qc-20261029	2026-10-29	e33e8d7	PR closed, not merged	not in main	#10
+research	research/junction-filter-reconciliation-20261029	2026-10-29	fc2c2d2	PR closed, not merged	not in main	#24
+research	research/mea-software-audit-20261029	2026-10-29	e3ca351	PR closed, not merged	not in main	#22
+research	research/prior-chat-reconciliation-20261029	2026-10-29	e813b9a	PR closed, not merged	not in main	#11
+research	research/reversal-design-20261029	2026-10-29	9377a51	PR closed, not merged	not in main	#9
+research	research/stmn2-unc13a-20261029	2026-10-29	fb8a885	PR closed, not merged	not in main	#4
+research	research/2026-11-04-discovery-transfer	2026-11-04	b55f831	PR closed, not merged	not in main	#50
+claude	claude/youthful-hypatia-v0ehce	2026-11-11	1fb8491	PR merged (squash)	not in main	#58;#56;#55;#54;#52
+claude	claude/affectionate-cray-krobvh	2026-11-12	d09faa8	PR merged (squash)	not in main	#66;#65
+claude	claude/affectionate-cray-krobvh-availability	2026-11-12	2a22525	PR merged (squash)	not in main	#67
+claude	claude/current-findings	2026-11-12	9de005f	PR merged (squash)	not in main	#74
+claude	claude/gtex-negative-control	2026-11-12	90ff9a8	PR merged (squash)	not in main	#71
+claude	claude/loose-ends	2026-11-12	aaece66	PR merged (squash)	not in main	#73
+claude	claude/nonals-spinal-source	2026-11-12	cf48be4	PR merged (squash)	not in main	#72
+claude	claude/questionA-detection	2026-11-12	72036e3	PR merged (squash)	not in main	#69
+claude	claude/recount3-collections	2026-11-12	3195373	PR merged (squash)	not in main	#70
+claude	claude/recount3-index-first	2026-11-12	d4a3a93	PR merged (squash)	not in main	#68
+claude	claude/fervent-franklin-hktsnp	2026-12-14	8add97b	PR merged (squash)	not in main	#139
+claude	claude/intelligent-brahmagupta-iaq9hs	2026-12-14	549d41d	PR merged (squash)	tip in main	#138
+claude	claude/nygc-unc13a-common	2026-12-14	7dbaa94	PR merged (squash)	tip in main	#142
+claude	claude/project-thread-0ozaz2	2026-12-14	1dc801d	PR merged (squash)	tip in main	#141
+claude	claude/script-freeze-index-179726591224256	2026-12-14	fc0d105	PR merged (squash)	not in main	#140
+claude	claude/stmn2-papa-fetch-common	2026-12-14	1b1fac1	PR merged (squash)	tip in main	#143
+claude	claude/archive-spent-workflows	2026-12-15	9087010	PR merged (squash)	not in main	#149
+claude	claude/archive-zeng-gate	2026-12-15	3823412	PR merged (squash)	not in main	#155
+claude	claude/backlog-external-blockers	2026-12-15	3fbedab	PR merged (squash)	not in main	#152
+claude	claude/catalog-regen-179733157026740	2026-12-15	4e4eceb	PR merged (squash)	not in main	#156
+claude	claude/clever-darwin-7zdmld	2026-12-15	b784fe5	PR merged (squash)	not in main	#147;#146;#145;#144
+claude	claude/consolidate-emtab-remote	2026-12-15	111c44d	PR merged (squash)	not in main	#150
+claude	claude/ela-common-179732917923433	2026-12-15	6953000	PR merged (squash)	not in main	#151
+claude	claude/key-handling-rule	2026-12-15	4881f81	PR merged (squash)	not in main	#160
+claude	claude/pilot-diagnostics-canary	2026-12-15	e338b37	PR merged (squash)	not in main	#158
+claude	claude/script-families-179733078716320	2026-12-15	99c570b	PR merged (squash)	not in main	#153
+claude	claude/spend-authorisation	2026-12-15	f33c798	PR merged (squash)	not in main	#159
+claude	claude/state-backlog-code-179733116012904	2026-12-15	e72a904	PR merged (squash)	not in main	#154
+claude	claude/test-import-conventions-1797328494197	2026-12-15	29a924c	PR merged (squash)	not in main	#148
+claude	claude/worker-resumable-download	2026-12-15	47b1433	PR merged (squash)	not in main	#157
+codex	codex/english-research-entry-20261111	2026-11-11	8d65655	PR merged (squash)	not in main	#59
+codex	codex/k26-published-source-20261111	2026-11-11	e6633b6	PR merged (squash)	not in main	#60
+codex	codex/gse252892-execution-20261112	2026-11-12	66eb858	PR merged (squash)	not in main	#77
+codex	codex/independent-postdeficit-screen-20261112	2026-11-12	a816a20	PR merged (squash)	not in main	#63
+codex	codex/k26-close-wong-sent-20261112	2026-11-12	07d3d49	PR merged (squash)	not in main	#62
+codex	codex/k26-conditional-replay-20261111	2026-11-12	ca7cda9	PR merged (squash)	not in main	#61
+codex	codex/local-raw-feasibility-20261112	2026-11-12	cda5e3d	PR merged (squash)	not in main	#76
+codex	codex/recount3-metadata-plan-20261112	2026-11-12	fa6472b	PR merged (squash)	not in main	#64
+codex	codex/review-nov12-interpretation	2026-11-12	be51f82	PR merged (squash)	not in main	#75
+codex	codex/gse252892-range-transport-20261113	2026-11-14	d250343	PR merged (squash)	not in main	#78
+codex	codex/evidence-brief-20261115	2026-11-15	5c767c3	PR merged (squash)	not in main	#81
+codex	codex/gse299341-design-review-20261115	2026-11-15	73ffb3b	PR merged (squash)	not in main	#80
+codex	codex/tdp43-positive-control-20261114	2026-11-15	d54faa8	PR merged (squash)	not in main	#79
+codex	codex/state-condensation-20261116	2026-11-16	8b285d2	PR merged (squash)	not in main	#84
+codex	codex/stmn2-remaining-libraries-20261115	2026-11-16	297bec7	PR merged (squash)	not in main	#82
+codex	codex/stmn2-minimal-replay-20261117	2026-11-17	f50f669	PR merged (squash)	not in main	#85
+codex	codex/stmn2-wsl-replay-20261117	2026-11-18	e06d796	PR merged (squash)	not in main	#86
+codex	codex/fix-source-watch-tests	2026-11-21	a9ec7c3	PR merged (squash)	not in main	#87
+codex	codex/close-prjdb19918-pilot-20261126	2026-11-26	6721642	PR merged (squash)	not in main	#97
+codex	codex/close-stmn2-hetzner-pilot-20261126	2026-11-26	4cfcb0c	PR merged (squash)	not in main	#94
+codex	codex/gse304550-provenance-closure-20261126	2026-11-26	8af0f91	PR merged (squash)	not in main	#95
+codex	codex/integrated-evidence-audit-20261126	2026-11-26	49a56b7	PR merged (squash)	not in main	#99
+codex	codex/tanaka-metadata-intake-20261126	2026-11-26	ecd87b0	PR merged (squash)	not in main	#96
+codex	codex/unc13a-supplement-audit-20261126	2026-11-26	bc27073	PR merged (squash)	not in main	#100
+codex	codex/emtab15433-b2-recovery-20261206	2026-12-06	87371f9	PR merged (squash)	not in main	#107
+codex	codex/emtab15433-complete-20261206	2026-12-06	6be22c3	PR merged (squash)	not in main	#105
+codex	codex/emtab15433-followup-20261206	2026-12-06	c709415	PR merged (squash)	not in main	#104
+codex	codex/emtab15433-metadata-20261126	2026-12-06	b6e8871	PR merged (squash)	not in main	#98
+codex	codex/emtab15433-resume-20261206	2026-12-06	cdfb757	PR merged (squash)	not in main	#106
+codex	codex/emtab15433-d4-only-20261207	2026-12-07	18fb79b	PR merged (squash)	not in main	#111
+codex	codex/emtab15433-final-four-20261207	2026-12-07	876a568	PR merged (squash)	not in main	#108
+codex	codex/emtab15433-last-two-20261207	2026-12-07	93f0492	PR merged (squash)	not in main	#110
+codex	codex/emtab15433-staged-20261207	2026-12-07	fc0f665	PR merged (squash)	not in main	#109
+codex	codex/emtab15433-complete-audit-20261208	2026-12-08	d08c83a	PR merged (squash)	not in main	#112
+codex	codex/publish-emtab15433-20261208	2026-12-08	ee5e06b	PR merged (squash)	not in main	#113
+codex	codex/zeng-nmd-source-gate-20261208	2026-12-08	ac78bd7	PR merged (squash)	not in main	#114
+codex	codex/emtab15433-thinning-20261209	2026-12-09	808d1f8	PR merged (squash)	tip in main	#122
+codex	codex/evidence-triage-20261209	2026-12-09	eef4546	PR merged (squash)	tip in main	#121
+codex	codex/fus-p525l-rpkm-20261209	2026-12-09	9419d8d	PR merged (squash)	tip in main	#120
+codex	codex/public-findings-20261209	2026-12-09	97c4aca	PR merged (squash)	tip in main	#123
+codex	codex/rest-unc13a-source-gate-20261208	2026-12-09	95b213e	PR merged (squash)	tip in main	#117
+codex	codex/unc13a-circular-geometry-20261208	2026-12-09	05b4bb2	PR merged (squash)	not in main	#116
+codex	codex/advance-originality-review-20261210	2026-12-10	9aff2fb	PR merged (squash)	tip in main	#128
+codex	codex/depth-pipeline-integration-20261210	2026-12-10	1860dd3	PR merged (squash)	tip in main	#129
+codex	codex/sinha-nmd-design-20261210	2026-12-10	18b58e2	PR merged (squash)	tip in main	#124
+codex	codex/unc13a-history-study-20261210	2026-12-10	0099b7c	PR merged (squash)	tip in main	#125
+codex	codex/upf1-factorial-source-20261210	2026-12-10	0cbe4b9	PR merged (squash)	tip in main	#126
+docs	docs/reconcile-state-after-pr33-20261101	2026-11-01	22572ab	PR merged (squash)	not in main	#34
+docs	docs/2026-11-04-blocked-continuity	2026-11-04	9a69cb8	PR merged (squash)	not in main	#46
+docs	docs/proteomics-evidence-audit-20261126	2026-11-26	fde1b38	PR merged (squash)	not in main	#101
+docs	docs/proteomics-five-study-update-20261126	2026-11-26	baaf709	PR merged (squash)	not in main	#102
+docs	docs/pfkp-context-closure-20261127	2026-11-27	82e19dc	PR merged (squash)	not in main	#103
+fix	fix/2026-11-03-functional-csv-provenance	2026-11-03	3eb1990	PR merged (squash)	not in main	#43
+infra	infra/hetzner-cleanup-consistency	2026-11-26	6e7dee1	PR merged (squash)	not in main	#92
+infra	infra/hetzner-disposable-pilot	2026-11-26	dd0eee7	PR merged (squash)	not in main	#91
+infra	infra/hetzner-stmn2-single-library	2026-11-26	b10a1f5	PR merged (squash)	not in main	#93
+infra	infra/isolated-four-pilot	2026-12-13	b4c152d	PR merged (squash)	not in main	#134
+maintenance	maintenance/2026-11-03-consolidated-ci	2026-11-03	45c2a05	PR merged (squash)	not in main	#42
+maintenance	maintenance/2026-11-03-functional-input-validation	2026-11-03	a563e1f	PR merged (squash)	not in main	#41
+maintenance	maintenance/2026-11-03-state-and-ci	2026-11-03	c8f8a8d	PR merged (squash)	not in main	#40
+planning	planning/2026-11-03-priorities-and-parked-lines	2026-11-03	411a5cc	PR merged (squash)	not in main	#45
+refactor	refactor/private-pilot-profiles	2026-12-14	ade68a3	PR merged (squash)	tip in main	#135
+refactor	refactor/recovery-lineage	2026-12-14	bf8a93d	PR merged (squash)	tip in main	#136
+research	research/author-catalog-schema-20261029	2026-10-29	27f34d1	PR merged (squash)	not in main	#28
+research	research/consolidation-main-20261029	2026-10-29	f952729	PR merged (squash)	not in main	#27;#26
+research	research/geo-audit-20261029	2026-10-29	d445c63	PR merged (squash)	not in main	#3
+research	research/mapping-positive-controls-20261029	2026-10-29	057c437	PR merged (squash)	not in main	#23
+research	research/culture-source-qc-20261030	2026-10-30	4f75b7e	PR merged (squash)	not in main	#31
+research	research/issue14-aggregate-reproduction-20261029	2026-10-30	fa570f6	PR merged (squash)	not in main	#29
+research	research/stmn2-junction-contract-20261031	2026-10-31	5777180	PR merged (squash)	not in main	#32
+research	research/2026-10-30-independent-splicing-gate	2026-11-01	760b129	PR merged (squash)	not in main	#30
+research	research/2026-11-01-functional-source-access	2026-11-01	41d8f07	PR merged (squash)	not in main	#35
+research	research/stmn2-reference-gate-20261031	2026-11-01	637af5e	PR merged (squash)	not in main	#33
+research	research/2026-11-01-gse296714-design	2026-11-03	7958bb4	PR merged (squash)	not in main	#36
+research	research/2026-11-03-unc13a-functional-rescue	2026-11-03	53ab175	PR merged (squash)	not in main	#39
+research	research/issue37-bounded-source-gate-20261103	2026-11-03	cbe6633	PR merged (squash)	not in main	#38
+research	research/2026-11-04-elk1-fish-replay	2026-11-04	7aa7349	PR merged (squash)	not in main	#49
+research	research/2026-11-04-fratta-dox-replay	2026-11-04	ae5f3f1	PR merged (squash)	not in main	#48
+research	research/asadollahi-fig3s-feasibility-20261104	2026-11-04	68532ad	PR merged (squash)	not in main	#47
+research	research/stmn2-map-audit-20261111	2026-11-11	67714bf	PR merged (squash)	not in main	#57
+research	research/ikegami-subtype-conditioning-20261110	2026-11-12	dbc866d	PR merged (squash)	not in main	#53
+research	research/alessandrini-5f-20261122	2026-11-22	0c43b32	PR merged (squash)	not in main	#88
+research	research/gse304550-factorial-20261126	2026-11-26	e4f19fe	PR merged (squash)	not in main	#89
+research	research/scientific-integrity-pilot-20261210	2026-12-10	d22c41b	PR merged (squash)	tip in main	#127
+research	research/brown-factorial-decision-20261211	2026-12-11	389f855	PR merged (squash)	tip in main	#130
+research	research/detectability-originality-20261211	2026-12-11	36956c3	PR merged (squash)	tip in main	#131
+research	research/evidence-lineage-gate-20261211	2026-12-12	89000b7	PR merged (squash)	not in main	#132
+research	research/gse287256-feasibility-20261212	2026-12-12	f40261a	PR merged (squash)	not in main	#133
+web	web/public-findings-catalog	2026-11-26	c65fa81	PR merged (squash)	not in main	#90
+refactor	refactor/retention-experiment	2026-12-14	d3da83b	PR open	not in main	#137
+claude	claude/stoic-newton-sfdx63	2026-12-15	faf97c9	no PR	not in main	
+codex	codex/unc13a-single-background-A-20261112	2026-11-12	faac2ea	no PR	not in main	
+fix	fix/staged-md5-49172608887	2026-12-14	e20ea70	no PR	not in main	
+main	main	2026-12-15	c429aae	no PR	tip in main	
+pilot	pilot/archive-49152746536	2026-12-13	880bbd6	no PR	not in main	
+pilot	pilot/diagnostic-49125817121	2026-12-13	6c69c18	no PR	not in main	
+pilot	pilot/overlap-49158697457	2026-12-13	7c82d01	no PR	not in main	
+pilot	pilot/pair-only-49158431532	2026-12-13	91682c5	no PR	not in main	
+pilot	pilot/probe-49152892967	2026-12-13	795edde	no PR	not in main	
+pilot	pilot/resume-49152892967	2026-12-13	aaed09f	no PR	not in main	
+pilot	pilot/verified-49146639554	2026-12-13	e27d2aa	no PR	not in main	
+pilot	pilot/audit-49261604626	2026-12-14	7db31e3	no PR	not in main	
+pilot	pilot/cohort-49267159241	2026-12-14	bd918ef	no PR	not in main	
+pilot	pilot/expand-49285039616	2026-12-14	c036f1a	no PR	not in main	
+pilot	pilot/offline-restore-49261604626	2026-12-14	2a67a02	no PR	not in main	
+pilot	pilot/paired-1-49285636541	2026-12-14	c690ffa	no PR	not in main	
+pilot	pilot/paired-2-49316765631	2026-12-14	aab958a	no PR	not in main	
+pilot	pilot/paired-2-recover-49346212587	2026-12-14	6ff80b2	no PR	not in main	
+pilot	pilot/paired-2-stage-49352369925	2026-12-14	d83a8ed	no PR	not in main	
+pilot	pilot/paired-3-49353151311	2026-12-14	6692038	no PR	not in main	
+pilot	pilot/source-49253661351	2026-12-14	fa7fb9e	no PR	not in main	
+pilot	pilot/sra-49261358702	2026-12-14	ef61ad8	no PR	not in main	
+pilot	pilot/sra-convert-49261604626	2026-12-14	00be854	no PR	not in main	
+pilot	pilot/sra-pinned-49266416742	2026-12-14	38a1ea9	no PR	not in main	
+pilot	pilot/subjects-49284901855	2026-12-14	ab3008d	no PR	not in main	
+pilot	pilot/validated-49172608887	2026-12-14	2ae3644	no PR	not in main	
