@@ -28,6 +28,9 @@ class FreezeIndexTests(unittest.TestCase):
         (self.root / 'reports/r1/run.json').write_text('{"script_sha256": "%s"}' % sha(self.a))
         (self.root / 'tests/test_b.py').write_text('EXPECTED = "%s"\n' % sha(self.b))
 
+        (self.root / fi.FAMILIES_REL).write_text(
+            'script\tfamily\nscripts/a.py\tf1\nscripts/b.py\tf1\nscripts/c.py\tf2\n')
+
     def tearDown(self):
         self.tmp.cleanup()
 
@@ -65,6 +68,22 @@ class FreezeIndexTests(unittest.TestCase):
         self.assertEqual(fi.main(['--check'], root=self.root), 0)
         (self.root / 'scripts/d.py').write_text('x = 1\n')
         self.assertEqual(fi.main(['--check'], root=self.root), 1)
+
+    def test_family_column(self):
+        r = self.rows()
+        self.assertEqual(r['scripts/a.py']['family'], 'f1')
+        self.assertEqual(r['scripts/c.py']['family'], 'f2')
+
+    def test_script_without_family_fails_even_when_generating(self):
+        (self.root / 'scripts/d.py').write_text('x = 1\n')
+        self.assertEqual(fi.main([], root=self.root), 1)
+        self.assertEqual(fi.family_problems(fi.build_rows(self.root), fi.load_families(self.root)),
+                         (['scripts/d.py'], []))
+
+    def test_family_row_for_missing_script_fails(self):
+        with (self.root / fi.FAMILIES_REL).open('a') as f:
+            f.write('scripts/gone.py\tf3\n')
+        self.assertEqual(fi.main([], root=self.root), 1)
 
 
 if __name__ == '__main__':
