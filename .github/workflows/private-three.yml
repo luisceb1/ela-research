@@ -32,6 +32,11 @@ jobs:
           RECIPIENT: ${{ inputs.recipient }}
         run: |
           /usr/bin/python3 infrastructure/private-four/launch.py three > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+      - name: Public-safe status (stage names and error classes only)
+        if: always()
+        run: |
+          f=infrastructure/private-four/safe-status.txt
+          if [ -f "$f" ]; then cat "$f" | tee -a "$GITHUB_STEP_SUMMARY"; else echo "No status file written"; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && hashFiles('infrastructure/private-four/sealed.bin') != ''
         with:

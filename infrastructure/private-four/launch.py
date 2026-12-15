@@ -8,9 +8,13 @@ from functools import partial
 from pathlib import Path
 
 import cloud
+import diagnostics
 import package
 import worker
 from profiles import Profile, verify_stage
+
+
+STATUS = []  # whitelisted public-safe lines; written to safe-status.txt by main()
 
 
 def workload(ssh, out, *, profile, rows, recipient):
@@ -18,14 +22,17 @@ def workload(ssh, out, *, profile, rows, recipient):
         execute(ssh, out, profile, rows, recipient)
     finally:
         # Only bounded worker logs, never the controller environment or credentials.
-        cmd = "cd /root/pilot || exit 1; for f in install.log log index/Log.out Log.out align.Log.out align.Log.progress.out; do if test -f $f; then echo $f; tail -c 32768 $f; fi; done; df -h /; free -m"
+        cmd = "cd /root/pilot || exit 1; for f in install.log log index/Log.out Log.out align.Log.out align.Log.progress.out; do if test -f $f; then echo $f; tail -c 32768 $f; fi; done; echo ==safe; grep -aE '^(STAGE |CANARY |FAILURE |Download mate)' log | tail -n 60; df -h /; free -m"
         try:
             result = subprocess.run(
                 ssh + [cmd], capture_output=True, timeout=15, check=True
             )
             (out / "worker.log").write_bytes(result.stdout)
+            # Parse only the dedicated section: the log tails above may repeat its lines.
+            STATUS.extend(diagnostics.safe_lines(result.stdout.rsplit(b"==safe", 1)[-1]))
         except (OSError, subprocess.SubprocessError):
             (out / "unavailable.txt").write_text("Remote log unavailable")
+            STATUS.append("CONTROLLER LogUnavailable")
 
 
 def execute(ssh, out, profile, rows, recipient):
@@ -119,6 +126,12 @@ def transfer(call, rows, command):
             call(command, capture_output=True)
 
 
+def write_status(path="safe-status.txt"):
+    """Write only whitelisted stage and error-class lines; safe to print publicly."""
+    lines = diagnostics.safe_lines("\n".join(STATUS))
+    Path(path).write_text("\n".join(lines) + ("\n" if lines else ""))
+
+
 def main():
     os.chdir(Path(__file__).resolve().parent)
     os.umask(0o077)
@@ -173,8 +186,12 @@ def main():
     signal.alarm(profile.seconds)
     try:
         cloud.run(api, name, out, callback, lease_seconds=profile.seconds)
+    except BaseException as exc:
+        STATUS.append("CONTROLLER " + type(exc).__name__)
+        raise
     finally:
         signal.alarm(0)
+        write_status()
         package.save(out, recipient)
 
 

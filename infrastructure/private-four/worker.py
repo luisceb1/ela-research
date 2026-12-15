@@ -2,6 +2,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -20,6 +21,61 @@ def digest(path, alg="sha256"):
     return h.hexdigest()
 
 
+def stage(name):
+    """Print a stage marker; the controller republishes only these whitelisted lines."""
+    print("STAGE", name, flush=True)
+
+
+def sources_for(url):
+    sources = [url]
+    if url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/"):
+        sources.append(url.replace("https://", "ftp://", 1))
+    return sources
+
+
+CANARY_BYTES = 2**20
+
+
+def canary(url, size, rounds=3):
+    """Probe one ENA file with a 1 MiB range request on every source; no file is kept.
+
+    The host and the network path are the ones the real transfer will use. A source
+    passes if it returns exactly 1 MiB and, over HTTPS, a Content-Range whose total
+    equals the manifest size (right file, ranges honoured so resume can work).
+    Returns the scheme that worked; raises if no source works in any round.
+    """
+    part, head = Path("canary.part"), Path("canary.hdr")
+    try:
+        for rnd in range(rounds):
+            for source in sources_for(url):
+                scheme = source.split(":")[0]
+                part.unlink(missing_ok=True)
+                head.unlink(missing_ok=True)
+                try:
+                    run("curl", "-fsS", "--proto", "=https,ftp", "--connect-timeout", "20",
+                        "--max-time", "90", "-r", f"0-{CANARY_BYTES - 1}", "-D", head,
+                        source, "-o", part, timeout=100)
+                    if part.stat().st_size != CANARY_BYTES:
+                        raise ValueError("short range")
+                    if scheme == "https":
+                        text = head.read_text("iso-8859-1") if head.is_file() else ""
+                        found = re.search(r"(?im)^content-range: bytes 0-(\d+)/(\d+)\s*$", text)
+                        if not found or int(found.group(1)) != CANARY_BYTES - 1 or (
+                            size and int(found.group(2)) != int(size)
+                        ):
+                            raise ValueError("range or size mismatch")
+                    print("CANARY", scheme, "range", CANARY_BYTES, flush=True)
+                    return scheme
+                except (subprocess.SubprocessError, ValueError, OSError) as exc:
+                    print("Canary rejected", scheme, type(exc).__name__, flush=True)
+            if rnd < rounds - 1:
+                time.sleep(10 * (rnd + 1))
+        raise RuntimeError("Canary failed")
+    finally:
+        part.unlink(missing_ok=True)
+        head.unlink(missing_ok=True)
+
+
 # curl exit codes after which a partial file cannot be continued: 22 is an HTTP error
 # (for example 416 on a complete file) and 33 means the server ignored the range.
 RESTART_CODES = (22, 33)
@@ -33,9 +89,7 @@ def download(url, p, md, size=None, alg="md5"):
         if digest(dest, alg) == md:
             return
         dest.unlink()
-    sources = [url]
-    if url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/"):
-        sources.append(url.replace("https://", "ftp://", 1))
+    sources = sources_for(url)
     for attempt in range(5):
         source = sources[attempt % len(sources)]
         have = tmp.stat().st_size if tmp.is_file() else 0
@@ -108,10 +162,10 @@ def prepare_archive(row, remote=False):
     return sra_stage.convert(row, True, k + "_")
 
 
-def prepare_pair(r):
+def mate_specs(r):
+    """Validated (file name, url, size, md5) for both mates of an ENA library."""
     k = r["run_accession"]
-    files = ["mate1.gz", "mate2.gz"]
-    for i, p in enumerate(files):
+    for i, name in enumerate(("mate1.gz", "mate2.gz")):
         url, size, md = [
             r[x].split(";")[i] for x in ("fastq_ftp", "fastq_bytes", "fastq_md5")
         ]
@@ -120,8 +174,14 @@ def prepare_pair(r):
             and url.endswith(k + "_" + str(i + 1) + ".fastq.gz")
         ):
             raise ValueError("Unexpected ENA path")
-        download("https://" + url, p, md, size)
+        yield name, "https://" + url, size, md
 
+
+def prepare_pair(r):
+    files = []
+    for name, url, size, md in mate_specs(r):
+        download(url, name, md, size)
+        files.append(name)
     return files
 
 
@@ -141,6 +201,11 @@ def main(profile):
 def align(rows, pool, first, remote=False):
     prefetch_s = {}
     if first is None:
+        # Probe the real network path in a minute before any large transfer.
+        stage("canary")
+        for _, url, size, _ in mate_specs(rows[0]):
+            canary(url, size)
+        stage("prefetch")
         # Fetch and verify the first library before the 25-minute index build, so a
         # transfer failure costs minutes of lease rather than the whole index time.
         begin = time.monotonic()
@@ -162,6 +227,7 @@ def align(rows, pool, first, remote=False):
     )
     run("gzip", "-d", "hg38.fa.gz")
     Path("index").mkdir()
+    stage("index")
     print("Indexing", flush=True)
     run(
         "./STAR",
@@ -193,6 +259,7 @@ def align(rows, pool, first, remote=False):
             if i + 1 < len(rows):
                 first = pool.submit(prepare_archive, rows[i + 1], remote)
         ready = time.monotonic()
+        stage(f"align {i + 1}/{len(rows)}")
         print("Aligning", flush=True)
         run(
             "./STAR",
@@ -252,5 +319,16 @@ def align(rows, pool, first, remote=False):
         print("Verified", flush=True)
 
 
+def run_profile(profile):
+    """Run main(); on failure print one whitelisted FAILURE line, then re-raise."""
+    try:
+        main(profile)
+    except BaseException as exc:
+        code = getattr(exc, "returncode", None)
+        extra = [f"rc={code}"] if isinstance(code, int) else []
+        print("FAILURE", type(exc).__name__, *extra, flush=True)
+        raise
+
+
 if __name__ == "__main__":
-    main({p.command: p for p in Profile}[sys.argv[1]])
+    run_profile({p.command: p for p in Profile}[sys.argv[1]])
