@@ -140,3 +140,51 @@ feedback loop, whose next test would be a neuronal system and is **not** authori
 
 Any spend, server launch, cohort expansion, outreach, publication, clinical interpretation, or any
 claim about patients or tissue. Nothing here changes an existing count or gate in this repository.
+
+---
+
+## Addendum: E-MTAB-15433 follow-up — written before the data were downloaded, 16 December 2026
+
+Follow-up (i) of the report was checked for feasibility and the result changes what can be asked.
+
+**The junction-level replication is not executable at zero cost.** E-MTAB-15433 runs
+(ERR15368327–ERR15368342) are **absent from the srav3h compilation**: that snapshot contains 49,255
+ERR runs but none above ERR999705, so it predates this 2025 study. The BioStudies deposit contains
+**only gene-level Salmon quantification** (16 × `*_quant.genes.sf`, ~2.3 MB each) plus IDF/SDRF — no
+junction files, no BAMs, no transcript-level `quant.sf`. Junction-level PSI therefore cannot be
+computed from the deposit, and recomputing it from the 32 FASTQs (131,971,821,470 compressed bytes)
+would need a paid host, which is **not authorised**. The frozen poison-exon reporter cannot be
+applied here.
+
+**What is available instead, and it is a weaker and different readout.** Gene-level SRSF3
+abundance in **8 control versus 8 TDP-43-knockdown WTC11 i3 lower-motor-neuron libraries** — human
+motor neurons, not carcinoma lines, and the first arm in this question with real replication.
+
+This is **not** the pre-registered reporter. Poison-exon inclusion routes SRSF3 transcripts to NMD,
+so a shift in autoregulation should move total SRSF3 abundance in the opposite direction; total
+abundance also moves for reasons unrelated to autoregulation (transcription, stability, cell-state
+change). A null here is weaker evidence than a null on the reporter, and a positive here does not by
+itself demonstrate an autoregulatory shift.
+
+**Predictions, fixed before download.**
+
+- **P4 (efficacy, must pass first).** TARDBP abundance is lower in the knockdown arm than in every
+  control library. If it is not, the libraries are not what the deposit says and nothing else is
+  interpreted.
+- **P5 (main, two-sided).** SRSF3 abundance differs between arms. Consistent with the pre-registered
+  negative, the expectation on record is **no difference**; the test is two-sided and the direction
+  is recorded, not assumed.
+- **P6 (specificity).** Any P5 difference is larger for SRSF3 than for SRSF7 and the other SR-family
+  genes measured, which are reported as a family-level reference.
+
+**Failure criteria.** If P4 fails, stop. If P5 shows no difference, the pre-registered negative is
+**corroborated in human motor neurons at the level of total abundance**, stated with that
+limitation, and the question is closed on public data. If P5 shows a difference but P6 fails, it is
+reported as a general SR-family or NMD-level change, not an SRSF3 finding. No arm, gene or library
+is substituted post hoc, and no junction-level claim is made from gene-level data.
+
+**Statistics fixed in advance.** Two-sided permutation test on the difference of medians between the
+two arms of 8, all 12,870 distinct splits enumerated exactly, so the p-value is exact and no
+distributional assumption is made. Libraries within an arm are treated as what the source calls
+them; they are four A/B control and four C/D knockdown pairs, so they are **not** 8 fully
+independent biological preparations, and the p-value is reported with that caveat.

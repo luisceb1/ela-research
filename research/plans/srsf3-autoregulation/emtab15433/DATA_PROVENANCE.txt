@@ -1,0 +1,12 @@
+E-MTAB-15433 processed gene-level quantification (Salmon quant.genes.sf), 16 libraries.
+  source: https://www.ebi.ac.uk/biostudies/files/E-MTAB-15433/<name>_quant.genes.sf
+          (redirects to ftp.ebi.ac.uk; that host was added to the environment allowlist
+           with the owner's approval on 2026-12-16 to make this download possible)
+  downloaded 2026-12-16; per-file SHA-256 in input_sha256.json
+  study: "RNA-seq in WTC11 i3 lower-motor neurons with and without TDP-43 knockdown"
+  design per SDRF (committed here): all 16 libraries WTC-11, wild type genotype, 7 days
+         in-vitro; 8 "control" and 8 "TDP-43 KD with CRISPRi". The SDRF records NO replicate,
+         batch or pairing structure beyond the A/B and C/D letters in the sample names.
+  the 16 .sf files are NOT committed (~37 MB); re-download to reproduce and check the hashes.
+Related prior work in this repository: reports/emtab15433-metadata-intake-20261126/
+  which states "independent biological unit count and pairing not established".
