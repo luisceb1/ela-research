@@ -1,0 +1,148 @@
+{
+ "TDP-43 cryptic exon recount": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon Snaptron": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon public RNA-seq atlas": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic splicing pan-cancer": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon TCGA": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon GTEx": {
+  "count": "0",
+  "top15": []
+ },
+ "TARDBP loss of function splicing signature compendium": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon compound screen": {
+  "count": "0",
+  "top15": []
+ },
+ "STMN2 cryptic exon small molecule screen": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 splicing function modulators screen": {
+  "count": "10",
+  "top15": [
+   "40291645",
+   "42399370",
+   "35790708",
+   "41993496",
+   "42709471",
+   "42637106",
+   "29652933",
+   "28575377",
+   "37937963",
+   "26056941"
+  ]
+ },
+ "TDP-43 cryptic exon drug repurposing": {
+  "count": "1",
+  "top15": [
+   "38895380"
+  ]
+ },
+ "TDP-43 loss of function signature connectivity map": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon CRISPR screen": {
+  "count": "2",
+  "top15": [
+   "38895380",
+   "41832177"
+  ]
+ },
+ "TDP-43 cryptic exon reporter screen modifiers": {
+  "count": "0",
+  "top15": []
+ },
+ "STMN2 cryptic exon non-neuronal": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon inclusion body myositis": {
+  "count": "5",
+  "top15": [
+   "40667053",
+   "39757935",
+   "35044790",
+   "28153034",
+   "42615630"
+  ]
+ },
+ "TDP-43 cryptic exon aging": {
+  "count": "34",
+  "top15": [
+   "35197626",
+   "36930682",
+   "38277467",
+   "40949955",
+   "38278991",
+   "42234776",
+   "40501554",
+   "37694160",
+   "41860868",
+   "38923692",
+   "38308693",
+   "40291645",
+   "38940350",
+   "42596024",
+   "42854693"
+  ]
+ },
+ "TDP-43 cryptic exon stress induced": {
+  "count": "7",
+  "top15": [
+   "38853250",
+   "37215013",
+   "40715064",
+   "41292965",
+   "41187748",
+   "43137087",
+   "34274995"
+  ]
+ },
+ "TDP-43 cryptic exons across diseases": {
+  "count": "9",
+  "top15": [
+   "38277467",
+   "39736783",
+   "40715064",
+   "38585725",
+   "42541567",
+   "40478310",
+   "37886540",
+   "42926575",
+   "42835448"
+  ]
+ },
+ "cryptic exon TDP-43 meta-analysis RNA-seq": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 nuclear depletion signature transcriptome datasets": {
+  "count": "1",
+  "top15": [
+   "43085525"
+  ]
+ },
+ "TDP-43 cryptic splicing cancer cell lines": {
+  "count": "0",
+  "top15": []
+ }
+}

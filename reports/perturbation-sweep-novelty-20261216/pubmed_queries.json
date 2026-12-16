@@ -1,0 +1,243 @@
+{
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (recount[tiab] OR Snaptron[tiab] OR \"Sequence Read Archive\"[tiab] OR SRA[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (atlas[tiab] OR compendium[tiab] OR \"public data\"[tiab] OR \"publicly available\"[tiab])": {
+  "count": "7",
+  "top15": [
+   "38853250",
+   "40715064",
+   "38313254",
+   "28549443",
+   "40478310",
+   "38585725",
+   "42818922"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (cancer[tiab] OR tumor[tiab] OR tumour[tiab] OR TCGA[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (GTEx[tiab] OR \"healthy tissues\"[tiab] OR \"normal tissues\"[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (compound[tiab] OR \"small molecule\"[tiab] OR drug[tiab] OR repurposing[tiab])": {
+  "count": "9",
+  "top15": [
+   "38891021",
+   "38895380",
+   "35916061",
+   "40661315",
+   "41121980",
+   "43137087",
+   "42457567",
+   "43101019",
+   "42614660"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (screen[tiab] OR screening[tiab])": {
+  "count": "6",
+  "top15": [
+   "40291645",
+   "38079474",
+   "27940503",
+   "38895380",
+   "41832177",
+   "37887320"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (CRISPR[tiab] OR knockdown screen[tiab] OR modifier[tiab] OR modifiers[tiab])": {
+  "count": "6",
+  "top15": [
+   "40157356",
+   "36930682",
+   "38895380",
+   "36737245",
+   "41832177",
+   "43100689"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (stress[tiab] OR \"heat shock\"[tiab] OR arsenite[tiab] OR hypoxia[tiab] OR inflammation[tiab])": {
+  "count": "22",
+  "top15": [
+   "40087672",
+   "40291645",
+   "39757935",
+   "38853250",
+   "27940503",
+   "37215013",
+   "40715064",
+   "38596666",
+   "41187748",
+   "42178983",
+   "35790708",
+   "41292965",
+   "34274995",
+   "38585725",
+   "40275359"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (aging[tiab] OR ageing[tiab] OR senescence[tiab])": {
+  "count": "17",
+  "top15": [
+   "37694160",
+   "35916061",
+   "41292965",
+   "35311646",
+   "43184217",
+   "38308693",
+   "34274995",
+   "41256466",
+   "43132196",
+   "43189801",
+   "31759630",
+   "38723906",
+   "38133681",
+   "42698276",
+   "42818922"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (myositis[tiab] OR muscle[tiab])": {
+  "count": "12",
+  "top15": [
+   "40667053",
+   "38079474",
+   "39757935",
+   "35044790",
+   "28153034",
+   "41256495",
+   "42316301",
+   "40661315",
+   "40275359",
+   "41996987",
+   "42615630",
+   "42860740"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (virus[tiab] OR viral[tiab] OR infection[tiab] OR interferon[tiab])": {
+  "count": "8",
+  "top15": [
+   "41573891",
+   "38923692",
+   "38895380",
+   "42420559",
+   "42316301",
+   "37886540",
+   "41832177",
+   "43137087"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (meta-analysis[tiab] OR \"across datasets\"[tiab] OR \"multiple datasets\"[tiab] OR \"large-scale\"[tiab])": {
+  "count": "3",
+  "top15": [
+   "40715064",
+   "40661315",
+   "38585725"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (\"loss of function\"[tiab] OR \"loss-of-function\"[tiab]) AND (signature[tiab] OR score[tiab]) AND (splicing[tiab])": {
+  "count": "5",
+  "top15": [
+   "40157356",
+   "41875078",
+   "34118419",
+   "38133681",
+   "43166555"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (biomarker[tiab] OR blood[tiab] OR CSF[tiab] OR \"cerebrospinal fluid\"[tiab])": {
+  "count": "29",
+  "top15": [
+   "38277467",
+   "38278991",
+   "40087672",
+   "41332610",
+   "29912613",
+   "35916061",
+   "39069396",
+   "39757935",
+   "42779765",
+   "36747793",
+   "36156207",
+   "35311646",
+   "41030970",
+   "41256495",
+   "41612503"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (splicing[tiab]) AND (\"connectivity map\"[tiab] OR CMap[tiab] OR LINCS[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (HDAC[tiab] OR kinase[tiab] OR \"nuclear import\"[tiab] OR \"nuclear export\"[tiab])": {
+  "count": "7",
+  "top15": [
+   "27940503",
+   "41720774",
+   "38989321",
+   "37577513",
+   "43132196",
+   "42614660",
+   "43088373"
+  ]
+ },
+ "STMN2[tiab] AND (cryptic[tiab]) AND (screen[tiab] OR compound[tiab] OR rescue[tiab] OR restore[tiab])": {
+  "count": "5",
+  "top15": [
+   "36922834",
+   "41573891",
+   "42796657",
+   "41996987",
+   "42860740"
+  ]
+ },
+ "UNC13A[tiab] AND (cryptic[tiab]) AND (screen[tiab] OR compound[tiab] OR rescue[tiab] OR restore[tiab] OR antisense[tiab])": {
+  "count": "12",
+  "top15": [
+   "36922834",
+   "36737245",
+   "38979232",
+   "40949955",
+   "41573891",
+   "42234776",
+   "38014203",
+   "42796657",
+   "42779622",
+   "43015463",
+   "41996987",
+   "42860740"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (pan-tissue[tiab] OR \"across tissues\"[tiab] OR \"cell types\"[tiab] OR \"non-neuronal\"[tiab])": {
+  "count": "5",
+  "top15": [
+   "41761273",
+   "28153034",
+   "41803120",
+   "41292965",
+   "42926575"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (Alzheimer[tiab] OR LATE[tiab] OR \"Huntington\"[tiab] OR \"Parkinson\"[tiab])": {
+  "count": "50",
+  "top15": [
+   "36922834",
+   "38175301",
+   "37694160",
+   "40087672",
+   "37605276",
+   "38079474",
+   "40291645",
+   "38895380",
+   "40501554",
+   "41860868",
+   "42401929",
+   "39736783",
+   "42596024",
+   "40583130",
+   "42135847"
+  ]
+ }
+}

@@ -4,6 +4,10 @@
 
 [Closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md). No executable task is scheduled. If the owner restarts: (1) verify Guo final methods/supplement and SYT7 assay labels, resolve the second RAP1GAP boundary; (2) admit an adequately covered human neuronal loss/re-expression time series with documented nuclear TDP-43, verified biological units and matched controls; (3) retain the existing UNC13A matched-history proposal and separate circular/linear measurements, not a duplicate novelty claim; (4) independent tissue with adequate coverage and junction-level specificity controls, especially RAP1GAP, KALRN and UNC13A. No classifier without joint coverage ≥30 donors/group, no new fit of same NYGC donors as independent replication. Historical tasks below remain conditional and are not authorisation to execute or spend.
 
+## Route 1 (perturbation sweep) — closed as not novel — 16 December 2026
+
+[Novelty check](../reports/perturbation-sweep-novelty-20261216/REPORT.md). Do not pre-register an archive-wide cryptic-junction perturbation sweep: SnapMine (PMID 40715064) already provides it publicly on the same Snaptron index with STMN2 and UNC13A in its panel. Ordered residual options, none scheduled and none authorised: (1) read the SnapMine Methods and Supplementary Table S1 verbatim to confirm whether a formally ranked sweep is a real gap, before any code (zero cost); (2) pre-register the SRSF3 question — do SRSF3 levels track cryptic burden in postmortem ALS tissue — as its own falsifiable contrast; (3) drop the archive direction and return to the collaborator route, which needs explicit owner approval for any contact. Also carry forward, independent of novelty: STMN2 cryptic positivity is reported in 4.6% of human SRA samples and must not be read as TDP-43 loss outside the validated tissue context, and cryptic exons are cell-type-specific (PMID 28153034), so no neuronal panel is assumed to transfer to non-neuronal data.
+
 ## Consolidated next decisions — 16 December 2026
 
 No experimental task scheduled by this documentation cycle.
