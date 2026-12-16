@@ -7,48 +7,18 @@ from pathlib import Path
 import platform
 import numpy as np
 from stmn2_composition_gate import baseline, read_st7, validate_vectors
-from stmn2_rin_sensitivity import read_qc, compatibility, qc_pass
-
-
-def ranks(values):
-    arr=np.asarray(values,dtype=float)
-    if not np.isfinite(arr).all():raise ValueError('nonfinite rank input')
-    order=np.argsort(arr,kind='stable');out=np.empty(len(arr),dtype=float);i=0
-    while i<len(arr):
-        j=i+1
-        while j<len(arr) and arr[order[j]]==arr[order[i]]:j+=1
-        out[order[i:j]]=(i+j-1)/2+1;i=j
-    return out
-
-
-def pearson(x,y):
-    x=np.asarray(x,dtype=float);y=np.asarray(y,dtype=float)
-    x=x-x.mean();y=y-y.mean();den=float(np.linalg.norm(x)*np.linalg.norm(y))
-    return float(np.clip(np.dot(x,y)/den,-1,1)) if den>1e-10 else None
-
-
-def spearman(x,y,minimum=10):
-    return pearson(ranks(x),ranks(y)) if len(x)>=minimum else None
-
-
-def residual_correlation(x,y,design):
-    design=np.asarray(design,dtype=float)
-    if not np.isfinite(design).all():return None,'nonfinite_design'
-    if np.linalg.matrix_rank(design)!=design.shape[1]:return None,'singular_design'
-    if np.linalg.cond(design)>1e8:return None,'ill_conditioned_design'
-    rx=x-design@np.linalg.lstsq(design,x,rcond=None)[0]
-    ry=y-design@np.linalg.lstsq(design,y,rcond=None)[0]
-    corr=pearson(rx,ry)
-    return corr,'ok' if corr is not None else 'zero_residual_variance'
+from stmn2_paired_qc import read_qc, compatibility, qc_pass
+from stmn2_paired_design import DESIGN
+from rank_associations import ranks, pearson as pearson, spearman, residual_correlation
 
 
 def partial(rows):
     x=[r['neuronal'] for r in rows];y=[r['ratio'] for r in rows]
-    if len(rows)<20:return None,'insufficient_n'
-    if min(len(set(x)),len(set(y)))<5:return None,'insufficient_distinct_values'
+    if len(rows)<DESIGN.minimum_adjusted_pairs:return None,'insufficient_n'
+    if min(len(set(x)),len(set(y)))<DESIGN.minimum_distinct:return None,'insufficient_distinct_values'
     design=np.column_stack([np.ones(len(rows)),ranks([r['rin'] for r in rows]),
                             ranks([np.log1p(r['total']) for r in rows]),
-                            [r['prep']=='Automated KAPA Total' for r in rows]])
+                            [r['prep']==DESIGN.automated_prep for r in rows]])
     return residual_correlation(ranks(x),ranks(y),design)
 
 
@@ -76,7 +46,7 @@ def summary(rows,adjusted=True):
     x=[r['neuronal'] for r in rows];y=[r['ratio'] for r in rows]
     out={'n_donors':len(rows),'distinct_neuronal_values':len(set(x)),'distinct_ratio_values':len(set(y)),
          'zero_neuronal_estimates':sum(v==0 for v in x),'zero_cryptic_ratios':sum(v==0 for v in y),
-         'spearman':spearman(x,y)}
+         'spearman':spearman(x,y,minimum=DESIGN.minimum_pairs)}
     if adjusted:
         estimate,status=partial(rows);out['partial_rank_correlation']=estimate;out['partial_status']=status
         if estimate is not None:
@@ -92,7 +62,7 @@ def summary(rows,adjusted=True):
 
 
 def run(root):
-    root=Path(root);pairs=attach(root);quality=[p for p in pairs if qc_pass(p,6)]
+    root=Path(root);pairs=attach(root);quality=[p for p in pairs if qc_pass(p,DESIGN.rin_thresholds[0])]
     out={'evidence':'exploratory within-region associations, same 45 donors; no p-values or tissue-effect correction',
          'python':platform.python_version(),'numpy':np.__version__,'baseline_pairs':len(pairs),'rin_subset_pairs':len(quality),
          'regions':{}}
