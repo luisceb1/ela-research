@@ -1,0 +1,10 @@
+{
+  "SRSF3_poison": {
+    "chr": "chr6", "strand": "+",
+    "up": [36598984, 36599820],
+    "dn": [36600277, 36601151],
+    "skip": [36598984, 36601151],
+    "exon": "chr6:36599821-36600276",
+    "source": "NCBI Gene 6428, GRCh38.p14 NC_000006.12; NR_036610.2 exon 4 absent from NM_003017.5; retrieved 2026-12-16"
+  }
+}

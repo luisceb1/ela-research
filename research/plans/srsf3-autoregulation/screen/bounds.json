@@ -1,0 +1,106 @@
+{
+ "HepG2": {
+  "control_median": 0.1598,
+  "n_control": 49,
+  "libs": {
+   "71529": {
+    "target": "SRSF3",
+    "psi": 0.0355,
+    "ratio_to_median": 0.222,
+    "control_percentile": 0.0
+   },
+   "71530": {
+    "target": "SRSF3",
+    "psi": 0.0301,
+    "ratio_to_median": 0.188,
+    "control_percentile": 0.0
+   },
+   "71456": {
+    "target": "TARDBP",
+    "psi": 0.2299,
+    "ratio_to_median": 1.439,
+    "control_percentile": 81.6
+   },
+   "71457": {
+    "target": "TARDBP",
+    "psi": 0.2925,
+    "ratio_to_median": 1.83,
+    "control_percentile": 91.8
+   },
+   "71494": {
+    "target": "SRSF7",
+    "psi": 0.2773,
+    "ratio_to_median": 1.735,
+    "control_percentile": 91.8
+   },
+   "71495": {
+    "target": "SRSF7",
+    "psi": 0.2359,
+    "ratio_to_median": 1.476,
+    "control_percentile": 83.7
+   }
+  },
+  "excluded_shift": {
+   "below_ratio": 0.585,
+   "above_ratio": 2.169
+  }
+ },
+ "K562": {
+  "control_median": 0.0904,
+  "n_control": 58,
+  "libs": {
+   "71378": {
+    "target": "TARDBP",
+    "psi": 0.0576,
+    "ratio_to_median": 0.637,
+    "control_percentile": 5.2
+   },
+   "71379": {
+    "target": "TARDBP",
+    "psi": 0.0683,
+    "ratio_to_median": 0.755,
+    "control_percentile": 15.5
+   },
+   "71380": {
+    "target": "TARDBP",
+    "psi": 0.0708,
+    "ratio_to_median": 0.783,
+    "control_percentile": 20.7
+   },
+   "71381": {
+    "target": "TARDBP",
+    "psi": 0.0691,
+    "ratio_to_median": 0.764,
+    "control_percentile": 19.0
+   },
+   "71740": {
+    "target": "TARDBP",
+    "psi": 0.0421,
+    "ratio_to_median": 0.466,
+    "control_percentile": 3.4
+   },
+   "71741": {
+    "target": "TARDBP",
+    "psi": 0.0479,
+    "ratio_to_median": 0.529,
+    "control_percentile": 5.2
+   },
+   "71484": {
+    "target": "SRSF7",
+    "psi": 0.1051,
+    "ratio_to_median": 1.163,
+    "control_percentile": 63.8
+   },
+   "71485": {
+    "target": "SRSF7",
+    "psi": 0.1218,
+    "ratio_to_median": 1.347,
+    "control_percentile": 70.7
+   }
+  },
+  "excluded_shift": {
+   "below_ratio": 0.324,
+   "above_ratio": 3.871
+  }
+ }
+}

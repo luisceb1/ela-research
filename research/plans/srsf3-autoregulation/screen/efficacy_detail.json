@@ -1,0 +1,66 @@
+[
+ {
+  "cell": "HepG2",
+  "rail": 71456,
+  "cryptic_up": 0,
+  "cryptic_dn": 0,
+  "skip": 8,
+  "srsf3_psi": 0.22988505747126436
+ },
+ {
+  "cell": "HepG2",
+  "rail": 71457,
+  "cryptic_up": 0,
+  "cryptic_dn": 0,
+  "skip": 5,
+  "srsf3_psi": 0.29245283018867924
+ },
+ {
+  "cell": "K562",
+  "rail": 71378,
+  "cryptic_up": 0,
+  "cryptic_dn": 0,
+  "skip": 37,
+  "srsf3_psi": 0.05761843790012804
+ },
+ {
+  "cell": "K562",
+  "rail": 71379,
+  "cryptic_up": 0,
+  "cryptic_dn": 0,
+  "skip": 30,
+  "srsf3_psi": 0.06829268292682927
+ },
+ {
+  "cell": "K562",
+  "rail": 71380,
+  "cryptic_up": 1,
+  "cryptic_dn": 1,
+  "skip": 25,
+  "srsf3_psi": 0.07078507078507079
+ },
+ {
+  "cell": "K562",
+  "rail": 71381,
+  "cryptic_up": 0,
+  "cryptic_dn": 0,
+  "skip": 22,
+  "srsf3_psi": 0.06912442396313365
+ },
+ {
+  "cell": "K562",
+  "rail": 71740,
+  "cryptic_up": 13,
+  "cryptic_dn": 6,
+  "skip": 40,
+  "srsf3_psi": 0.042112776588151324
+ },
+ {
+  "cell": "K562",
+  "rail": 71741,
+  "cryptic_up": 14,
+  "cryptic_dn": 14,
+  "skip": 59,
+  "srsf3_psi": 0.04785478547854786
+ }
+]
