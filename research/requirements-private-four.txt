@@ -1,0 +1,2 @@
+# Private-pilot infrastructure (infrastructure/private-four): X25519 sealing in package.py.
+cryptography==50.0.1

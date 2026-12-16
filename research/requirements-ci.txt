@@ -1,4 +1,5 @@
 # Complete offline CI; analysis-specific dependencies remain in their own manifests.
 -r requirements-pe-contract.txt
 -r requirements-ikegami-replay.txt
+-r requirements-private-four.txt
 pyarrow==26.0.1
