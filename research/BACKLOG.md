@@ -4,7 +4,6 @@
 
 [Closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md). No executable task is scheduled. If the owner restarts: (1) verify Guo final methods/supplement and SYT7 assay labels, resolve the second RAP1GAP boundary; (2) admit an adequately covered human neuronal loss/re-expression time series with documented nuclear TDP-43, verified biological units and matched controls; (3) retain the existing UNC13A matched-history proposal and separate circular/linear measurements, not a duplicate novelty claim; (4) independent tissue with adequate coverage and junction-level specificity controls, especially RAP1GAP, KALRN and UNC13A. No classifier without joint coverage ≥30 donors/group, no new fit of same NYGC donors as independent replication. Historical tasks below remain conditional and are not authorisation to execute or spend.
 
-
 ## Consolidated next decisions — 16 December 2026
 
 No experimental task scheduled by this documentation cycle.
@@ -70,7 +69,6 @@ Human review of the [draft catalogue](catalog/README.md) is pending: the six `re
 ## Paired cervical–lumbar plan — 14 December 2026
 
 [Pre-registration draft](plans/2026-12-14-paired-cord-region.md) for 38 unobserved ALS donors with both regions (GSE272626). Offline contrast code and tests added; exploratory, power 39% in the stated scenario. No server provisioned, no spend authorised, no outcome data. Launching batch 1 needs explicit approval and a new workflow profile.
-
 
 ## Cervical pilot feasibility — 12 December 2026
 

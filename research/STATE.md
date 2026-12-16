@@ -4,7 +4,6 @@
 
 Owner requested a pause. [Five-gene panel closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md) records exploratory GTEx, NYGC, GSE245513, GSE136366 and mouse recovery observations, Guo source lineage and exact GRCh38 coordinate audit. Key decisions: STMN2/KALRN strong partial correction in one neuronal perturbation model; RAP1GAP weak unadjusted single-edge cervical signal, no lumbar replication; corrected SYT7 candidate labels need final supplement confirmation. Joint cervical coverage fails the classifier gate. Human neuronal baseline–loss–true restoration RNA-seq source remains unadmitted; HeLa and mouse contrasts do not close this question. Existing AARS_2 and circular UNC13A records unchanged. Aggregate-only disclosure; no personal/source-private data or correspondence published. No new compute launch, spend, contact or analysis scheduled. Further work only on explicit restart, with enabling inputs in BACKLOG.
 
-
 ## Integrated decisions — 16 December 2026
 
 Documentation consolidation only; research pause remains in force. [Milestones](../docs/MILESTONES.md) record established technical contributions separately from exploratory and blocked questions. [Architecture](../docs/ARCHITECTURE.md) records the historical freeze and publishing gate.
@@ -72,7 +71,6 @@ Code-maintenance only; no analysis and no change to any result. [Script freeze i
 
 [Pre-registration draft](plans/2026-12-14-paired-cord-region.md) for 38 unobserved ALS donors with both regions (GSE272626). Offline contrast code and tests added; exploratory, power 39% in the stated scenario. No server provisioned, no spend authorised, no outcome data. Launching batch 1 needs explicit approval and a new workflow profile.
 
-
 ## Cervical pilot feasibility — 12 December 2026
 
 [Methods and synthetic checks](../reports/gse287256-feasibility-20261212/REPORT.md). GSE287256 public labels reconciled across 12 runs. Treat as a small feasibility pilot. Verify donor independence and junction counts before evaluating any inputs. SRP064478 is a separate metadata lead. No raw launch or molecular results in this update.
@@ -124,7 +122,6 @@ PFKP context audit closed: GSE330130 failed the donor-coverage gate (95.1% of co
 ## Integrated documentary audit — 26 November 2026
 
 [Critical evidence review](../reports/integrated-evidence-audit-20261126/REPORT.md) preserves technical reproduction, insufficient support, discrepancies and failed predictions. The local GSE304550 UNC13A direction differs from the original Fig. 5F account under non-equivalent measures; PFKP agrees qualitatively. No inferred mechanism, new analysis, execution or independent biological validation.
-
 
 ## Comparative proteomics audit — 26 November 2026
 
