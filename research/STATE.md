@@ -2,7 +2,7 @@
 
 ## Dattilo 2026 reading — 16 December 2026
 
-[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md), no analysis or contact. The preprint already counts c-circRNAs (CIRI2) in 1,863 NYGC samples, including cervical and lumbar cord, so c-circUNC13A tissue counting here would be replication. Circular/linear discordance in tissue is not identifiable as history (the authors attribute it to detectability). Fig. 4C recovery is RT-qPCR, n = 3, normalised to each arm's own time 0, with no never-depleted arm, and is not deposited. The matched-history contrast remains the only new route and needs the authors' Halo-TDP PROTAC system (collaborator-dependent; outreach needs owner approval).
+[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md), no analysis or contact. The preprint already counts c-circRNAs (CIRI2) in 1,863 NYGC samples, including cervical and lumbar cord, so c-circUNC13A tissue counting here would be replication. Circular/linear discordance in tissue is not identifiable as history (the authors attribute it to detectability). Fig. 4C recovery is RT-qPCR, n = 3, normalised to each arm's own time 0, with no never-depleted arm, and is not deposited. The matched-history contrast remains the only new route and needs the authors' Halo-TDP PROTAC system (collaborator-dependent; outreach needs owner approval). A [revised brief](../reports/dattilo-2026-reading-20261216/COLLABORATION_BRIEF_REV2.md) is drafted and **unsent**: it drops all tissue analysis, asks only for a metadata inventory of an existing PROTAC/PROTACi run, and states plainly that the incremental novelty over Fig. 4C is modest and is for the authors to judge.
 
 ## Cryptic-panel novelty check — 16 December 2026
 

@@ -2,7 +2,7 @@
 
 ## circUNC13A route after Dattilo 2026 reading — 16 December 2026
 
-[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md): no public-data route tests the history hypothesis. Do not add back-splice counting to the NYGC cohort run (published). The only route that adds new evidence is the matched-history contrast in the authors' PROTAC/PROTACi system. Owner decision: whether to send a reminder or revised brief to the Dattilo/Fratta thread (no reply as of 10 December). No contact sent.
+[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md): no public-data route tests the history hypothesis. Do not add back-splice counting to the NYGC cohort run (published). The only route that adds new evidence is the matched-history contrast in the authors' PROTAC/PROTACi system. A [revised brief](../reports/dattilo-2026-reading-20261216/COLLABORATION_BRIEF_REV2.md) (revision 2) is ready for owner review and **unsent**. Owner decision: whether to send anything at all to the Dattilo/Fratta thread (no reply as of 10 December); do not duplicate the existing thread. No contact sent.
 
 ## Cryptic-panel route — closed as not novel — 16 December 2026
 
