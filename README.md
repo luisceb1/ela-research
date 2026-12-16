@@ -6,13 +6,15 @@ Independent, AI-assisted research on the transcriptomic consequences of nuclear 
 
 ## Start with the current evidence
 
+**Research status — 16 December 2026 (paused).** [Five-gene TDP-43 cross-context and recovery audit](reports/tdp43-panel-cross-context-20261216/REPORT.md) consolidates the exact GRCh38 panel, GTEx detectability, NYGC donor-region comparisons, human neuronal gapmer/CA perturbation, and a bounded re-expression/recovery audit. STMN2 and KALRN show strong partial junction-level correction in the examined neuronal cultures; RAP1GAP has a weak, non-replicated-in-lumbar cervical contrast; UNC13A/SYT7 remain coverage- or interpretation-limited. Joint cervical five-gene eligibility was zero, so no classifier was fit. No verified human neuronal baseline–loss–restoration RNA-seq series was admitted; no therapeutic or clinical claim. Aggregate results, coordinate contracts, public input hashes and extraction code are retained. The project is paused at the owner's request: no new experiments, paid runs or outreach are scheduled.
+
 [Integrated evidence review and critical audit (26 November 2026)](reports/integrated-evidence-audit-20261126/REPORT.md) compares existing results with the primary literature, including the UNC13A measurement discrepancy in GSE304550 and the partial Keuss reproduction.
 
 [Comparative proteomics evidence audit (26 November 2026)](reports/cross-study-proteomics-audit-20261126/REPORT.md) compares five studies (Guise, Feneberg, Chan, Spiteri and Aly), retaining mixed PFKP direction, non-significant contrasts and the limits of pooled UNC13A evidence.
 
 [PFKP context-specific evidence audit and cycle closure (27 November 2026)](reports/pfkp-context-audit-20261127/REPORT.md) records the donor-coverage failure, contrasting RNA and protein observations and limitations of the new analyses. No uniform direction or comparable independent protein replication established.
 
-**Research status as of 12 December 2026.** The [E-MTAB-15433 technical audit](reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) covers 16 libraries from one deposited study. The [source review](reports/evidence-lineage-gate-20261211/REPORT.md) explains where published analyses reuse cohorts. The [GSE287256 feasibility pilot](reports/gse287256-feasibility-20261212/REPORT.md) checks public sample labels and statistical power under hypothetical scenarios. Independent biological replication remains unverified.
+**Earlier status (12 December 2026).** The [E-MTAB-15433 technical audit](reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md) covers 16 libraries from one deposited study. The [source review](reports/evidence-lineage-gate-20261211/REPORT.md) explains where published analyses reuse cohorts. The [GSE287256 feasibility pilot](reports/gse287256-feasibility-20261212/REPORT.md) checks public sample labels and statistical power under hypothetical scenarios. Independent biological replication remains unverified.
 
 Read [STATE](research/STATE.md) for recent decisions and [BACKLOG](research/BACKLOG.md) for open questions. The table below summarizes selected earlier work. Later corrections take precedence over historical reports.
 
@@ -49,7 +51,7 @@ For real-data reproduction, follow the selected report's commands, exact input U
 
 The STMN2 cycle on these 45 donors is closed. More fits on the same donors are not independent replication. Further progress requires discriminating composition/QC evidence or an independent cohort with verified design and usable event coverage.
 
-Issues [#37](https://github.com/luisceb1/ela-research/issues/37) and [#44](https://github.com/luisceb1/ela-research/issues/44) are closed; the underlying scientific questions remain conditional on usable independent data or design metadata. [#83](https://github.com/luisceb1/ela-research/pull/83) remains draft and paused. AD Workbench access is unverified and author inputs remain pending. See [Current findings](docs/CURRENT_FINDINGS.md#what-would-enable-further-work). No fresh external-access or mailbox check is implied by this documentation update.
+Issues [#37](https://github.com/luisceb1/ela-research/issues/37) and [#44](https://github.com/luisceb1/ela-research/issues/44) are closed; the underlying scientific questions remain conditional on usable independent data or design metadata. [#83](https://github.com/luisceb1/ela-research/pull/83) closed without merge on 9 December 2026; no result is claimed. AD Workbench access is unverified and author inputs remain pending. See [Current findings](docs/CURRENT_FINDINGS.md#what-would-enable-further-work). No fresh external-access or mailbox check is implied by this documentation update.
 
 ## Documentation and provenance
 

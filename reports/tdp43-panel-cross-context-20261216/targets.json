@@ -1,0 +1,142 @@
+[
+  {
+    "gene": "RAP1GAP",
+    "role": "canonical",
+    "coordinates": [
+      "chr1",
+      21598503,
+      21599493,
+      "-"
+    ]
+  },
+  {
+    "gene": "RAP1GAP",
+    "role": "cryptic_assay",
+    "coordinates": [
+      "chr1",
+      21598821,
+      21599493,
+      "-"
+    ]
+  },
+  {
+    "gene": "SYT7",
+    "role": "cryptic_other_qpcr",
+    "coordinates": [
+      "chr11",
+      61547309,
+      61547529,
+      "-"
+    ]
+  },
+  {
+    "gene": "SYT7",
+    "role": "canonical",
+    "coordinates": [
+      "chr11",
+      61547309,
+      61551383,
+      "-"
+    ]
+  },
+  {
+    "gene": "SYT7",
+    "role": "cryptic_assay",
+    "coordinates": [
+      "chr11",
+      61547621,
+      61551383,
+      "-"
+    ]
+  },
+  {
+    "gene": "UNC13A",
+    "role": "cryptic_common",
+    "coordinates": [
+      "chr19",
+      17641557,
+      17642413,
+      "-"
+    ]
+  },
+  {
+    "gene": "UNC13A",
+    "role": "canonical",
+    "coordinates": [
+      "chr19",
+      17641557,
+      17642844,
+      "-"
+    ]
+  },
+  {
+    "gene": "UNC13A",
+    "role": "cryptic_short",
+    "coordinates": [
+      "chr19",
+      17642542,
+      17642844,
+      "-"
+    ]
+  },
+  {
+    "gene": "UNC13A",
+    "role": "cryptic_long",
+    "coordinates": [
+      "chr19",
+      17642592,
+      17642844,
+      "-"
+    ]
+  },
+  {
+    "gene": "KALRN",
+    "role": "cryptic_assay",
+    "coordinates": [
+      "chr3",
+      124700034,
+      124701092,
+      "+"
+    ]
+  },
+  {
+    "gene": "KALRN",
+    "role": "canonical",
+    "coordinates": [
+      "chr3",
+      124700034,
+      124702037,
+      "+"
+    ]
+  },
+  {
+    "gene": "KALRN",
+    "role": "cryptic_other_predicted",
+    "coordinates": [
+      "chr3",
+      124701256,
+      124702037,
+      "+"
+    ]
+  },
+  {
+    "gene": "STMN2",
+    "role": "cryptic_assay",
+    "coordinates": [
+      "chr8",
+      79611215,
+      79616821,
+      "+"
+    ]
+  },
+  {
+    "gene": "STMN2",
+    "role": "canonical",
+    "coordinates": [
+      "chr8",
+      79611215,
+      79636801,
+      "+"
+    ]
+  }
+]

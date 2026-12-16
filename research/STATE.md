@@ -1,4 +1,9 @@
-# Current research state — 15 December 2026
+# Current research state — 16 December 2026
+
+## Research cycle paused — 16 December 2026
+
+Owner requested a pause. [Five-gene panel closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md) records exploratory GTEx, NYGC, GSE245513, GSE136366 and mouse recovery observations, Guo source lineage and exact GRCh38 coordinate audit. Key decisions: STMN2/KALRN strong partial correction in one neuronal perturbation model; RAP1GAP weak unadjusted single-edge cervical signal, no lumbar replication; corrected SYT7 candidate labels need final supplement confirmation. Joint cervical coverage fails the classifier gate. Human neuronal baseline–loss–true restoration RNA-seq source remains unadmitted; HeLa and mouse contrasts do not close this question. Existing AARS_2 and circular UNC13A records unchanged. Aggregate-only disclosure; no personal/source-private data or correspondence published. No new compute launch, spend, contact or analysis scheduled. Further work only on explicit restart, with enabling inputs in BACKLOG.
+
 
 ## Script organisation tooling — 15 December 2026
 

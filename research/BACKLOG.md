@@ -1,4 +1,9 @@
-# Current backlog — 15 December 2026
+# Current backlog — 16 December 2026
+
+## Paused — restart conditions for five-gene panel (16 December 2026)
+
+[Closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md). No executable task is scheduled. If the owner restarts: (1) verify Guo final methods/supplement and SYT7 assay labels, resolve the second RAP1GAP boundary; (2) admit an adequately covered human neuronal loss/re-expression time series with documented nuclear TDP-43, verified biological units and matched controls; (3) retain the existing UNC13A matched-history proposal and separate circular/linear measurements, not a duplicate novelty claim; (4) independent tissue with adequate coverage and junction-level specificity controls, especially RAP1GAP, KALRN and UNC13A. No classifier without joint coverage ≥30 donors/group, no new fit of same NYGC donors as independent replication. Historical tasks below remain conditional and are not authorisation to execute or spend.
+
 
 ## Script organisation follow-ups — 15 December 2026
 
