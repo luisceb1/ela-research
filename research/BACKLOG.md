@@ -1,5 +1,11 @@
 # Current backlog — 15 December 2026
 
+## Three-library pilot closed — 16 December 2026
+
+The pilot is **closed**. Both pre-registered questions it could answer are answered: the STMN2 recovery gate passes on real postmortem reads (run [49572433497](https://github.com/luisceb1/ela-research/actions/runs/49572433497)) and the AARS1 co-detection check is done (run [49783689915](https://github.com/luisceb1/ela-research/actions/runs/49783689915); [report](../reports/aars1-realread-20261216/REPORT.md)). UNC13A is recorded as untestable at this depth, with the bound stated. Cumulative estimated spend EUR 2.91 of the EUR 5.00 envelope; **remaining EUR 2.09, below the EUR 2.34 launch rule, so no further launch is permitted without a new owner decision**. No server, primary IP or SSH key remains (verified by the `verify-cleanup` job and by the Hetzner API); the owner must still confirm the Hetzner console, which the agent cannot see. The `launch-7` private key is spent. The sealed artifact of run 49783689915 expires on GitHub about 23 December 2026, after which no further count can be taken from it without a new run.
+
+No extension follows from this closure. Expanding to a cohort needs the [pre-registration](plans/2026-12-15-three-pilot-expansion.md), a new envelope, and a question the [novelty check](../reports/cryptic-panel-novelty-20261216/REPORT.md) does not already place in Brown et al. 2025 or Kanagawa et al. 2026.
+
 ## UNC13A in the same package — insufficient depth — 16 December 2026
 
 Counted at the owner's request from run 49783689915 ([report](../reports/aars1-realread-20261216/REPORT.md#unc13a-added-16-december-2026-same-sealed-package)): UNC13A cryptic up/down **0 / 0 in all three libraries**, canonical skip 13 / 23 / 9, reproducing run 49572433497 exactly; the whole window `chr19:17,641,000-17,643,500` holds exactly one junction per library, so there is no coordinate near-miss. Insufficient support, not absence: with 0 observed the 95% Poisson upper bound on expected reads is 3.0, bounding inclusion only below 18.7% / 11.5% / 25.0%, and an inclusion fraction under about 10% is fully compatible. Bulk lumbar cord does not express UNC13A deeply enough here to test it.
