@@ -53,7 +53,7 @@ This section narrows, for one workflow, the general ban on assuming costs. It au
 
 **Key handling (owner decision, 15 December 2026).** The owner generates every X25519 key pair and keeps the private key. The agent receives only public keys (64 hex characters), one per launch; to allow the retries above, the owner supplies up to two in advance. A public key is used for one launch only. The owner may paste a private key in chat only to let the agent read that one launch's sealed log; that key is then spent and is never reused. The agent never generates, stores or commits private keys, uses a pasted key only to list the package and read the worker log, and deletes any decrypted copy from its scratchpad after reading. With no unused public key from the owner, the agent launches nothing.
 
-## Spending authorisation — powered cohort expansion (owner decision, 15 December 2026)
+## Spending authorisation — powered cohort expansion (owner decision, 15 December 2026; envelope confirmed 16 December 2026)
 
 Like the section above, this narrows the general ban on assuming costs for one workflow and
 authorises nothing else. The owner merged it on 15 December 2026, so it is in effect and it
@@ -61,6 +61,12 @@ replaces the three-library EUR 5.00 ceiling as the governing envelope for this e
 section was finalised from the merged draft by a follow-up owner-merged PR that only removed the
 draft wording and corrected the spend arithmetic below; it did not change the envelope, scope or
 any rule.)
+
+**Provenance of the EUR 15.00 figure.** The agent proposed it; the owner did not state it when
+merging the draft. The agent flagged that gap, and on 16 December 2026 the owner confirmed EUR 15.00
+in chat as their own figure ("Confirmo EUR 15"). The envelope is therefore an owner decision, not an
+agent estimate the owner merged without reading. Any increase above EUR 15.00 needs a new owner
+decision in this file; the agent never raises it.
 
 **Purpose.** Replace the single-replay three-library gate with a powered contrast now that the
 recovery gate has passed on real reads (run 49572433497; see

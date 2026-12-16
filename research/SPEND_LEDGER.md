@@ -2,7 +2,7 @@
 
 Estimates, not invoices. Rate used for estimates: the code's gross cap of EUR 0.56/h (`cloud.check_price`); the net reference in the README is EUR 0.4423/h and was not verified. IPv4 and traffic are not included. The owner must check the Hetzner console. Rules: [AGENTS.md](../AGENTS.md#spending-authorisation--three-library-pilot-owner-decision-15-december-2026).
 
-Envelope: EUR 15.00 under the [powered-cohort amendment](../AGENTS.md#spending-authorisation--powered-cohort-expansion-owner-decision-15-december-2026), which replaces the earlier EUR 5.00 three-library ceiling; the spend below counts against it. Cumulative estimated spend EUR 2.91; remaining EUR 12.09 — above the EUR 2.34 per-launch rule. Launching still requires the cohort profile code on `main`, the staged cohort manifest, and an unused owner-supplied X25519 public key.
+Envelope: EUR 15.00 under the [powered-cohort amendment](../AGENTS.md#spending-authorisation--powered-cohort-expansion-owner-decision-15-december-2026-envelope-confirmed-16-december-2026), which replaces the earlier EUR 5.00 three-library ceiling; the spend below counts against it. Cumulative estimated spend EUR 2.91; remaining EUR 12.09 — above the EUR 2.34 per-launch rule. Launching still requires the cohort profile code on `main`, the staged cohort manifest, and an unused owner-supplied X25519 public key.
 
 | Date | Run | Workflow | Duration | Outcome | Estimated cost (EUR) | Remaining (EUR) |
 |---|---|---|---|---|---|---|
