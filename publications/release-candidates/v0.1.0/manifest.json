@@ -2,8 +2,8 @@
   "schema_version": 1,
   "candidate": "v0.1.0",
   "status": "curated-deposit-candidate-not-published",
-  "baseline_commit": "a04cd2101561cce4dea1df60bfb8703dcf7505dd",
-  "baseline_commit_url": "https://github.com/luisceb1/ela-research/commit/a04cd2101561cce4dea1df60bfb8703dcf7505dd",
+  "baseline_commit": "5694718982c542464bae895e39a4efb8b2503c31",
+  "baseline_commit_url": "https://github.com/luisceb1/ela-research/commit/5694718982c542464bae895e39a4efb8b2503c31",
   "verified_date": "2026-12-16",
   "repository": "https://github.com/luisceb1/ela-research",
   "website_deployment": {
@@ -19,128 +19,131 @@
   },
   "checks": [
     {
+      "name": "Offline reproducibility tests",
+      "run_id": 49853228997,
+      "run_attempt": 2,
+      "status": "success",
+      "url": "https://github.com/luisceb1/ela-research/actions/runs/49853228997",
+      "note": "Attempt 1 on this commit failed on one timing-dependent assertion in test_process_supervisor_v2 (peak_group_rss_bytes_sampled sampled as None); the same workflow passed on the nine preceding main commits and attempt 2 passed unchanged, so the failure is recorded as flaky, not a regression."
+    },
+    {
       "name": "Validate public findings catalog",
       "run_id": 49790505794,
       "status": "success",
-      "url": "https://github.com/luisceb1/ela-research/actions/runs/49790505794"
-    },
-    {
-      "name": "Offline reproducibility tests",
-      "run_id": 49790505766,
-      "status": "success",
-      "url": "https://github.com/luisceb1/ela-research/actions/runs/49790505766"
+      "url": "https://github.com/luisceb1/ela-research/actions/runs/49790505794",
+      "note": "Last run at the superseded baseline a04cd2101561cce4dea1df60bfb8703dcf7505dd. It did not re-run at this baseline; its result still applies because publications/catalog.json is byte-identical between the two baselines (git blob identity verified)."
     }
   ],
   "references": [
     {
       "path": "README.md",
       "git_blob_sha": "b1a26970eb4d0dde2ea935328d82387984c4270e",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/README.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/README.md"
     },
     {
       "path": "README.es.md",
       "git_blob_sha": "dcc44bba9425420a0076c0e4990eca378af130f8",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/README.es.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/README.es.md"
     },
     {
       "path": "CITATION.cff",
       "git_blob_sha": "b7451e893eb570ebd1ea12e2fc85136f9a1ab058",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/CITATION.cff"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/CITATION.cff"
     },
     {
       "path": "docs/MILESTONES.md",
       "git_blob_sha": "6d781bbdaefc292ea4efb4010789f9ce9c147b80",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/docs/MILESTONES.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/docs/MILESTONES.md"
     },
     {
       "path": "docs/CURRENT_FINDINGS.md",
       "git_blob_sha": "e95cbf3720d5173dbf0d9a53d95a164b409e37fe",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/docs/CURRENT_FINDINGS.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/docs/CURRENT_FINDINGS.md"
     },
     {
       "path": "docs/ENGLISH_GUIDE.md",
       "git_blob_sha": "0a976a2227c4e6593fadd8fe4df31223a586f5f8",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/docs/ENGLISH_GUIDE.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/docs/ENGLISH_GUIDE.md"
     },
     {
       "path": "publications/catalog.json",
       "git_blob_sha": "4d8d8811f4e96f7925bb6edca4a003de97cd4a75",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/publications/catalog.json"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/publications/catalog.json"
     },
     {
       "path": "reproduction/stmn2-six-libraries/README.md",
       "git_blob_sha": "c1be00b766319d6b9cba1a7553be1ee9eb3a9294",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reproduction/stmn2-six-libraries/README.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reproduction/stmn2-six-libraries/README.md"
     },
     {
       "path": "reports/stmn2-hetzner-pilot-20261126/REPORT.md",
       "git_blob_sha": "74e3c38d29235d94fbdd68ddab71eaac0d162cca",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/stmn2-hetzner-pilot-20261126/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/stmn2-hetzner-pilot-20261126/REPORT.md"
     },
     {
       "path": "reports/tdp43-panel-cross-context-20261216/REPORT.md",
       "git_blob_sha": "b016df57e2dd8f79478f29d653655928c3b51b39",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/tdp43-panel-cross-context-20261216/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/tdp43-panel-cross-context-20261216/REPORT.md"
     },
     {
       "path": "reports/matr3-splicing-loss-screen-20261215/REPORT.md",
       "git_blob_sha": "7bbfc1499c0712a045c6878107538d8642b1bcea",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/matr3-splicing-loss-screen-20261215/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/matr3-splicing-loss-screen-20261215/REPORT.md"
     },
     {
       "path": "reports/private-three-pilot-run-20261215/REPORT.md",
       "git_blob_sha": "ee256aba14e43c475f97be1be9b74b9ed1990c9f",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/private-three-pilot-run-20261215/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/private-three-pilot-run-20261215/REPORT.md"
     },
     {
       "path": "reports/emtab15433-thinning-20261209/REPORT.md",
       "git_blob_sha": "44c11f70994c1dfdb3fb25288067e9c7e65af41f",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/emtab15433-thinning-20261209/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/emtab15433-thinning-20261209/REPORT.md"
     },
     {
       "path": "reports/fus-p525l-rpkm-20261209/REPORT.md",
       "git_blob_sha": "425b1ac082a0aeff279f04dee7f033be71c6c783",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/fus-p525l-rpkm-20261209/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/fus-p525l-rpkm-20261209/REPORT.md"
     },
     {
       "path": "reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md",
       "git_blob_sha": "4afdb858726f937e3546979b61e73134b213077d",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md"
     },
     {
       "path": "reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md",
       "git_blob_sha": "22083e07509d2fe4fd5736c80d412a83ebf3a324",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/emtab15433-metadata-intake-20261126/FINAL_REPORT.md"
     },
     {
       "path": "reports/pfkp-context-audit-20261127/REPORT.md",
       "git_blob_sha": "3b03c98f65cec2cb01761c6a45dfe7c1342f9bce",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/pfkp-context-audit-20261127/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/pfkp-context-audit-20261127/REPORT.md"
     },
     {
       "path": "reports/cross-study-proteomics-audit-20261126/REPORT.md",
       "git_blob_sha": "40b7be9f00710c91a454a7e59b50cf3f6ad477d1",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/cross-study-proteomics-audit-20261126/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/cross-study-proteomics-audit-20261126/REPORT.md"
     },
     {
       "path": "reports/integrated-evidence-audit-20261126/REPORT.md",
       "git_blob_sha": "c7feb374f5f29edbf375c177deea1a2a452bec03",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/integrated-evidence-audit-20261126/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/integrated-evidence-audit-20261126/REPORT.md"
     },
     {
       "path": "reports/unc13a-sals-motor-neuron-supplement-20261126/REPORT.md",
       "git_blob_sha": "a3176ce59adc8fc71a1219014056c53d6f8f8e41",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/unc13a-sals-motor-neuron-supplement-20261126/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/unc13a-sals-motor-neuron-supplement-20261126/REPORT.md"
     },
     {
       "path": "reports/stmn2-real-replay-20261118/REPORT.md",
       "git_blob_sha": "4c8c9e4349bb017ee64ec40105e0f44ef7500bb9",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/stmn2-real-replay-20261118/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/stmn2-real-replay-20261118/REPORT.md"
     },
     {
       "path": "reports/k26-conditional-replay-20261111/REPORT.md",
       "git_blob_sha": "3cd6a5f1e92d64d0c372648b43cc9fb8b5094c33",
-      "url": "https://github.com/luisceb1/ela-research/blob/a04cd2101561cce4dea1df60bfb8703dcf7505dd/reports/k26-conditional-replay-20261111/REPORT.md"
+      "url": "https://github.com/luisceb1/ela-research/blob/5694718982c542464bae895e39a4efb8b2503c31/reports/k26-conditional-replay-20261111/REPORT.md"
     }
   ],
   "entries": [
@@ -276,5 +279,12 @@
     "verify every cited resource and reproducibility scope",
     "confirm release artifact bytes and SHA-256",
     "external review not claimed"
-  ]
+  ],
+  "baseline_update": {
+    "previous_baseline_commit": "a04cd2101561cce4dea1df60bfb8703dcf7505dd",
+    "updated_on": "2026-12-16",
+    "reason": "Owner asked to move the pinned baseline to current main after four merges (#177, #178, #179, #180) and this deposit's own merge (#176).",
+    "blob_identities_rechecked": "All 22 references and all 13 entry reports resolve to identical git blob SHAs at both baselines; none changed, and no referenced path is missing.",
+    "archive_status": "STALE. The previously built ELA_Research_v0.1.0_Zenodo_candidate.zip (48,204 bytes, SHA-256 5015fb22ab5c7dd6cc270c6290a03dc30a1a2b290562ca2758c914388e11e51b) and the SHA256SUMS in this directory describe the superseded baseline. EVIDENCE.md and manifest.json have changed, so the archive must be rebuilt and its PDF re-rendered before any deposit; SHA256SUMS was deliberately left untouched so verify_release.py keeps working against the archive it actually describes."
+  }
 }
