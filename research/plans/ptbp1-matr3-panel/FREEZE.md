@@ -16,3 +16,27 @@ PubMed (15 December 2026) shows no archive-wide screen of PTBP1- or MATR3-regula
 
 ## Hashes
 Computed over the two frozen tables (see SHA256SUMS). Editing either table changes its hash and breaks this record, which is the point.
+
+## MATR3 events frozen at hg19 (15 December 2026)
+`events_matr3_hg19.tsv` holds the 10 MATR3-repressed cassette exons extracted from Coelho 2015 Supplementary Table S3 (file embj0034-0653-sd4.xlsx, obtained via Europe PMC on www.ebi.ac.uk). Deterministic selection rule: event class "Cassette Exon"; single-interval hg19 inclusion and skip junctions present; mean HJAY inclusion in MATR3-knockdown (G5-7/M3) greater than in control (G1-3/C2), i.e. MATR3-repressed; ranked by inclusion increase on knockdown; top 10 (of 248 qualifying). Effect sizes (ctrl %, KD %, delta) are copied from the table.
+
+hg38 coordinates were filled by UCSC liftOver (chain `hg19ToHg38.over.chain.gz` from hgdownload.soe.ucsc.edu, converted with the `pyliftover` Python package; both junction endpoints mapped uniquely for all 10 events). `coord_status=hg38_frozen`. PTBP1 and the PTBP1/MATR3-overlap and exonized-TE events (Attig 2018) are not yet extracted and remain pending; the MATR3 cassette-exon panel below is frozen and query-ready once the owner approves running the screen.
+
+## PTBP1 events: not frozen — source supplements not accessible (15 December 2026)
+The PTBP1-repressed cryptic/cassette exon coordinates could not be frozen from openly accessible sources this session:
+- **Attig 2018 (PMID 30078707)**: the Europe PMC package holds only figures and Table S5, which is a genome-wide annotation of *all* L1 LINE elements (seqnames/start/end/.../hg38 column), not a list of PTBP1-repressed exonization events with effect sizes. The quantified tables (S1–S4) are not in the package.
+- **Ling et al. 2016 (PMID 27681424, "PTBP1 and PTBP2 Repress Nonconserved Cryptic Exons")**, the ideal conceptual source (direct PTBP1 analog of TDP-43 cryptic exons, same lab as SnapMine): the article is in PMC as an author manuscript but is **not** open-access in Europe PMC, and its supplement `NIHMS813368-supplement-1.xlsx` is not served without a browser captcha. Assembly (hg19 vs mm) also unconfirmed.
+- **Coelho 2015** supplies MATR3 events only; no standalone PTB(P1) splicing table.
+
+To freeze PTBP1, the owner can supply one of: Ling 2016 `NIHMS813368-supplement-1.xlsx`, or Attig 2018 Tables S1–S4, or allow a host that serves them. Alternatively the screen can run with the frozen MATR3 panel alone — MATR3 is the cleaner target (no physiological-downregulation confound), so a MATR3-only first pass is scientifically reasonable.
+
+## Screen executed — MATR3 arm (15 December 2026)
+The MATR3-only screen was run (owner-approved) on public Snaptron/recount3 data; see
+[report](../../../reports/matr3-splicing-loss-screen-20261215/REPORT.md) and `screen/`
+(scripts, frozen junction triplets, per-gate result tables, `DATA_PROVENANCE.txt`,
+`screen/SHA256SUMS`). Outcome: the four-reporter panel (SETD5, ZBTB38, PLEKHA3, PIGX) passes the
+MATR3-knockdown positive-control gate with replication across three independent systems, but the
+blind discovery sweep is confounded by neural-tissue identity and the ALS-vs-healthy contrast is
+null. ST7/KIAA1712 were dropped at the specificity gate (constitutive in normal tissue), DDAH1 for
+a mis-formed triplet, NEDD9/PNPLA8 at junction resolution. The panel is a validated knockdown
+reporter, not a blind context flag.

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the specific report and pinned repository commit in addition to this citation."
+title: "ELA Research: reproducible computational research on TDP-43-associated RNA splicing"
+authors:
+  - family-names: "Cebrián Fraile"
+    given-names: "Luis"
+type: software
+repository-code: "https://github.com/luisceb1/ela-research"
+url: "https://www.cebr.xyz/ela/en"
+keywords:
+  - amyotrophic lateral sclerosis
+  - TDP-43
+  - RNA splicing
+  - reproducibility

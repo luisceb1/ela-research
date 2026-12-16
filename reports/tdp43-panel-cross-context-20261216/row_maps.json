@@ -1,0 +1,485 @@
+{
+  "NYGC": {
+    "rows": 12653421,
+    "columns": 2256,
+    "hits": [
+      {
+        "gene": "RAP1GAP",
+        "role": "canonical",
+        "matrix_row_1based": 213015,
+        "coordinates": [
+          "chr1",
+          21598503,
+          21599493,
+          "-"
+        ]
+      },
+      {
+        "gene": "RAP1GAP",
+        "role": "cryptic_assay",
+        "matrix_row_1based": 213022,
+        "coordinates": [
+          "chr1",
+          21598821,
+          21599493,
+          "-"
+        ]
+      },
+      {
+        "gene": "SYT7",
+        "role": "cryptic_other_qpcr",
+        "matrix_row_1based": 1990678,
+        "coordinates": [
+          "chr11",
+          61547309,
+          61547529,
+          "-"
+        ]
+      },
+      {
+        "gene": "SYT7",
+        "role": "cryptic_assay",
+        "matrix_row_1based": 1990684,
+        "coordinates": [
+          "chr11",
+          61547309,
+          61551383,
+          "-"
+        ]
+      },
+      {
+        "gene": "SYT7",
+        "role": "canonical",
+        "matrix_row_1based": 1990696,
+        "coordinates": [
+          "chr11",
+          61547621,
+          61551383,
+          "-"
+        ]
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_common",
+        "matrix_row_1based": 5748565,
+        "coordinates": [
+          "chr19",
+          17641557,
+          17642413,
+          "-"
+        ]
+      },
+      {
+        "gene": "UNC13A",
+        "role": "canonical",
+        "matrix_row_1based": 5748567,
+        "coordinates": [
+          "chr19",
+          17641557,
+          17642844,
+          "-"
+        ]
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_short",
+        "matrix_row_1based": 5748582,
+        "coordinates": [
+          "chr19",
+          17642542,
+          17642844,
+          "-"
+        ]
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_long",
+        "matrix_row_1based": 5748583,
+        "coordinates": [
+          "chr19",
+          17642592,
+          17642844,
+          "-"
+        ]
+      },
+      {
+        "gene": "KALRN",
+        "role": "cryptic_assay",
+        "matrix_row_1based": 8339691,
+        "coordinates": [
+          "chr3",
+          124700034,
+          124701092,
+          "+"
+        ]
+      },
+      {
+        "gene": "KALRN",
+        "role": "canonical",
+        "matrix_row_1based": 8339694,
+        "coordinates": [
+          "chr3",
+          124700034,
+          124702037,
+          "+"
+        ]
+      },
+      {
+        "gene": "KALRN",
+        "role": "cryptic_other_predicted",
+        "matrix_row_1based": 8339703,
+        "coordinates": [
+          "chr3",
+          124701256,
+          124702037,
+          "+"
+        ]
+      },
+      {
+        "gene": "STMN2",
+        "role": "cryptic_assay",
+        "matrix_row_1based": 11305494,
+        "coordinates": [
+          "chr8",
+          79611215,
+          79616821,
+          "+"
+        ]
+      },
+      {
+        "gene": "STMN2",
+        "role": "canonical",
+        "matrix_row_1based": 11305503,
+        "coordinates": [
+          "chr8",
+          79611215,
+          79636801,
+          "+"
+        ]
+      }
+    ],
+    "missing": [],
+    "RR_sha256": "8e85d1504320652ee5e14eb0a8041005bed0d5fd2b92dddfbdae11ab9ba43c32",
+    "ID_sha256": "818e14f42e7a42c5da6b6d482d7f45daacb56d4ce5d6879f0d39efd4073fcd6e"
+  },
+  "Roche": {
+    "rows": 1987003,
+    "columns": 21,
+    "targets": [
+      {
+        "gene": "RAP1GAP",
+        "role": "canonical",
+        "coordinates": [
+          "chr1",
+          21598503,
+          21599493,
+          "-"
+        ],
+        "matrix_row_1based": 26290
+      },
+      {
+        "gene": "RAP1GAP",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr1",
+          21598821,
+          21599493,
+          "-"
+        ],
+        "matrix_row_1based": 26293
+      },
+      {
+        "gene": "SYT7",
+        "role": "cryptic_other_qpcr",
+        "coordinates": [
+          "chr11",
+          61547309,
+          61547529,
+          "-"
+        ],
+        "matrix_row_1based": 311695
+      },
+      {
+        "gene": "SYT7",
+        "role": "canonical",
+        "coordinates": [
+          "chr11",
+          61547309,
+          61551383,
+          "-"
+        ],
+        "matrix_row_1based": 311698
+      },
+      {
+        "gene": "SYT7",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr11",
+          61547621,
+          61551383,
+          "-"
+        ],
+        "matrix_row_1based": 311703
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_common",
+        "coordinates": [
+          "chr19",
+          17641557,
+          17642413,
+          "-"
+        ],
+        "matrix_row_1based": 878955
+      },
+      {
+        "gene": "UNC13A",
+        "role": "canonical",
+        "coordinates": [
+          "chr19",
+          17641557,
+          17642844,
+          "-"
+        ],
+        "matrix_row_1based": 878957
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_short",
+        "coordinates": [
+          "chr19",
+          17642542,
+          17642844,
+          "-"
+        ],
+        "matrix_row_1based": 878960
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_long",
+        "coordinates": [
+          "chr19",
+          17642592,
+          17642844,
+          "-"
+        ],
+        "matrix_row_1based": 878961
+      },
+      {
+        "gene": "KALRN",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr3",
+          124700034,
+          124701092,
+          "+"
+        ],
+        "matrix_row_1based": 1277913
+      },
+      {
+        "gene": "KALRN",
+        "role": "canonical",
+        "coordinates": [
+          "chr3",
+          124700034,
+          124702037,
+          "+"
+        ],
+        "matrix_row_1based": 1277915
+      },
+      {
+        "gene": "KALRN",
+        "role": "cryptic_other_predicted",
+        "coordinates": [
+          "chr3",
+          124701256,
+          124702037,
+          "+"
+        ],
+        "matrix_row_1based": 1277919
+      },
+      {
+        "gene": "STMN2",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr8",
+          79611215,
+          79616821,
+          "+"
+        ],
+        "matrix_row_1based": 1775446
+      },
+      {
+        "gene": "STMN2",
+        "role": "canonical",
+        "coordinates": [
+          "chr8",
+          79611215,
+          79636801,
+          "+"
+        ],
+        "matrix_row_1based": 1775453
+      }
+    ]
+  },
+  "HeLa": {
+    "rows": 480157,
+    "columns": 6,
+    "targets": [
+      {
+        "gene": "RAP1GAP",
+        "role": "canonical",
+        "coordinates": [
+          "chr1",
+          21598503,
+          21599493,
+          "-"
+        ],
+        "matrix_row_1based": 7657
+      },
+      {
+        "gene": "RAP1GAP",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr1",
+          21598821,
+          21599493,
+          "-"
+        ],
+        "matrix_row_1based": 7658
+      },
+      {
+        "gene": "SYT7",
+        "role": "cryptic_other_qpcr",
+        "coordinates": [
+          "chr11",
+          61547309,
+          61547529,
+          "-"
+        ],
+        "matrix_row_1based": 78745
+      },
+      {
+        "gene": "SYT7",
+        "role": "canonical",
+        "coordinates": [
+          "chr11",
+          61547309,
+          61551383,
+          "-"
+        ],
+        "matrix_row_1based": 78746
+      },
+      {
+        "gene": "SYT7",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr11",
+          61547621,
+          61551383,
+          "-"
+        ],
+        "matrix_row_1based": 78748
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_common",
+        "coordinates": [
+          "chr19",
+          17641557,
+          17642413,
+          "-"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "UNC13A",
+        "role": "canonical",
+        "coordinates": [
+          "chr19",
+          17641557,
+          17642844,
+          "-"
+        ],
+        "matrix_row_1based": 240272
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_short",
+        "coordinates": [
+          "chr19",
+          17642542,
+          17642844,
+          "-"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "UNC13A",
+        "role": "cryptic_long",
+        "coordinates": [
+          "chr19",
+          17642592,
+          17642844,
+          "-"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "KALRN",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr3",
+          124700034,
+          124701092,
+          "+"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "KALRN",
+        "role": "canonical",
+        "coordinates": [
+          "chr3",
+          124700034,
+          124702037,
+          "+"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "KALRN",
+        "role": "cryptic_other_predicted",
+        "coordinates": [
+          "chr3",
+          124701256,
+          124702037,
+          "+"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "STMN2",
+        "role": "cryptic_assay",
+        "coordinates": [
+          "chr8",
+          79611215,
+          79616821,
+          "+"
+        ],
+        "matrix_row_1based": null
+      },
+      {
+        "gene": "STMN2",
+        "role": "canonical",
+        "coordinates": [
+          "chr8",
+          79611215,
+          79636801,
+          "+"
+        ],
+        "matrix_row_1based": null
+      }
+    ]
+  }
+}

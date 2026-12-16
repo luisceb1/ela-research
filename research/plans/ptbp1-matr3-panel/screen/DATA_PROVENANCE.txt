@@ -1,0 +1,6 @@
+srav3h sample metadata snapshot used for discovery/positive-control rail_id mapping
+url=https://snaptron.cs.jhu.edu/srav3h/samples?all=1
+downloaded=2026-12-15
+rows=316450
+bytes=1123798771
+note: large (~1.1GB) sample-metadata TSV NOT committed; re-download to reproduce. Columns used: rail_id(1), external_id/run_acc(2), study/SRP(3), study_title(9), sample_attributes(24), sample_title(28).

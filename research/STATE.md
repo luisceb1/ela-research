@@ -1,4 +1,20 @@
-# Current research state — 15 December 2026
+# Current research state — 16 December 2026
+
+## Research cycle paused — 16 December 2026
+
+Owner requested a pause. [Five-gene panel closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md) records exploratory GTEx, NYGC, GSE245513, GSE136366 and mouse recovery observations, Guo source lineage and exact GRCh38 coordinate audit. Key decisions: STMN2/KALRN strong partial correction in one neuronal perturbation model; RAP1GAP weak unadjusted single-edge cervical signal, no lumbar replication; corrected SYT7 candidate labels need final supplement confirmation. Joint cervical coverage fails the classifier gate. Human neuronal baseline–loss–true restoration RNA-seq source remains unadmitted; HeLa and mouse contrasts do not close this question. Existing AARS_2 and circular UNC13A records unchanged. Aggregate-only disclosure; no personal/source-private data or correspondence published. No new compute launch, spend, contact or analysis scheduled. Further work only on explicit restart, with enabling inputs in BACKLOG.
+
+
+## Integrated decisions — 16 December 2026
+
+Documentation consolidation only; research pause remains in force. [Milestones](../docs/MILESTONES.md) record established technical contributions separately from exploratory and blocked questions. [Architecture](../docs/ARCHITECTURE.md) records the historical freeze and publishing gate.
+
+- [Three-library pilot](../reports/private-three-pilot-run-20261215/REPORT.md): run 49572433497 completed with positive/negative STMN2 anchors and verified cleanup. It is a technical recovery gate, not independent biological replication. Run 49783689915 was still executing at the review snapshot; do not infer its outcome or launch again. The spend ledger and authorisation cleanup remain in #169/#171; reconcile actual spend and cleanup before any additional dispatch.
+- [MATR3 screen](../reports/matr3-splicing-loss-screen-20261215/REPORT.md): controlled perturbations support a directional reporter; neural identity confounds the blind tissue screen. The matched-tissue ALS contrast and F115C splicing-repression prediction do not support the proposed claims. No disease-wide inference. PTBP1 arm still needs source supplements.
+- [Cryptic-panel novelty audit](../reports/cryptic-panel-novelty-20261216/REPORT.md): a generic multi-event NYGC lumbar panel overlaps Brown 2025 and Kanagawa 2026; no cohort expansion on that question. Kanagawa full text is an enabling input, not a verified independent cohort.
+- [Dattilo reading note](../reports/dattilo-2026-reading-20261216/NOTE.md): published circRNA tissue analysis and relative decay leave only a narrower matched-current-function, matched-history question. The proposal is collaborator-dependent and not original as a general concept. The revised unsent brief remains in PR #174, with outreach requiring a separate owner decision.
+- Prepared cohort profile code in PR #172 remains separate from this documentation change; no workflow, credentials, permissions or funding rules are activated. The frozen expansion plan is preserved as historical planning, no longer a recommended launch.
+- Public editorial candidates in this review are pending owner approval to merge the catalogue; the existing AARS_2 private-source aggregate record is not added to it. No data from private correspondence is republished.
 
 ## Script organisation tooling — 15 December 2026
 
