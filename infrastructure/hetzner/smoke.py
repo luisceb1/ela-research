@@ -17,6 +17,11 @@ LOCATION = "nbg1"
 SERVER_TYPE = "ccx33"
 LEASE_SECONDS = 45 * 60
 NAME = re.compile(r"ela-smoke-[0-9]+-[0-9]+\Z")
+# Run 49801404886 (expiry check, 16 December 2026) failed on a single
+# `GET /servers: HTTP 503` while the private-four step of the same job, which
+# already retried, succeeded seconds later. Mirrors private-four/cloud.py.
+TRANSIENT_HTTP = (429, 500, 502, 503, 504)
+REQUEST_RETRIES = 5
 
 
 class Cloud:
@@ -25,23 +30,38 @@ class Cloud:
             raise ValueError("HCLOUD_TOKEN is missing")
         self.token = token
 
-    def request(self, method, path, payload=None, missing_ok=False):
-        request = urllib.request.Request(
-            API + path,
-            data=None if payload is None else json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {self.token}",
-                     "Content-Type": "application/json"},
-            method=method,
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                body = response.read()
-                return json.loads(body) if body else {}
-        except urllib.error.HTTPError as error:
-            if missing_ok and error.code == 404:
-                return None
-            # API responses may contain secrets; log status only.
-            raise RuntimeError(f"Hetzner {method} {path.split('?')[0]}: HTTP {error.code}") from None
+    def request(self, method, path, payload=None, missing_ok=False, retries=None):
+        """Call the API. GET and DELETE are retried on transient errors (429, 5xx,
+        network); POST is not, so a retry can never create a second resource."""
+        if retries is None:
+            retries = REQUEST_RETRIES if method in ("GET", "DELETE") else 0
+        for attempt in range(retries + 1):
+            request = urllib.request.Request(
+                API + path,
+                data=None if payload is None else json.dumps(payload).encode(),
+                headers={"Authorization": f"Bearer {self.token}",
+                         "Content-Type": "application/json"},
+                method=method,
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    body = response.read()
+                    return json.loads(body) if body else {}
+            except urllib.error.HTTPError as error:
+                if missing_ok and error.code == 404:
+                    return None
+                # API responses may contain secrets; log status only.
+                failure = RuntimeError(
+                    f"Hetzner {method} {path.split('?')[0]}: HTTP {error.code}")
+                if error.code not in TRANSIENT_HTTP:
+                    raise failure from None
+            except (urllib.error.URLError, OSError) as error:
+                failure = RuntimeError(
+                    f"Hetzner {method} {path.split('?')[0]}: {type(error).__name__}")
+            if attempt == retries:
+                raise failure from None
+            print("Hetzner retry", method, path.split("?")[0], attempt + 1, flush=True)
+            time.sleep(min(5 * 2**attempt, 60))
 
     def managed(self, kind):
         page = 1
