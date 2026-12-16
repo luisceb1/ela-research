@@ -1,0 +1,264 @@
+{
+ "source": "NCBI E-utilities esearch, db=pubmed, sort=relevance",
+ "run_date": "2026-12-16",
+ "queries": [
+  {
+   "query": "(cryptic exon*[tiab]) AND (TDP-43[tiab]) AND (spinal cord[tiab]) AND (postmortem[tiab] OR post-mortem[tiab] OR autopsy[tiab])",
+   "count": 2,
+   "top_pmids": [
+    "40275359",
+    "43166555"
+   ]
+  },
+  {
+   "query": "(cryptic exon*[tiab]) AND (TDP-43[tiab]) AND (score[tiab] OR panel[tiab] OR signature[tiab] OR index[tiab]) AND (tissue[tiab] OR postmortem[tiab] OR post-mortem[tiab])",
+   "count": 5,
+   "top_pmids": [
+    "41332610",
+    "40715064",
+    "40501554",
+    "43166555",
+    "37527763"
+   ]
+  },
+  {
+   "query": "HDGFL2[tiab] AND cryptic[tiab]",
+   "count": 13,
+   "top_pmids": [
+    "42854693",
+    "38278991",
+    "38539264",
+    "40667053",
+    "39456026",
+    "39788898",
+    "36789434",
+    "39757935",
+    "43184217",
+    "43137248",
+    "38133681",
+    "41256466",
+    "39068448"
+   ]
+  },
+  {
+   "query": "(STMN2[tiab]) AND (cryptic[tiab] OR truncated[tiab]) AND (heterogeneity[tiab] OR negative[tiab] OR absent[tiab]) AND (ALS[tiab] OR amyotrophic[tiab])",
+   "count": 3,
+   "top_pmids": [
+    "43166555",
+    "42541567",
+    "42983891"
+   ]
+  },
+  {
+   "query": "(cryptic exon*[tiab] OR cryptic splicing[tiab]) AND (New York Genome Center[tiab] OR NYGC[tiab] OR Target ALS[tiab])",
+   "count": 0,
+   "top_pmids": []
+  },
+  {
+   "query": "(TDP-43[tiab]) AND (loss of function[tiab]) AND (RNA-seq[tiab]) AND (spinal cord[tiab]) AND (cryptic[tiab])",
+   "count": 1,
+   "top_pmids": [
+    "40275359"
+   ]
+  },
+  {
+   "query": "(cryptic exon*[tiab]) AND (TDP-43[tiab]) AND (meta-analysis[tiab] OR atlas[tiab] OR landscape[tiab] OR across[tiab]) AND (tissue*[tiab])",
+   "count": 13,
+   "top_pmids": [
+    "38277467",
+    "37694160",
+    "41332610",
+    "39305312",
+    "40501554",
+    "41860868",
+    "40715064",
+    "40478310",
+    "41256466",
+    "38585725",
+    "43166555",
+    "42983891",
+    "42926575"
+   ]
+  },
+  {
+   "query": "(AARS1[tiab] OR AARS[tiab]) AND (TDP-43[tiab]) AND (cryptic[tiab] OR splic*[tiab])",
+   "count": 0,
+   "top_pmids": []
+  },
+  {
+   "query": "(cryptic exon*[tiab]) AND (TDP-43[tiab]) AND (regional[tiab] OR region*[tiab] OR cervical[tiab] OR lumbar[tiab]) AND (ALS[tiab] OR amyotrophic[tiab])",
+   "count": 14,
+   "top_pmids": [
+    "38443601",
+    "37605276",
+    "41120751",
+    "41332610",
+    "38895380",
+    "38641715",
+    "38313254",
+    "41490046",
+    "41832177",
+    "41256466",
+    "42818787",
+    "40275359",
+    "38723906",
+    "43166555"
+   ]
+  },
+  {
+   "query": "(TDP-43[tiab]) AND (cryptic[tiab]) AND (sensitivity[tiab] OR marker*[tiab]) AND (KALRN[tiab] OR AGRN[tiab] OR CAMK2B[tiab] OR HDGFL2[tiab] OR ELAVL3[tiab] OR SYT7[tiab])",
+   "count": 9,
+   "top_pmids": [
+    "42854693",
+    "38539264",
+    "37605276",
+    "40949955",
+    "42234776",
+    "43137248",
+    "41256466",
+    "42789089",
+    "42619804"
+   ]
+  },
+  {
+   "query": "(cryptic[tiab]) AND (TDP-43[tiab]) AND (bulk RNA-seq[tiab] OR bulk RNA sequencing[tiab] OR transcriptom*[tiab]) AND (postmortem[tiab] OR post-mortem[tiab] OR autopsy[tiab] OR tissue[tiab]) AND (2022:2026[dp])",
+   "count": 12,
+   "top_pmids": [
+    "38277467",
+    "37694160",
+    "42779765",
+    "40715064",
+    "38585725",
+    "40478310",
+    "41803120",
+    "38641715",
+    "40275359",
+    "42789089",
+    "37527763",
+    "43166555"
+   ]
+  },
+  {
+   "query": "(cryptic splicing[tiab] OR cryptic exon*[tiab]) AND (TDP-43 pathology[tiab]) AND (quantif*[tiab] OR burden[tiab] OR load[tiab] OR proxy[tiab])",
+   "count": 11,
+   "top_pmids": [
+    "38175301",
+    "37605276",
+    "41332610",
+    "40501554",
+    "41860868",
+    "41832177",
+    "41256466",
+    "41952326",
+    "42063624",
+    "43136396",
+    "43166555"
+   ]
+  },
+  {
+   "query": "(STMN2[tiab]) AND (UNC13A[tiab]) AND (spinal cord[tiab]) AND (cryptic[tiab])",
+   "count": 1,
+   "top_pmids": [
+    "35567447"
+   ]
+  },
+  {
+   "query": "(cryptic exon*[tiab]) AND (TDP-43[tiab]) AND (sporadic[tiab]) AND (heterogene*[tiab] OR subtype*[tiab] OR subgroup*[tiab])",
+   "count": 6,
+   "top_pmids": [
+    "40707625",
+    "42541567",
+    "40275359",
+    "40661315",
+    "42983891",
+    "43166555"
+   ]
+  },
+  {
+   "query": "(TDP-43[tiab]) AND (cryptic[tiab]) AND (ALS[tiab]) AND (spinal cord[tiab]) AND (2024:2026[dp])",
+   "count": 7,
+   "top_pmids": [
+    "38891021",
+    "41120750",
+    "43137248",
+    "42316301",
+    "40275359",
+    "40661315",
+    "43166555"
+   ]
+  },
+  {
+   "query": "(cryptic peptide*[tiab] OR cryptic exon*[tiab]) AND (TDP-43[tiab]) AND (biomarker*[tiab]) AND (2023:2026[dp])",
+   "count": 24,
+   "top_pmids": [
+    "36922834",
+    "38278991",
+    "39788898",
+    "36789434",
+    "41332610",
+    "42779765",
+    "38895380",
+    "39757935",
+    "36747793",
+    "41256495",
+    "41121980",
+    "39069396",
+    "41256466",
+    "40478310",
+    "41612503",
+    "38308693",
+    "42541567",
+    "43184217",
+    "40661315",
+    "42698276",
+    "39114608",
+    "38401571",
+    "43088373",
+    "42926575"
+   ]
+  },
+  {
+   "query": "Newton[au] AND cryptic[tiab] AND TDP-43[tiab] AND 2026[dp]",
+   "count": 0,
+   "top_pmids": []
+  },
+  {
+   "query": "(alanyl-tRNA synthetase[tiab] OR AARS1[tiab] OR AARS[tiab]) AND (amyotrophic[tiab] OR ALS[tiab] OR TDP-43[tiab])",
+   "count": 6,
+   "top_pmids": [
+    "16278079",
+    "42029805",
+    "19208412",
+    "33827397",
+    "31862734",
+    "42967168"
+   ]
+  },
+  {
+   "query": "(RBM26[tiab] OR NCKAP1[tiab]) AND (TDP-43[tiab] OR cryptic[tiab])",
+   "count": 1,
+   "top_pmids": [
+    "43166555"
+   ]
+  },
+  {
+   "query": "(cryptic burden[tiab] OR cryptic splicing burden[tiab] OR splicing score[tiab]) AND (TDP-43[tiab])",
+   "count": 13,
+   "top_pmids": [
+    "38175301",
+    "36930682",
+    "41332610",
+    "40501554",
+    "41860868",
+    "41952326",
+    "43166555",
+    "42983891",
+    "41256466",
+    "38133681",
+    "27785573",
+    "43136396",
+    "43088373"
+   ]
+  }
+ ]
+}

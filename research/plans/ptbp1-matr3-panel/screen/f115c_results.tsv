@@ -1,0 +1,6 @@
+gene	untransf_mean	untransf_n	yfpctrl_mean	yfpctrl_n	MATR3wt_OE_mean	wt_n	F115C_OE_mean	f115c_n	d_WTOE_minus_yfpctrl	d_F115C_minus_WT
+SETD5	0.1566	3	0.1063	3	0.0508	3	0.0491	3	-0.0555	-0.0017
+ZBTB38	0.1704	3	0.1793	3	0.1056	2	0.1028	3	-0.0737	-0.0028
+PLEKHA3	0.0462	3	0.0405	3	0.0	3	0.0173	3	-0.0405	0.0173
+PIGX	0.0106	3	0.0	3	0.0	3	0.0103	3	0.0	0.0103
+C7orf44	0.7274	3	0.7226	3	0.4717	2	0.5818	2	-0.2509	0.1101

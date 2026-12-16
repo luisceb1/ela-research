@@ -1,37 +1,19 @@
-# Entrada española conservada
+# ELA Research — investigación computacional reproducible
 
-Esta es la versión española de entrada conservada al preparar la documentación inglesa el 11/11/2026. Sus referencias de estado son históricas. Para los resultados vigentes y la ruta de reproducción, consulta el [README actualizado en inglés](README.md), el [resumen científico](docs/CURRENT_FINDINGS.md) y la [guía de evidencia](docs/ENGLISH_GUIDE.md). Los informes originales en español se conservan sin cambios.
+[English](README.md) · [Explorador público](https://www.cebr.xyz/ela) · [Hallazgos](https://www.cebr.xyz/ela/hallazgos) · [Hitos](docs/MILESTONES.md)
 
----
+Proyecto independiente dirigido por Luis Cebrián Fraile, asistido por IA, dedicado a las consecuencias transcriptómicas de la pérdida de función nuclear de TDP-43, con especial atención a STMN2 y UNC13A. Utiliza fuentes públicas y preserva los resultados negativos y sus limitaciones. No se ha demostrado una nueva diana terapéutica, rescate neuronal funcional o beneficio clínico.
 
-# ELA — investigación computacional reproducible
+## Situación a 16 de diciembre de 2026
 
-Estudio de las consecuencias transcriptómicas de la pérdida nuclear de TDP-43, con foco en STMN2 y UNC13A. El proyecto reúne reproducciones técnicas, descriptivos y propuestas experimentales. No acredita una nueva diana, un tratamiento propio o beneficio clínico.
+- STMN2: reproducción técnica de seis bibliotecas de un único experimento; un control contrastado en otro servidor.
+- STMN2 y UNC13A: auditoría de 16 bibliotecas de un estudio publicado, con soporte de las uniones crípticas y limitaciones de cobertura e independencia.
+- Cinco genes: análisis descriptivo de STMN2, UNC13A, KALRN, RAP1GAP y SYT7 en tejido y modelos celulares. La respuesta parcial de determinadas uniones a una intervención experimental no prueba rescate funcional ni restauración de TDP-43.
+- MATR3: resultados de perturbación controlada y resultados negativos en la comparación tisular estudiada.
+- Investigación experimental pausada; próximos pasos condicionados a fuentes, controles y aprobación.
 
-## Estado y próxima tarea
+Consulta [evidencia vigente](docs/CURRENT_FINDINGS.md), [hitos](docs/MILESTONES.md), [guía de reproducción](docs/ENGLISH_GUIDE.md), [arquitectura](docs/ARCHITECTURE.md) y [catálogo de experimentos](research/catalog/README.md). El [plan de publicación](publications/RELEASE_PLAN.md) distingue entre resultados internos, candidatos editoriales y publicaciones aprobadas.
 
-Leer [AGENTS](AGENTS.md), [estado vigente](research/STATE.md), [evidencia](research/MASTER_EVIDENCE.md), [backlog](research/BACKLOG.md) y [protocolo](research/PROTOCOL.md), y comprobar las cabezas remotas antes de actuar.
+Los informes históricos originales no se han modificado. No es una guía de tratamiento ni una herramienta diagnóstica.
 
-Las PR #36, #38 y #39 están integradas. Hay dos continuaciones bloqueadas por datos: un manifiesto concreto Seddighi–AD Workbench para UNC13A y la tabla original K26 Fig.4d para reproducir eEPSC con su agrupación biológica. No repetir auditorías cerradas sin fuente nueva. Consultar [estado](research/STATE.md), [backlog](research/BACKLOG.md), [historial](research/history/README.md) e [inventario de scripts](research/SCRIPT_LIFECYCLE.md).
-
-## Resultados y límites
-
-- GEO/mapeo y corrección del parser: ejecutados. Las 21 uniones históricas no constituían un cribado exhaustivo válido.
-- Catálogo: 1901 claves; partición conjunta de referencia/autores 545 anotadas, 353 solo autores, 182 de identidad pendiente y 821 sin coincidencia en recursos limitados. No son 821 descubrimientos.
-- GSE126542/GSE121569: reproducción agregada e integridad técnica ejecutadas. DEXSeq no mide directamente las regiones CE contrastadas; no se ha reajustado el modelo inferencial.
-- SH-SY5Y: seis bibliotecas enlazadas a ENA; reanálisis conjunto de siete uniones bloqueado por cuatro alias y dos conflictos de hebra sin resolver.
-- Originalidad: revisión dirigida y propuesta UNC13A v0.4 como extensión conceptual. No validación funcional propia ni originalidad certificada.
-
-## Verificación
-
-```bash
-python -m pip install -r research/requirements-ci.txt
-python scripts/run_offline_tests.py --fail-on-skip --report test-results/offline.json
-python -m compileall -q scripts tests
-```
-
-La CI ejecuta la suite completa en Python 3.11/3.12 con PySAM/PyArrow fijados y exige cero omisiones. Publica informes de pruebas y versiones instaladas; los checks históricos conservan sus nombres y dependen de esa única matriz. Véase el [inventario y contrato de verificación](research/SCRIPT_LIFECYCLE.md). Consultar siempre el SHA correspondiente. Las pruebas de software no sustituyen replicación biológica. Los análisis reales requieren sus fuentes y dependencias fijadas en cada informe; una CI offline correcta no significa que se hayan redescargado y reejecutado todos los análisis.
-
-Originales fuera de git, en cachés reproducibles con URL/hash. Código e informes conservan comandos y límites. [Acta de integración](reports/integration-20261030/REPORT.md) e historial documental están separados del estado vigente.
-
-Sin datos clínicos personales, contactos, publicación externa, costes o laboratorio sin autorización. No inferencia con replicación inadecuada ni equivalencia entre cuentas, ARN funcional, proteína y recuperación neuronal. Esta integración concreta está autorizada; futuros merges o cierres de issues requieren la autorización aplicable.
+[Versión histórica española anterior a esta consolidación](https://github.com/luisceb1/ela-research/blob/7acf2c8e8a2af724c7fb074789249a76c8751948/README.es.md).

@@ -1,0 +1,52 @@
+{
+ "assembly": "hg38",
+ "convention": "STAR SJ.out.tab intron coordinates: start = first intron base, end = last intron base (1-based).",
+ "targets": {
+  "STMN2": {
+   "gene_strand": "+",
+   "cryptic": {
+    "chrom": "chr8",
+    "start": 79611215,
+    "end": 79616821,
+    "desc": "exon-1 donor to cryptic exon (truncated STMN2)",
+    "source": "reports/isoforms/junctions.tsv BambuTx9249 / event_matches.tsv; DOI 10.1186/s13024-025-00820-5"
+   },
+   "canonical": {
+    "chrom": "chr8",
+    "start": 79611215,
+    "end": 79636801,
+    "desc": "exon-1 to exon-2 (full-length)",
+    "source": "GENCODE v47 via reports/isoforms/junctions.tsv"
+   }
+  },
+  "UNC13A": {
+   "gene_strand": "-",
+   "cryptic_exon_hg38": {
+    "chrom": "chr19",
+    "start": 17642414,
+    "end": 17642541,
+    "desc": "128 bp cryptic exon; liftOver of hg19 chr19:17753223-17753350",
+    "source": "Almeida/Quadros 2024 & Koike 2023, DOI 10.1007/s00401-023-02655-0; UCSC liftOver hg19ToHg38 via pyliftover"
+   },
+   "cryptic_up": {
+    "chrom": "chr19",
+    "start": 17641557,
+    "end": 17642413,
+    "desc": "canonical intron start (STAR) to base before cryptic exon"
+   },
+   "cryptic_down": {
+    "chrom": "chr19",
+    "start": 17642542,
+    "end": 17642844,
+    "desc": "base after cryptic exon to canonical intron end"
+   },
+   "canonical": {
+    "chrom": "chr19",
+    "start": 17641557,
+    "end": 17642844,
+    "desc": "annotated intron (STAR intron coords) spanning (skipping) the cryptic exon; validated against run 49572433497 STAR output (uniq 9-23)",
+    "source": "GENCODE v47 via reports/isoforms/junctions.tsv"
+   }
+  }
+ }
+}

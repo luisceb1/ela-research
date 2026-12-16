@@ -1,8 +1,14 @@
 # ALS — reproducible computational research
 
-[Español](README.es.md) · [Current findings](docs/CURRENT_FINDINGS.md) · [English evidence and reproduction guide](docs/ENGLISH_GUIDE.md)
+[Español](README.es.md) · [Public explorer](https://www.cebr.xyz/ela/en) · [Milestones](docs/MILESTONES.md) · [Current findings](docs/CURRENT_FINDINGS.md) · [Reproduction guide](docs/ENGLISH_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md)
 
 Independent, AI-assisted research on the transcriptomic consequences of nuclear TDP-43 loss of function, focusing on **STMN2** and **UNC13A**. The project is directed by Luis Cebrián Fraile and uses public sources. It contains technical reproductions, exploratory analyses, source audits and experimental proposals. It has not demonstrated a new therapeutic target, neuronal rescue or clinical benefit.
+
+## Start here
+
+- **Researcher:** [current evidence and known limits](docs/CURRENT_FINDINGS.md), [milestones and open questions](docs/MILESTONES.md), [public findings](https://www.cebr.xyz/ela/en/findings).
+- **Reproducer:** [six-library STMN2 technical replay](reproduction/stmn2-six-libraries/README.md), [evidence and reproduction guide](docs/ENGLISH_GUIDE.md), [experiment catalogue](research/catalog/README.md).
+- **Contributor:** [contribution guidance](CONTRIBUTING.md), [architecture](docs/ARCHITECTURE.md), [citation metadata](CITATION.cff).
 
 ## Start with the current evidence
 
@@ -28,6 +34,12 @@ Read [STATE](research/STATE.md) for recent decisions and [BACKLOG](research/BACK
 | Was isolated UNC13A correction tested after a measured functional deficit? | In the six UNC13A-specific experiments inspected, treatment after a documented baseline deficit could not be established | Bounded documentary review; absent documentation does not establish absent deficit; multi-target row M-a has two rule readings |
 
 Read [Current findings](docs/CURRENT_FINDINGS.md) for the qualifications, source links and closed/open boundaries. The [English guide](docs/ENGLISH_GUIDE.md) links seven translated reports, their original Spanish texts, scripts, outputs and source manifests.
+
+## Current decisions
+
+The [NYGC panel novelty check](reports/cryptic-panel-novelty-20261216/REPORT.md) and [Dattilo reading note](reports/dattilo-2026-reading-20261216/NOTE.md) narrow the scientific programme: classification in the same cohort is not a new discovery, and the general circular RNA history concept is prior work. The [MATR3 screen](reports/matr3-splicing-loss-screen-20261215/REPORT.md) includes negative and confounded outcomes. The [three-library technical recovery pilot](reports/private-three-pilot-run-20261215/REPORT.md) establishes a functioning processing path, not a new biomarker.
+
+The current cycle is paused while documentation and prior results are reconciled. The first release is a **candidate**, not a released or peer-reviewed paper. See [release plan](publications/RELEASE_PLAN.md). No treatment, patient-level prediction or efficacy claim.
 
 ## Minimal STMN2 replay
 

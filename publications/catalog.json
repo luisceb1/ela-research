@@ -2,6 +2,75 @@
   "version": 1,
   "entries": [
     {
+      "id": "tdp43-five-gene-cross-context-20261216",
+      "date": "2026-12-16",
+      "status": "pending",
+      "title": {
+        "es": "Cinco genes asociados a TDP-43: respuestas diferentes en modelos neuronales",
+        "en": "Five TDP-43-associated genes: different responses in neuronal models"
+      },
+      "question": {
+        "es": "¿Se comportan de manera comparable STMN2, UNC13A, KALRN, RAP1GAP y SYT7 en tejido y modelos de perturbación?",
+        "en": "Do STMN2, UNC13A, KALRN, RAP1GAP and SYT7 behave comparably in tissue and perturbation models?"
+      },
+      "result": {
+        "es": "Reanálisis exploratorio con 14 uniones GRCh38. En GSE245513, dos gapmers y una intervención experimental CA producen respuestas distintas: con gapmer B y CA a 5 µM, el proxy de unión críptica pasa de 79,60 a 7,40 % (STMN2), de 95,54 a 3,99 % (KALRN, unión de ensayo) y de 69,15 a 72,40 % (UNC13A, unión común). RAP1GAP muestra señal cervical débil en NYGC, no replicada en lumbar. No hubo donantes cervicales con cobertura conjunta de los cinco genes.",
+        "en": "Exploratory reanalysis of 14 GRCh38 junctions. In GSE245513, two gapmers and an experimental CA intervention show different responses: with gapmer B and CA at 5 µM, the cryptic-junction proxy changes from 79.60 to 7.40% (STMN2), 95.54 to 3.99% (KALRN, assay edge), and 69.15 to 72.40% (UNC13A, common edge). RAP1GAP shows weak NYGC cervical support, not reproduced in lumbar cord. No cervical donors met joint coverage for all five genes."
+      },
+      "limitations": {
+        "es": "C/(C+N) es un proxy de uso local, no PSI ni cantidad absoluta. Un modelo neuronal humano, sin independencia de donantes verificada. CA no acredita restauración de TDP-43. SYT7 requiere verificar el suplemento final; RAP1GAP tiene una sola frontera resuelta. No existe aquí una serie humana neuronal basal–pérdida–restauración admitida, ni clasificador, rescate funcional, validación independiente o beneficio clínico.",
+        "en": "C/(C+N) is a local-use proxy, not PSI or absolute abundance. One human neuronal model; donor independence is unverified. CA does not establish restored TDP-43. SYT7 final supplement verification and a second RAP1GAP boundary are pending. No admitted human neuronal baseline–loss–restoration series, classifier, functional rescue, independent validation or clinical benefit."
+      },
+      "report": "reports/tdp43-panel-cross-context-20261216/REPORT.md",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245513"
+    },
+    {
+      "id": "matr3-perturbation-context-screen-20261215",
+      "date": "2026-12-15",
+      "status": "pending",
+      "title": {
+        "es": "MATR3: señal de perturbación controlada, no específica de ELA en el tejido estudiado",
+        "en": "MATR3: controlled perturbation signal, not ALS-specific in the examined tissue"
+      },
+      "question": {
+        "es": "¿Permite un panel de exones reprimidos por MATR3 detectar pérdida de función y distinguir ELA de controles en tejido?",
+        "en": "Can a panel of MATR3-repressed exons detect functional loss and distinguish ALS from controls in tissue?"
+      },
+      "result": {
+        "es": "SETD5 aumenta la inclusión en tres sistemas de perturbación con depleción de MATR3. Tres de los reporteros contribuyen al predominio de estudios neuronales en el cribado, pero la comparación ELA–control en el tejido estudiado no ofrece una elevación consistente. En el modelo de sobreexpresión H4, F115C conserva una respuesta de represión parecida a WT en los cuatro reporteros operativos.",
+        "en": "SETD5 inclusion increases in three MATR3-depletion perturbation systems. Three reporters contribute to the predominance of neuronal studies in the screen, but the ALS–control comparison in the examined tissue shows no consistent elevation. In the H4 overexpression model, F115C retains WT-like repression on the four operational reporters."
+      },
+      "limitations": {
+        "es": "Resultado exploratorio de conteos públicos preprocesados; identidad neuronal, cobertura, tamaños de grupos y diseño confunden la comparación. El control frontal tiene n=1. Sobreexpresión no equivale a mutación endógena; los resultados no excluyen otras funciones patológicas de MATR3 ni demuestran ausencia en ELA.",
+        "en": "Exploratory precomputed public counts; neural identity, coverage, group sizes and design confound comparison. Frontal cortex control n=1. Overexpression is not an endogenous mutation; results do not exclude other pathological MATR3 functions or establish absence in ALS."
+      },
+      "report": "reports/matr3-splicing-loss-screen-20261215/REPORT.md",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67196"
+    },
+    {
+      "id": "stmn2-three-library-technical-pilot-20261215",
+      "date": "2026-12-15",
+      "status": "partial",
+      "title": {
+        "es": "STMN2: piloto técnico con tres bibliotecas de médula lumbar",
+        "en": "STMN2: three-library lumbar cord technical pilot"
+      },
+      "question": {
+        "es": "¿Recupera el flujo de procesamiento la unión críptica de STMN2 en un control positivo conocido y no la detecta en el control negativo?",
+        "en": "Does the processing pipeline recover the STMN2 cryptic junction in a known positive control and not detect it in the negative control?"
+      },
+      "result": {
+        "es": "Tres bibliotecas de GSE153960 procesadas de extremo a extremo. Control positivo: 79 lecturas de mapeo único en la unión críptica y 332 en la canónica; negativo: 0 y 306. Una biblioteca candidata mostró 0 y 191. Se verificaron la generación del archivo cifrado y la limpieza del servidor en el informe original.",
+        "en": "Three GSE153960 libraries processed end to end. Positive control: 79 uniquely mapped cryptic-junction reads and 332 canonical; negative: 0 and 306. One candidate library showed 0 and 191. Sealed artifact and server cleanup were verified in the original report."
+      },
+      "limitations": {
+        "es": "Un solo archivo por grupo; piloto técnico, no cohorte ni réplica biológica independiente. El tejido lumbar post mortem es heterogéneo y cero lecturas crípticas no demuestra ausencia de patología TDP-43. No prueba sensibilidad diagnóstica, función neuronal ni eficacia clínica.",
+        "en": "One library per arm; technical pilot, not a cohort or independent biological replication. Postmortem lumbar tissue is heterogeneous and zero cryptic reads do not establish lack of TDP-43 pathology. No diagnostic sensitivity, neuronal function or clinical efficacy is demonstrated."
+      },
+      "report": "reports/private-three-pilot-run-20261215/REPORT.md",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960"
+    },
+    {
       "id": "emtab15433-retained-support-robustness",
       "date": "2026-12-09",
       "status": "partial",
@@ -64,8 +133,8 @@
         "en": "Candidate geometry calculated on NM_001080421.3, hg38, chr19, minus strand: exon 30-to-21 back-splice junction, 1-based exonic bases 17630145→17641556. Dattilo and Zhu preprints report differential persistence. Our algebraic analysis shows that retention at one time point cannot separately identify residual production and loss; two species can show different retention with identical loss constants. Eight synthetic checks of the mathematical identity passed."
       },
       "limitations": {
-        "es": "Coordenadas derivadas de anotación, no unión observada ni confirmada por los autores. Los preprints no son validación independiente de nuestra hipótesis. No se estimó vida media biológica ni se demostró memoria molecular. Se necesitan valores por preparación, calibración, controles de actividad actual e historias distintas, y validación independiente. Las comprobaciones sintéticas no son resultados experimentales.",
-        "en": "Annotation-derived coordinates, not an observed or author-confirmed junction. The preprints are not independent validation of our hypothesis. No biological half-life was estimated and molecular memory is unproven. Preparation-level values, calibration, current-activity controls with different histories, and independent validation are required. Synthetic checks are not experimental results."
+        "es": "Coordenadas derivadas de anotación, no unión observada ni confirmada por los autores. Los preprints no son validación independiente de nuestra hipótesis. No se estimó vida media biológica ni se demostró memoria molecular. Se necesitan valores por preparación, calibración, controles de actividad actual e historias distintas, y validación independiente. Las comprobaciones sintéticas no son resultados experimentales. Actualización 16/12/2026: el concepto de huella temporal ya se propone en Dattilo et al.; el preprint también analiza tejido NYGC y muestra persistencia diferencial relativa. La comparación adicional propuesta se limita a historias distintas a igual función nuclear actual, con control nunca depletado. Su valor incremental requiere revisión de los autores.",
+        "en": "Annotation-derived coordinates, not an observed or author-confirmed junction. The preprints are not independent validation of our hypothesis. No biological half-life was estimated and molecular memory is unproven. Preparation-level values, calibration, current-activity controls with different histories, and independent validation are required. Synthetic checks are not experimental results. Update 16 Dec 2026: Dattilo et al. already propose the temporal-footprint concept; their preprint also analyses NYGC tissue and shows relative differential persistence. The proposed incremental comparison is limited to different histories at equivalent current nuclear function, with a never-depleted control. Its value requires author review."
       },
       "report": "reports/unc13a-circular-geometry-20261208/KINETIC_IDENTIFIABILITY.md",
       "source": "https://doi.org/10.64898/2026.09.17.752342"

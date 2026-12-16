@@ -1,0 +1,31 @@
+hits_above_p90	n_reporters_covered	study	title	per_reporter_median
+3	4	SRP056477	Distinct brain transcriptome profiles in c9orf72-associated and sporad	SETD5:0.67(n28)* ZBTB38:0.13(n7) PLEKHA3:0.23(n35)* PIGX:0.13(n24)*
+3	4	SRP033725	RNA-sequencing of the brain transcriptome implicates dysregulation of 	SETD5:0.53(n14)* ZBTB38:0.04(n12) PLEKHA3:0.28(n12)* PIGX:0.15(n12)*
+3	4	SRP191427	The Caudate Nucleus Undergoes Dramatic and Unique Transcriptional Chan	SETD5:0.54(n44)* ZBTB38:0.13(n4) PLEKHA3:0.29(n53)* PIGX:0.12(n58)*
+3	4	SRP045638	LIBD Human DLPFC Development	SETD5:0.52(n61)* ZBTB38:0.06(n26) PLEKHA3:0.28(n60)* PIGX:0.14(n62)*
+3	4	SRP110159	Transcriptome analysis of the human retina	SETD5:0.68(n6)* ZBTB38:0.09(n3) PLEKHA3:0.26(n6)* PIGX:0.21(n6)*
+3	4	SRP076099	Homo sapiens Transcriptome or Gene expression	SETD5:0.54(n43)* ZBTB38:0.07(n30) PLEKHA3:0.26(n43)* PIGX:0.14(n40)*
+3	4	SRP108559	RNA sequencing data from tissue degradation in DLPFC	SETD5:0.54(n25)* ZBTB38:0.08(n8) PLEKHA3:0.40(n17)* PIGX:0.14(n15)*
+3	4	SRP112551	Whole-transcriptome brain expression and exon-usage profiling in major	SETD5:0.56(n41)* ZBTB38:0.07(n8) PLEKHA3:0.35(n31)* PIGX:0.12(n28)*
+3	4	SRP115571	RiboZero Gold paired-end RNA-seq data from postmortem tissue of the do	SETD5:0.55(n48)* ZBTB38:0.06(n45) PLEKHA3:0.33(n47)* PIGX:0.17(n43)*
+3	4	SRP026048	Global epigenomic reconfiguration during mammalian brain development	SETD5:0.53(n16)* ZBTB38:0.04(n10) PLEKHA3:0.31(n15)* PIGX:0.15(n16)*
+3	4	SRP072463	Transcriptome sequencing reveals aberrant alternative splicing in Hunt	SETD5:0.61(n14)* ZBTB38:0.13(n7) PLEKHA3:0.32(n14)* PIGX:0.15(n14)*
+3	3	SRP058181	mRNA-Seq expression and MS3 proteomics profiling of human post-mortem 	SETD5:0.51(n31)* PLEKHA3:0.26(n39)* PIGX:0.12(n46)*
+3	3	SRP043364	Human cortical transcriptome informs brain imaging	SETD5:0.57(n6)* PLEKHA3:0.29(n19)* PIGX:0.14(n30)*
+3	3	SRP188499	A large panel of isogenic APP and PSEN1 mutant human iPSC neurons reve	SETD5:0.53(n9)* PLEKHA3:0.33(n10)* PIGX:0.13(n11)*
+3	3	SRP051844	mRNA-Seq Expression profiling of human post-mortem BA9 brain tissue fo	SETD5:0.55(n36)* PLEKHA3:0.29(n44)* PIGX:0.12(n47)*
+3	3	SRP136794	DNA methylation in neurons from post-mortem brains in schizophrenia an	SETD5:0.56(n34)* PLEKHA3:0.20(n9)* PIGX:0.15(n4)*
+2	4	SRP120496	Glutaminolysis is a metabolic dependency in FLT3 ITD Acute Myeloid Leu	SETD5:0.15(n12) ZBTB38:0.46(n4)* PLEKHA3:0.22(n11)* PIGX:0.02(n9)
+2	4	SRP132816	Single-nucleus RNA sequencing of post-mortem brain tissue from Autism 	SETD5:0.48(n29)* ZBTB38:0.09(n11) PLEKHA3:0.32(n55)* PIGX:0.11(n33)
+2	4	ERP024341	single-cell RNA-seq of of dermal fibroblasts	SETD5:1.00(n3)* ZBTB38:0.50(n4)* PLEKHA3:0.00(n3) PIGX:0.00(n5)
+2	4	SRP148477	Single cell RNA sequencing of B cells from allergic individuals	SETD5:0.50(n4)* ZBTB38:1.00(n12)* PLEKHA3:0.00(n18) PIGX:0.00(n18)
+2	4	SRP216012	Hippocampal and neocortex transcriptome sequencing data from 17 mesial	SETD5:0.46(n27)* ZBTB38:0.12(n14) PLEKHA3:0.33(n26)* PIGX:0.08(n25)
+2	4	SRP048683	RNA-Seq of the corpus callosum from 12 individuals	SETD5:0.33(n12) ZBTB38:0.10(n12) PLEKHA3:0.23(n12)* PIGX:0.13(n11)*
+2	4	SRP150639	H3.3 K27M depletion increases differentiation and extends latency of d	SETD5:0.22(n49) ZBTB38:0.17(n9) PLEKHA3:0.23(n46)* PIGX:0.13(n33)*
+2	4	SRP041044	Integrative analyses reveal complexity of human brain transcriptome by	SETD5:0.49(n15)* ZBTB38:0.06(n4) PLEKHA3:0.29(n15)* PIGX:0.09(n15)
+2	4	SRP127180	Homo sapiens Transcriptome or Gene expression	SETD5:0.43(n40)* ZBTB38:0.10(n10) PLEKHA3:0.20(n25)* PIGX:0.06(n14)
+2	4	SRP151763	Integrated analysis of genetic variants regulating retinal transcripto	SETD5:0.55(n433)* ZBTB38:0.04(n7) PLEKHA3:0.43(n371)* PIGX:0.07(n194)
+2	4	SRP166340	Overexpression of UGT2B17 in MEC1 and JVM2 leukemia cell lines	SETD5:0.21(n6) ZBTB38:0.39(n4)* PLEKHA3:0.23(n6)* PIGX:0.02(n11)
+2	4	SRP151960	Unexpected similarities between C9ORF72 and sporadic forms of ALS/FTD 	SETD5:0.60(n77)* ZBTB38:0.10(n76) PLEKHA3:0.20(n72)* PIGX:0.11(n51)
+2	4	SRP149838	Displacement of WDR5 from chromatin by a pharmacological WIN site inhi	SETD5:0.15(n35) ZBTB38:0.43(n14)* PLEKHA3:0.23(n27)* PIGX:0.01(n35)
+2	4	SRP034831	RNAseq in Alzheimer''s Disease patients	SETD5:0.51(n17)* ZBTB38:0.10(n13) PLEKHA3:0.30(n13)* PIGX:0.08(n13)

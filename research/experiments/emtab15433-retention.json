@@ -1,0 +1,22 @@
+{
+  "matrix": "reports/emtab15433-metadata-intake-20261126/final_matrix.csv",
+  "git_blob": "0342e0fdd69fa25f754613c9e1482e4351664525",
+  "eligible_groups": 737407030,
+  "conditions": {
+    "control": ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"],
+    "TDP43_KD": ["C1", "C2", "C3", "C4", "D1", "D2", "D3", "D4"]
+  },
+  "fields": {
+    "canonical": ["UNC13A_canonical", "STMN2_canonical"],
+    "left": "UNC13A_cryptic_left",
+    "right": "UNC13A_cryptic_right",
+    "single": "STMN2_cryptic"
+  },
+  "threshold": 20,
+  "fractions": [0.25, 0.5, 0.75, 1.0],
+  "prediction_fraction": 0.5,
+  "full_retention": {
+    "control": {"single": 0, "both": 0},
+    "TDP43_KD": {"single": 8, "both": 7}
+  }
+}

@@ -4,6 +4,55 @@
 
 [Closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md). No executable task is scheduled. If the owner restarts: (1) verify Guo final methods/supplement and SYT7 assay labels, resolve the second RAP1GAP boundary; (2) admit an adequately covered human neuronal loss/re-expression time series with documented nuclear TDP-43, verified biological units and matched controls; (3) retain the existing UNC13A matched-history proposal and separate circular/linear measurements, not a duplicate novelty claim; (4) independent tissue with adequate coverage and junction-level specificity controls, especially RAP1GAP, KALRN and UNC13A. No classifier without joint coverage ≥30 donors/group, no new fit of same NYGC donors as independent replication. Historical tasks below remain conditional and are not authorisation to execute or spend.
 
+## Consolidated next decisions — 16 December 2026
+
+No experimental task scheduled by this documentation cycle.
+
+1. Complete run 49783689915 and reconcile cleanup, cost and results with existing controls; update #169/#171 before further computing. No expense authorised here.
+2. Keep the three-library expansion and generic multi-event NYGC panel closed/not selected following the [novelty audit](../reports/cryptic-panel-novelty-20261216/REPORT.md). Preserve its [draft plan](plans/2026-12-15-three-pilot-expansion.md) without activating it. Exact pipeline portability remains useful for genuinely different future questions.
+3. For AARS_2, prefer the existing local sealed archive and an aggregate-only read-level check, with authorised handling; no new paid acquisition, no public catalogue entry using private-author material.
+4. Obtain final Guo supplement and Kanagawa full text, and admit only genuinely discriminating public datasets. A recovery claim needs baseline, verified loss, restored current nuclear abundance/function, never-depleted controls and independent preparations.
+5. The narrowed circUNC13A contrast needs metadata from an existing collaborator experiment; the unsent brief remains in #174. Do not duplicate threads or contact without explicit approval.
+6. MATR3 blind context screen is not selected for expansion. Retain the controlled assay panel and the negative tissue/F115C findings; PTBP1 stays blocked on exact supplementary coordinates.
+7. Engineering and editorial: review the draft release, licence decision, CI dependency correction in #164, catalogue approval and web deployment/source repository verification. See [milestones](../docs/MILESTONES.md) and [publication plan](../publications/RELEASE_PLAN.md).
+
+## Pilot expansion — awaiting owner go/no-go — 15 December 2026
+
+[Pre-registration drafted](plans/2026-12-15-three-pilot-expansion.md); frozen junctions + tested counter ready in `plans/three-pilot-expansion/`. Owner chose **Option B** (powered cohort) and **merged** the spending amendment (PR [#170](https://github.com/luisceb1/ela-research/pull/170), merged by the owner 15 December 2026): the **EUR 15 cumulative envelope** now governs, reusing the `three-sra` path with an owner-pinned expanded NYGC lumbar-cord manifest + the two anchors (SRR12165711 positive, SRR12165782 negative). STMN2 is the primary marker; UNC13A is secondary (rarer, needs depth).
+
+**Documentation cleanup needed before a launch (owner-merged PRs, not yet made):** (1) the merged AGENTS.md section still reads as a draft («proposed amendment, owner decision pending», «owner to confirm») — convert it to effective authority with the EUR 15 figure; (2) its spend arithmetic is wrong (calls EUR 3.27 «spent» when that is the ledger *remaining* after four failed runs; actual spend ≈ EUR 1.73 + the successful run ≈ EUR 0.59 = **≈ EUR 2.32**; remaining under EUR 15 ≈ **EUR 12.68**); (3) merge the open [ledger PR #169](https://github.com/luisceb1/ela-research/pull/169) (records run 49572433497) and update the ledger header from «Envelope: EUR 5.00» to EUR 15.00 pointing at the new rules.
+
+The **`cohort-sra` profile is prepared** as reviewable zero-cost code (commit c42d92e; [infrastructure/private-four/README.md](../infrastructure/private-four/README.md)): `Profile.COHORT_SRA` (bounded 4–12 libraries, role-tagged manifest with one positive + one negative anchor, SHA-256 pin), the worker now writes STMN2+UNC13A junction counts into each `summary.json` `targets` (reproducing run 49572433497: 79/0/0 and 13/23/9), `launch.py cohort-sra` dispatch, `cohort_select.py` offline manifest builder (no accession committed), tests (79 pass) and the **inert** draft workflow `workflow-drafts/private-cohort.yml.disabled`. Remaining before any launch, all owner actions: (1) ~~merge PR #170~~ **done** (merged 15 December 2026); (2) build the cohort manifest with `cohort_select.py` and stage it as a secret, recording its pin; (3) supply a fresh X25519 public key per run. The agent launches nothing until (2) and (3) are done, and currently holds no unused public key.
+
+## MATR3 screen follow-ups — 15 December 2026
+
+[Screen executed and reported](../reports/matr3-splicing-loss-screen-20261215/REPORT.md): positive control passes, blind discovery is confounded by neural identity, ALS-vs-healthy is null. Follow-ups, none urgent: (1) **done** — applied the four-reporter panel to SRP132715 (MATR3 overexpression / F115C, H4 neuroglioma): WT overexpression represses as expected (direction confirmed a fourth way); F115C represses like WT (no splicing-repression LOF on this panel). Extend to other MATR3-mutant RNA-seq with matched controls as it appears; (2) build a neural-identity covariate (PTBP1-target / microexon index) to regress out neuronal splicing before any future tissue screen; (3) seek MATR3-linked ALS/distal-myopathy RNA-seq rather than c9orf72/sporadic cortex for a MATR3-specific ALS test. The **PTBP1 arm** remains blocked on inaccessible event supplements (Ling 2016, Attig 2018 S1–S4) — unchanged by this result.
+
+## Three-library pilot closed — 16 December 2026
+
+The pilot is **closed**. Both pre-registered questions it could answer are answered: the STMN2 recovery gate passes on real postmortem reads (run [49572433497](https://github.com/luisceb1/ela-research/actions/runs/49572433497)) and the AARS1 co-detection check is done (run [49783689915](https://github.com/luisceb1/ela-research/actions/runs/49783689915); [report](../reports/aars1-realread-20261216/REPORT.md)). UNC13A is recorded as untestable at this depth, with the bound stated. Cumulative estimated spend EUR 2.91 of the EUR 5.00 envelope; **remaining EUR 2.09, below the EUR 2.34 launch rule, so no further launch is permitted without a new owner decision**. No server, primary IP or SSH key remains (verified by the `verify-cleanup` job and by the Hetzner API); the owner must still confirm the Hetzner console, which the agent cannot see. The `launch-7` private key is spent. The sealed artifact of run 49783689915 expires on GitHub about 23 December 2026, after which no further count can be taken from it without a new run.
+
+No extension follows from this closure. Expanding to a cohort needs the [pre-registration](plans/2026-12-15-three-pilot-expansion.md), a new envelope, and a question the [novelty check](../reports/cryptic-panel-novelty-20261216/REPORT.md) does not already place in Brown et al. 2025 or Kanagawa et al. 2026.
+
+## UNC13A in the same package — insufficient depth — 16 December 2026
+
+Counted at the owner's request from run 49783689915 ([report](../reports/aars1-realread-20261216/REPORT.md#unc13a-added-16-december-2026-same-sealed-package)): UNC13A cryptic up/down **0 / 0 in all three libraries**, canonical skip 13 / 23 / 9, reproducing run 49572433497 exactly; the whole window `chr19:17,641,000-17,643,500` holds exactly one junction per library, so there is no coordinate near-miss. Insufficient support, not absence: with 0 observed the 95% Poisson upper bound on expected reads is 3.0, bounding inclusion only below 18.7% / 11.5% / 25.0%, and an inclusion fraction under about 10% is fully compatible. Bulk lumbar cord does not express UNC13A deeply enough here to test it.
+
+## AARS1 real-read result — co-detection confirmed, n=1 — 16 December 2026
+
+[Report](../reports/aars1-realread-20261216/REPORT.md) and [counts](../reports/aars1-realread-20261216/junction_counts.tsv) from run [49783689915](https://github.com/luisceb1/ela-research/actions/runs/49783689915). Recovery gate passed first and reproduced run 49572433497 exactly (STMN2 cryptic 79/0/0, canonical 332/306/191). **AARS1 uniquely-mapping reads** (STAR intron coordinates, minus-strand CT/AC motif): positive control 11 / 10 cryptic with 319 skipping (3.2%); negative control **0 / 0** with 247 skipping; candidate SRR12167460, which is STMN2-cryptic-negative, **2 / 1** with 248 skipping (0.6%). So the published non-zero `AARS_2` value for that library is not an artefact of single-junction counting, but 2 and 1 reads do not show both junctions on one molecule, do not meet the 20-group diagnostic and cannot estimate prevalence. Pre-registered question answered; task closed. Cost EUR 0.59, remaining envelope EUR 2.09 (below the EUR 2.34 launch rule); cleanup verified by the job and by the Hetzner API. The `launch-7` private key is spent.
+
+## Relaunch for AARS1 — run 49783689915 succeeded, not yet decrypted — 16 December 2026
+
+Run [49783689915](https://github.com/luisceb1/ela-research/actions/runs/49783689915) (`three-sra`, same pinned manifest, SHA-256 `9b4d388d…`) completed end to end in 63 min 27 s; public-safe status passed `canary`, `prefetch`, `index` and all three alignments. Sealed artifact `sealed-three` (9,555,273 bytes). Controller cleanup and verify-cleanup succeeded and the agent confirmed through the Hetzner API that zero servers, primary IPs and SSH keys remain. Estimated cost EUR 0.59; remaining envelope EUR 2.09, **below the EUR 2.34 launch rule**. Purpose: recover the AARS1 junction counts lost when the `launch-6` private key was destroyed with its session's container (the key was generated by an agent session, never printed in chat, and the container was reclaimed on archiving). **No result yet**: decryption needs the owner's `launch-7` private key, and the owner must check the Hetzner console, which the agent cannot see.
+
+## circUNC13A route after Dattilo 2026 reading — 16 December 2026
+
+[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md): no public-data route tests the history hypothesis. Do not add back-splice counting to the NYGC cohort run (published). The only route that adds new evidence is the matched-history contrast in the authors' PROTAC/PROTACi system. A [revised brief](../reports/dattilo-2026-reading-20261216/COLLABORATION_BRIEF_REV2.md) (revision 2) is ready for owner review and **unsent**. Owner decision: whether to send anything at all to the Dattilo/Fratta thread (no reply as of 10 December); do not duplicate the existing thread. No contact sent.
+
+## Cryptic-panel route — closed as not novel — 16 December 2026
+
+[Novelty check](../reports/cryptic-panel-novelty-20261216/REPORT.md): do not spend the cohort envelope on an STMN2-negative multi-event panel in NYGC cord (published by Brown 2025 and Kanagawa 2026). Owner decisions pending: (i) key for an AARS_2 re-read of run 49572433497; (ii) Kanagawa 2026 full text for a possible subgroup falsification pre-registration; (iii) review of Dattilo 2026 before revising the circUNC13A brief. No outreach.
 
 ## Script organisation follow-ups — 15 December 2026
 
@@ -20,7 +69,6 @@ Human review of the [draft catalogue](catalog/README.md) is pending: the six `re
 ## Paired cervical–lumbar plan — 14 December 2026
 
 [Pre-registration draft](plans/2026-12-14-paired-cord-region.md) for 38 unobserved ALS donors with both regions (GSE272626). Offline contrast code and tests added; exploratory, power 39% in the stated scenario. No server provisioned, no spend authorised, no outcome data. Launching batch 1 needs explicit approval and a new workflow profile.
-
 
 ## Cervical pilot feasibility — 12 December 2026
 
