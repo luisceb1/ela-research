@@ -1,0 +1,284 @@
+1. Nat Commun. 2025 Jul 25;16(1):6878. doi: 10.1038/s41467-025-62004-5.
+
+Large-scale RNA-Seq mining reveals ciclopirox olamine induces TDP-43 cryptic 
+exons.
+
+Sinha IR(#)(1)(2), Sandal PS(#)(2), Spence H(3), Burns GD(2)(4), Mallika AP(2), 
+Abbasinejad F(5), Irwin KE(1)(2)(6), Cruz ALF(1)(2), Wang V(7)(8), Marx 
+SR(2)(9), Rodríguez JL(1), Langmead B(10)(11), Gregory JM(3)(12), Wong PC(1)(2), 
+Ling JP(13).
+
+Author information:
+(1)Department of Neuroscience, Johns Hopkins University School of Medicine, 
+Baltimore, MD, USA.
+(2)Department of Pathology, Johns Hopkins University School of Medicine, 
+Baltimore, MD, USA.
+(3)Institute of Medical Sciences, University of Aberdeen, Aberdeen, UK.
+(4)Biochemistry, Cellular and Molecular Biology Graduate Program, Johns Hopkins 
+University School of Medicine, Baltimore, MD, USA.
+(5)Scientific Software Engineering Center, Johns Hopkins University, Baltimore, 
+MD, USA.
+(6)Medical Scientist Training Program, Johns Hopkins University School of 
+Medicine, Baltimore, MD, USA.
+(7)Department of Oncology, Johns Hopkins University School of Medicine, 
+Baltimore, MD, USA.
+(8)Department of Biochemistry and Molecular Biology, Johns Hopkins University 
+Bloomberg School of Public Health, Baltimore, MD, USA.
+(9)University of Florida College of Medicine, Gainesville, FL, USA.
+(10)Kavli Neuroscience Discovery Institute, Johns Hopkins University, Baltimore, 
+MD, USA.
+(11)Department of Computer Science, Johns Hopkins University, Baltimore, MD, 
+USA.
+(12)Department of Pathology, NHS Grampian Tissue Biorepository, Aberdeen, UK.
+(13)Department of Pathology, Johns Hopkins University School of Medicine, 
+Baltimore, MD, USA. jling@jhu.edu.
+(#)Contributed equally
+
+Update of
+    bioRxiv. 2024 Mar 30:2024.03.27.587011. doi: 10.1101/2024.03.27.587011.
+
+Nuclear clearance and cytoplasmic aggregation of TDP-43, initially identified in 
+ALS-FTD, are hallmark pathological features observed across a spectrum of 
+neurodegenerative diseases. We previously found that TDP-43 loss-of-function 
+leads to transcriptome-wide inclusion of deleterious cryptic exons, a signature 
+detected in presymptomatic biofluids and postmortem ALS-FTD brain tissue, but 
+the upstream mechanisms that lead to TDP-43 dysregulation remain unclear. Here, 
+we developed a web-based resource (SnapMine) to determine the levels of TDP-43 
+cryptic exon inclusion across hundreds of thousands of publicly available RNA 
+sequencing datasets. We established cryptic exon inclusion levels across a 
+variety of human cells and tissues to provide ground truth references for future 
+studies on TDP-43 dysregulation. We then explored studies that were entirely 
+unrelated to TDP-43 or neurodegeneration and found that ciclopirox olamine 
+(CPX), an FDA-approved antifungal, can trigger the inclusion of 
+TDP-43-associated cryptic exons in a variety of mouse and human primary cells. 
+CPX induction of cryptic exons arises from heavy metal toxicity and oxidative 
+stress, suggesting that similar vulnerabilities could play a role in 
+neurodegeneration. Our work demonstrates how diverse datasets can be linked 
+through common biological features and underscores how public archives of 
+sequencing data remain a vastly underutilized resource with tremendous potential 
+for uncovering novel insights into complex biological mechanisms and diseases.
+
+© 2025. The Author(s).
+
+DOI: 10.1038/s41467-025-62004-5
+PMCID: PMC12297563
+PMID: 40715064 [Indexed for MEDLINE]
+
+Conflict of interest statement: Competing interests: The authors declare no 
+competing interests.
+
+
+2. PLoS Biol. 2026 Mar 24;24(3):e3003662. doi: 10.1371/journal.pbio.3003662. 
+eCollection 2026 Mar.
+
+A quantitative cell-based reporter links TDP-43 aggregation and dysfunction to 
+define pathogenic mechanisms.
+
+Mamede LD(1), Hu M(2), Vaquer-Alicea J(3), Titus AR(1), Passos PM(1), Lantelme 
+E(4), French RL(5), Kirschner PA(2), Diamond MI(3), Miller TM(2), Ayala YM(1).
+
+Author information:
+(1)Edward Doisy Department of Biochemistry and Molecular Biology, Saint Louis 
+University School of Medicine, St. Louis, Missouri, United States of America.
+(2)Department of Neurology, Washington University in St. Louis, St. Louis, 
+Missouri, United States of America.
+(3)Center for Alzheimer's and Neurodegenerative Diseases, Peter O'Donnell Jr. 
+Brain Institute, UT Southwestern Medical Center, Dallas, Texas, United States of 
+America.
+(4)Department of Pathology and Immunology, Washington University in St. Louis 
+School of Medicine, St. Louis, Missouri, United States of America.
+(5)Agilent Technologies, Santa Clara, California, United States of America.
+
+Comment in
+    PLoS Biol. 2026 Mar 25;24(3):e3003697. doi: 10.1371/journal.pbio.3003697.
+
+TDP-43 pathology is a hallmark of fatal neurodegenerative disorders, including 
+amyotrophic lateral sclerosis (ALS), frontotemporal dementia (FTD), and 
+limbic-predominant age-related TDP-43-encephalopathy (LATE). In affected 
+patients, cytoplasmic TDP-43 aggregates are accompanied by disruption of its 
+normal nuclear localization and function. Because TDP-43 is an RNA binding 
+protein that controls transcript processing, including repression of cryptic 
+exon splicing, its loss leads to dysregulation of gene expression. Despite its 
+central significance in disease, the connection between TDP-43 aggregation and 
+dysfunction remains poorly understood, and models to study the underlying 
+mechanisms are limited. Here, we characterize a robust and quantitative 
+cell-based reporter that captures both aggregation and the resulting loss of 
+function. Using this human biosensor cell line, we show that aggregation 
+initiated by prion-like seeding drives progressive depletion of nuclear TDP-43 
+and induces signature features of diminished TDP-43 activity, such as increased 
+DNA damage and activation of cryptic exon splicing. We find that aggregate 
+seeding also induces cryptic exon splicing in human neurons implying that this 
+pathological link extends to disease-relevant models. The seeding model provides 
+a platform for dissecting mechanisms that underlie TDP-43 pathology and for 
+identifying factors that modulate the aggregation-to-dysfunction transition. Our 
+data shows that aggregate seeding impacts TDP-43 autoregulation, initiating a 
+toxic feed-forward mechanism that disrupts TDP-43 homeostasis. Furthermore, 
+reducing ataxin-2 levels decreases aggregation and restores TDP-43 activity. 
+Together, these findings reveal a molecularly guided strategy to directly impact 
+TDP-43 activity by decreasing its misfolding and aggregation, highlighting 
+approaches to prevent TDP-43 dysfunction and mitigate toxicity under 
+pathological conditions.
+
+Copyright: © 2026 Mamede et al. This is an open access article distributed under 
+the terms of the Creative Commons Attribution License, which permits 
+unrestricted use, distribution, and reproduction in any medium, provided the 
+original author and source are credited.
+
+DOI: 10.1371/journal.pbio.3003662
+PMCID: PMC13012477
+PMID: 41875078 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors have declared that no competing 
+interests exist.
+
+
+3. bioRxiv [Preprint]. 2025 Apr 9:2025.04.07.646890. doi: 
+10.1101/2025.04.07.646890.
+
+Context-dependent Interactors Regulate TDP-43 Dysfunction in ALS/FTLD.
+
+Xie L(1)(2)(3), Zhu Y(4)(3), Hurtle BT(1)(2), Wright M(5), Robinson JL(6), Mauna 
+JC(1)(2), Brown EE(1)(2)(7), Ngo M(1)(2)(8), Bergmann CA(1)(2), Xu J(1)(2)(9), 
+Merjane J(1)(2), Gleixner AM(1)(2), Grigorean G(10), Liu F(11), Rossoll W(11), 
+Lee EB(6), Kiskinis E(5), Chikina M(4), Donnelly CJ(1)(2).
+
+Author information:
+(1)Department of Neurobiology, University of Pittsburgh, Pittsburgh, PA, USA.
+(2)LiveLikeLou Center for ALS Research, University of Pittsburgh, Pittsburgh, 
+PA, USA.
+(3)School of Medicine, Tsinghua University, Beijing, China.
+(4)Department of Computational and Systems Biology, University of Pittsburgh, 
+Pittsburgh, PA, USA.
+(5)The Ken & Ruth Davee Department of Neurology, Feinberg School of Medicine, 
+Northwestern University,, Chicago, IL, USA.
+(6)Center for Neurodegenerative Disease Research, Department of Pathology and 
+Laboratory Medicine, Institute on Aging, Perelman School of Medicine, University 
+of Pennsylvania, Philadelphia, PA, USA.
+(7)Integrated Systems Biology PhD Program, University of Pittsburgh, Pittsburgh, 
+PA, USA.
+(8)Human Genetics PhD Program, University of Pittsburgh, Pittsburgh, PA.
+(9)Interdisciplinary Biomedical PhD Program, Molecular Pathology, University of 
+Pittsburgh, Pittsburgh, PA, USA.
+(10)Department of Proteomics, University of California, Davis, CA, USA.
+(11)Department of Neuroscience, Mayo Clinic, Jacksonville, FL, USA.
+
+TDP-43 mislocalization, aggregation, and loss of splicing function are 
+neuropathological hallmarks in over 97% of Amyotrophic Lateral Sclerosis (ALS), 
+45% of Frontotemporal Lobar Degeneration (FTLD), and 60% of Alzheimer's Disease, 
+which has been reclassified as LATE-NC. However, the mechanisms underlying 
+TDP-43 dysfunction remain elusive. Here, we utilize APEX2-driven proximity 
+labeling and mass spectrometry to characterize the context-dependent TDP-43 
+interactome in conditions of cytoplasmic mislocalization, impaired RNA-binding 
+contributing to aggregation, and oxidative stress. We describe context-dependent 
+interactors, including disrupted interactions with splicing-related proteins and 
+altered biomolecular condensate (BMC) associations. By integrating ALS and FTLD 
+snRNA-seq data, we uncover disease-relevant molecular alterations and validate 
+our dataset through a functional screen that identifies key TDP-43 regulators. 
+We demonstrate that disrupting nuclear speckle integrity, particularly through 
+the downregulation of the splicing factor SRRM2, promotes TDP-43 mislocalization 
+and loss of function. Additionally, we identify NUFIP2 as an interactor 
+associated with mislocalization that sequesters TDP-43 into cytoplasmic 
+aggregates and co-localizes with TDP-43 pathology in patient tissue. We also 
+highlight HNRNPC as a potent TDP-43 splicing regulator, where precise modulation 
+of TDP-43 or HNRNPC can rescue cryptic exon splicing. These findings provide 
+mechanistic insights and potential therapeutic targets for TDP-43 dysfunction.
+
+DOI: 10.1101/2025.04.07.646890
+PMCID: PMC12026901
+PMID: 40291645
+
+Conflict of interest statement: Competing interests: The authors have no 
+competing interests related to this study. CJD is a scientific advisor for Korro 
+Bio and UPMC Enterprises. EBL received consulting fees from Eli Lilly and 
+Wavebreak Therapeutics.
+
+
+4. Mol Neurodegener. 2017 Feb 2;12(1):13. doi: 10.1186/s13024-016-0144-x.
+
+Tdp-43 cryptic exons are highly variable between cell types.
+
+Jeong YH(1)(2), Ling JP(1), Lin SZ(1), Donde AN(1)(3), Braunstein KE(1), 
+Majounie E(4)(5), Traynor BJ(6)(4), LaClair KD(1), Lloyd TE(3)(6), Wong 
+PC(7)(8).
+
+Author information:
+(1)Departments of Pathology, Johns Hopkins University School of Medicine, 
+Baltimore, MD, 21205, USA.
+(2)Neural Development and Disease Department, Korea Brain Research Institute, 
+Daegu, 701-300, South Korea.
+(3)Departments of Neuroscience, Johns Hopkins University School of Medicine, 
+Baltimore, MD, 21205, USA.
+(4)Laboratory of Neurogenetics, NIA, NIH, Bethesda, MD, 20892, USA.
+(5)Present address: Institute of Psychological Medicine and Clinical 
+Neurosciences, Cardiff University School of Medicine, Cardiff, CF24 4HQ, UK.
+(6)Departments of Neurology, Johns Hopkins University School of Medicine, 
+Baltimore, MD, 21205, USA.
+(7)Departments of Pathology, Johns Hopkins University School of Medicine, 
+Baltimore, MD, 21205, USA. wong@jhmi.edu.
+(8)Departments of Neuroscience, Johns Hopkins University School of Medicine, 
+Baltimore, MD, 21205, USA. wong@jhmi.edu.
+
+BACKGROUND: TDP-43 proteinopathy is a prominent pathological feature that occurs 
+in a number of human diseases including amyotrophic lateral sclerosis (ALS), 
+frontotemporal dementia (FTD), and inclusion body myositis (IBM). Our recent 
+finding that TDP-43 represses nonconserved cryptic exons led us to ask whether 
+cell type-specific cryptic exons could exist to impact unique molecular pathways 
+in brain or muscle.
+METHODS: In the present work, we investigated TDP-43's function in various mouse 
+tissues to model disease pathogenesis. We generated mice to conditionally delete 
+TDP-43 in excitatory neurons or skeletal myocytes and identified the cell 
+type-specific cryptic exons associated with TDP-43 loss of function.
+RESULTS: Comparative analysis of nonconserved cryptic exons in various mouse 
+cell types revealed that only some cryptic exons were common amongst stem cells, 
+neurons, and myocytes; the majority of these nonconserved cryptic exons were 
+cell type-specific.
+CONCLUSIONS: Our results suggest that in human disease, TDP-43 loss of function 
+may impair cell type-specific pathways.
+
+DOI: 10.1186/s13024-016-0144-x
+PMCID: PMC5289002
+PMID: 28153034 [Indexed for MEDLINE]
+
+
+5. bioRxiv [Preprint]. 2026 Oct 9:2026.10.07.757366. doi: 
+10.64898/2026.10.07.757366.
+
+Fine-tuning genomic models on rare splicing events identifies a novel biomarker 
+of TDP-43 pathology.
+
+Martin-Linares CP(1)(2), Mallika AP(3), Sandal PS(3), Martin TW(3), Morris 
+M(3)(4), Wong PC(3)(5), Ling JP(3).
+
+Author information:
+(1)Biomedical Engineering, Johns Hopkins University.
+(2)Center for Computational Biology, Johns Hopkins University.
+(3)Pathology, Johns Hopkins School of Medicine.
+(4)Kavli Neuroscience Discovery Institute, Johns Hopkins University.
+(5)Neuroscience, Johns Hopkins School of Medicine Baltimore, MD, USA.
+
+Genomic foundation models (GFMs) are pretrained on large genomic datasets, but 
+their ability to predict rare disease-associated events after fine-tuning 
+remains unclear. We tested this using TDP-43 cryptic exons, well characterized 
+splicing events linked to neurodegenerative disease that are poorly represented 
+in standard annotations. We compared the state-of-the-art GFM AlphaGenome with 
+OpenSpliceAI, a specialized splice site prediction model. Fine-tuned 
+OpenSpliceAI detected held-out cryptic exons in human and mouse and captured 
+allele-specific splicing effects at the disease-associated UNC13A locus. In 
+contrast, a splicing prediction head trained on AlphaGenome's frozen pretrained 
+backbone failed to predict cryptic exons. Unfreezing and fine-tuning all model 
+weights, however, enabled AlphaGenome to generalize to held-out data. To 
+investigate cryptic splicing in cell types that are difficult to study 
+experimentally, we applied fine-tuned OpenSpliceAI across the genome to study 
+cell type-specific genes. This led to the identification of new cryptic splicing 
+events in CLDN11 and ARHGAP23, which were subsequently validated in FTLD-TDP 
+brain tissue. Notably, the cryptic exon in CLDN11 is predicted to generate a 
+neoepitope that could serve as an oligodendrocyte-specific biomarker of TDP-43 
+pathology. Our results show that even a state-of-the-art GFM can fail to 
+generalize to rare splicing events, even with substantial pretraining. However, 
+both foundation and specialized models that learn to generalize to rare 
+biological events can have broad applications in biological discovery and 
+medicine.
+
+DOI: 10.64898/2026.10.07.757366
+PMCID: PMC13692174
+PMID: 42926575

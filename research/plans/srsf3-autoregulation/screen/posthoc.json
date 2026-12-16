@@ -1,0 +1,30 @@
+{
+ "K562_TARDBP": {
+  "n": 6,
+  "median_arm": 0.063,
+  "median_control": 0.0904,
+  "below_control_median": "6/6",
+  "permutation_p_two_sided": 0.16802
+ },
+ "K562_SRSF7": {
+  "n": 2,
+  "median_arm": 0.1135,
+  "median_control": 0.0904,
+  "below_control_median": "0/2",
+  "permutation_p_two_sided": 0.52182
+ },
+ "HepG2_TARDBP": {
+  "n": 2,
+  "median_arm": 0.2612,
+  "median_control": 0.1598,
+  "below_control_median": "0/2",
+  "permutation_p_two_sided": 0.07554
+ },
+ "HepG2_SRSF7": {
+  "n": 2,
+  "median_arm": 0.2566,
+  "median_control": 0.1598,
+  "below_control_median": "0/2",
+  "permutation_p_two_sided": 0.08162
+ }
+}

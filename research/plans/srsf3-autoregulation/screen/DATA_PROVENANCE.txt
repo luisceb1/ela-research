@@ -1,0 +1,15 @@
+Snaptron compilations queried (junction counts only; no reads, no spend):
+  encode1159  https://snaptron.cs.jhu.edu/encode1159/snaptron?regions=...  queried 2026-12-16
+  encode1159 sample metadata  https://snaptron.cs.jhu.edu/encode1159/samples?all=1  1,160 rows
+  srav3h sample metadata      https://snaptron.cs.jhu.edu/srav3h/samples?all=1
+                              1,123,798,771 bytes, 316,450 rows, re-downloaded 2026-12-16;
+                              byte count matches the 2026-12-15 snapshot in
+                              research/plans/ptbp1-matr3-panel/screen/DATA_PROVENANCE.txt
+  note: the two large metadata TSVs are NOT committed; re-download to reproduce.
+        encode_samples.tsv is required by roles.py and is fetched from the URL above.
+
+Annotation sources (primary, retrieved 2026-12-16 via NCBI E-utilities efetch rettype=gene_table):
+  SRSF3   NCBI Gene 6428   GRCh38.p14 NC_000006.12  NR_036610.2 (7 exons) vs NM_003017.5 (6 exons)
+  HDGFL2  NCBI Gene 84717  GRCh38.p14 NC_000019.10  locus chr19:4,472,297-4,502,207
+
+Junction coordinates were verified against the live index before use, not taken from memory.

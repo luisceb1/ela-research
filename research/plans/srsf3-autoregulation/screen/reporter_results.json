@@ -1,0 +1,98 @@
+{
+ "HepG2": {
+  "n_control": 49,
+  "control_median": 0.1598,
+  "control_p2.5": 0.0935,
+  "control_p97.5": 0.3466,
+  "arms": {
+   "SRSF3": [
+    {
+     "rail": 71529,
+     "psi": 0.0355,
+     "outside": true
+    },
+    {
+     "rail": 71530,
+     "psi": 0.0301,
+     "outside": true
+    }
+   ],
+   "TARDBP": [
+    {
+     "rail": 71456,
+     "psi": 0.2299,
+     "outside": false
+    },
+    {
+     "rail": 71457,
+     "psi": 0.2925,
+     "outside": false
+    }
+   ],
+   "SRSF7": [
+    {
+     "rail": 71494,
+     "psi": 0.2773,
+     "outside": false
+    },
+    {
+     "rail": 71495,
+     "psi": 0.2359,
+     "outside": false
+    }
+   ]
+  }
+ },
+ "K562": {
+  "n_control": 58,
+  "control_median": 0.0904,
+  "control_p2.5": 0.0293,
+  "control_p97.5": 0.35,
+  "arms": {
+   "TARDBP": [
+    {
+     "rail": 71378,
+     "psi": 0.0576,
+     "outside": false
+    },
+    {
+     "rail": 71379,
+     "psi": 0.0683,
+     "outside": false
+    },
+    {
+     "rail": 71380,
+     "psi": 0.0708,
+     "outside": false
+    },
+    {
+     "rail": 71381,
+     "psi": 0.0691,
+     "outside": false
+    },
+    {
+     "rail": 71740,
+     "psi": 0.0421,
+     "outside": false
+    },
+    {
+     "rail": 71741,
+     "psi": 0.0479,
+     "outside": false
+    }
+   ],
+   "SRSF7": [
+    {
+     "rail": 71484,
+     "psi": 0.1051,
+     "outside": false
+    },
+    {
+     "rail": 71485,
+     "psi": 0.1218,
+     "outside": false
+    }
+   ]
+  }
+ }
+}
