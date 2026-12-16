@@ -1,0 +1,83 @@
+[
+ {
+  "gene": "STMN2",
+  "event": "cryptic",
+  "ours": "chr8:79611215-79616821",
+  "brown": "chr8:79611214-79616822",
+  "start_offset": -1,
+  "end_offset": 1,
+  "brown_groups": [
+   "Cord",
+   "FTD frontal/temporal",
+   "Motor Cortex",
+   "RiMOD"
+  ]
+ },
+ {
+  "gene": "STMN2",
+  "event": "canonical",
+  "ours": "chr8:79611215-79636801",
+  "brown": "chr8:79611214-79616822",
+  "start_offset": -1,
+  "end_offset": -19979,
+  "brown_groups": [
+   "Cord",
+   "FTD frontal/temporal",
+   "Motor Cortex",
+   "RiMOD"
+  ]
+ },
+ {
+  "gene": "UNC13A",
+  "event": "cryptic_exon_hg38",
+  "ours": "chr19:17642414-17642541",
+  "brown": "chr19:17642541-17642845",
+  "start_offset": 127,
+  "end_offset": 304,
+  "brown_groups": [
+   "Cord",
+   "FTD frontal/temporal",
+   "Motor Cortex",
+   "RiMOD"
+  ]
+ },
+ {
+  "gene": "UNC13A",
+  "event": "cryptic_up",
+  "ours": "chr19:17641557-17642413",
+  "brown": "chr19:17641557-17642413",
+  "start_offset": 0,
+  "end_offset": 0,
+  "brown_groups": [
+   "Never observed"
+  ]
+ },
+ {
+  "gene": "UNC13A",
+  "event": "cryptic_down",
+  "ours": "chr19:17642542-17642844",
+  "brown": "chr19:17642541-17642845",
+  "start_offset": -1,
+  "end_offset": 1,
+  "brown_groups": [
+   "Cord",
+   "FTD frontal/temporal",
+   "Motor Cortex",
+   "RiMOD"
+  ]
+ },
+ {
+  "gene": "UNC13A",
+  "event": "canonical",
+  "ours": "chr19:17641557-17642844",
+  "brown": "chr19:17641556-17642414",
+  "start_offset": -1,
+  "end_offset": -430,
+  "brown_groups": [
+   "Cord",
+   "FTD frontal/temporal",
+   "Motor Cortex",
+   "RiMOD"
+  ]
+ }
+]

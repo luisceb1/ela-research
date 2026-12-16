@@ -1,0 +1,199 @@
+1. FEBS Lett. 2026 Jan;600(1):119-130. doi: 10.1002/1873-3468.70198. Epub 2025
+Oct  22.
+
+Quantifying subpercent nuclear TDP-43 loss in cells and ALS cortex using 
+junction-specific cryptic exon RT-qPCR.
+
+Koide S(1), Ikegami I(1), Hanyu R(1), Koike YM(2), Yamagishi T(1), Toyama G(1), 
+Washida A(1), Tada M(3), Kakita A(3), Onodera O(1)(2), Sugai A(1).
+
+Author information:
+(1)Department of Neurology, Brain Research Institute, Niigata University, Japan.
+(2)Department of Molecular Neuroscience, Brain Research Institute, Niigata 
+University, Japan.
+(3)Department of Pathology, Brain Research Institute, Niigata University, Japan.
+
+Amyotrophic lateral sclerosis (ALS) and frontotemporal dementia (FTD) are 
+progressive neurodegenerative diseases characterised by nuclear TDP-43 loss. Its 
+hallmark, cryptic exon (CE) splicing, is often masked in bulk tissue analyses by 
+the low abundance of affected neurons. We developed an ultrasensitive RT-qPCR 
+assay targeting STMN2 CE using one exon-CE junction-spanning primer and the 
+other within the CE. The design expands the dynamic range sevenfold: TDP-43 
+knockdown boosted STMN2 CE levels 1395-fold in differentiated SH-SY5Y neurons. 
+Spike-in tests set detection at 0.16% deficient cells. Crucially, the assay 
+revealed a 42-fold CE increase in ALS motor cortex, previously missed by 
+conventional primers. This streamlined tool enables precise quantification of 
+TDP-43 dysfunction and sensitive pharmacodynamic monitoring for future ALS-FTD 
+therapeutic studies. Impact statement Because cryptic-exon signals are diluted 
+in bulk tissue, we developed a junction-spanning STMN2 RT-qPCR with sub-percent 
+sensitivity. This deployable biomarker will aid ALS/FTD researchers and drug 
+developers by standardizing measurements and enabling sensitive pharmacodynamic 
+monitoring of therapies targeting nuclear TDP-43 dysfunction.
+
+© 2025 Federation of European Biochemical Societies.
+
+DOI: 10.1002/1873-3468.70198
+PMID: 41121980 [Indexed for MEDLINE]
+
+
+2. Neurobiol Dis. 2023 Sep;185:106245. doi: 10.1016/j.nbd.2023.106245. Epub 2023 
+Jul 30.
+
+A panel of TDP-43-regulated splicing events verifies loss of TDP-43 function in 
+amyotrophic lateral sclerosis brain tissue.
+
+Cao MC(1), Ryan B(2), Wu J(3), Curtis MA(4), Faull RLM(5), Dragunow M(6), 
+Scotter EL(7).
+
+Author information:
+(1)Department of Pharmacology, University of Auckland, New Zealand; Centre for 
+Brain Research, University of Auckland, New Zealand. Electronic address: 
+m.cao@auckland.ac.nz.
+(2)Department of Anatomy and Medical Imaging, University of Auckland, New 
+Zealand; Centre for Brain Research, University of Auckland, New Zealand. 
+Electronic address: b.ryan@auckland.ac.nz.
+(3)Department of Anatomy and Medical Imaging, University of Auckland, New 
+Zealand; Centre for Brain Research, University of Auckland, New Zealand. 
+Electronic address: jane.wu@auckland.ac.nz.
+(4)Department of Anatomy and Medical Imaging, University of Auckland, New 
+Zealand; Centre for Brain Research, University of Auckland, New Zealand. 
+Electronic address: m.curtis@auckland.ac.nz.
+(5)Department of Anatomy and Medical Imaging, University of Auckland, New 
+Zealand; Centre for Brain Research, University of Auckland, New Zealand. 
+Electronic address: rlm.faull@auckland.ac.nz.
+(6)Department of Pharmacology, University of Auckland, New Zealand; Centre for 
+Brain Research, University of Auckland, New Zealand. Electronic address: 
+m.dragunow@auckland.ac.nz.
+(7)School of Biological Sciences, University of Auckland, New Zealand; Centre 
+for Brain Research, University of Auckland, New Zealand. Electronic address: 
+emma.scotter@auckland.ac.nz.
+
+TDP-43 dysfunction is a molecular hallmark of amyotrophic lateral sclerosis 
+(ALS) and frontotemporal dementia (FTD). A major hypothesis of TDP-43 
+dysfunction in disease is the loss of normal nuclear function, resulting in 
+impaired RNA regulation and the emergence of cryptic exons. Cryptic exons and 
+differential exon usage are emerging as promising markers of lost TDP-43 
+function in addition to revealing biological pathways involved in 
+neurodegeneration in ALS/FTD. In this brief report, we identified markers of 
+TDP-43 loss of function by depleting TARDBP from post-mortem human brain 
+pericytes, a manipulable in vitro primary human brain cell model, and 
+identifying differential exon usage events with bulk RNA-sequencing analysis. We 
+present these data in an interactive database 
+(https://www.scotterlab.auckland.ac.nz/research-themes/tdp43-lof-db-v2/) 
+together with seven other TDP-43-depletion datasets we meta-analysed previously, 
+for user analysis of differential expression and splicing signatures. 
+Differential exon usage events that were validated by qPCR were then compiled 
+into a 'differential exon usage panel' with other well-established TDP-43 
+loss-of-function exon markers. This differential exon usage panel was 
+investigated in ALS and control motor cortex tissue to verify whether, and to 
+what extent, TDP-43 loss of function occurs in ALS. We find that profiles of 
+TDP-43-regulated cryptic exons, changed exon usage and changed 3' UTR usage 
+discriminate ALS brain tissue from controls, verifying that TDP-43 loss of 
+function occurs in ALS. We propose that TDP-43-regulated splicing events that 
+occur in brain tissue will have promise as predictors of disease.
+
+Copyright © 2023 The Authors. Published by Elsevier Inc. All rights reserved.
+
+DOI: 10.1016/j.nbd.2023.106245
+PMID: 37527763 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of Competing Interest The authors 
+declare that they have no competing interests.
+
+
+3. Brief Bioinform. 2026 Sep 1;27(5):bbag556. doi: 10.1093/bib/bbag556.
+
+EPBAM: annotation-robust detection of alternative splicing events and a 
+systematic benchmarking of current tools.
+
+Lobato-Fernandez C(1), Jareno L(1), Rubio A(1), Ferrer-Bonsoms JA(1).
+
+Author information:
+(1)Biomedical Engineering and Science Department, TECNUN, University of Navarra, 
+Paseo de Manuel Lardizábal 13, 20018 Donostia-San Sebastián, Gipuzkoa, Spain.
+
+Alternative splicing (AS) is a major driver of transcriptomic diversity, yet its 
+computational analysis remains challenged by inconsistent event definitions 
+across tools and by the sensitivity of quantification methods to annotation 
+quality. Here, we present a comprehensive benchmark of seven AS detection 
+tools-replicate Multivariate Analysis of Transcript Splicing (rMATS), Super-fast 
+Pipeline for alternative splicing analysis, version 2 (SUPPA2), Modeling 
+Alternative Junction Inclusion Quantification + Visualization Of Inferred Local 
+splicing Alternatives (MAJIQ+VOILA), EventPointerST (EPST), Shiba, LeafCutter, 
+and the newly introduced EventPointer BAM (EPBAM)-evaluated across three 
+complementary datasets: reverse transcription PCR (RT-PCR) validated 
+experiments, simulated data, and Lexogen Spike-In RNA Variant (SIRV). The 
+inclusion of SIRV, which provide experimentally derived sequencing data with 
+fully controlled ground truth, is central to our evaluation framework, enabling 
+rigorous assessment of quantification accuracy under real technical conditions. 
+We assess tool performance under three annotation scenarios-complete, 
+incomplete, and overloaded-reflecting the annotation uncertainty commonly 
+encountered in practice. EPBAM extends the EventPointer framework by enabling de 
+novo event detection coupled with a coverage-corrected Ψ quantification 
+strategy. Our results demonstrate that annotation quality substantially drives 
+tool performance: annotation-dependent tools achieve peak accuracy under 
+complete annotations, whereas EPBAM exhibits the most robust and consistent 
+behaviour across annotation conditions, recovering unannotated events with low 
+false discovery rates. No single tool dominates across all evaluation metrics, 
+highlighting the importance of dataset diversity and standardized benchmarking 
+practices for meaningful tool comparison in the AS field.
+
+© The Author(s) 2026. Published by Oxford University Press.
+
+DOI: 10.1093/bib/bbag556
+PMCID: PMC13647278
+PMID: 42847769 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare that the research was 
+conducted in the absence of any commercial or financial relationships that could 
+be construed as a potential conflict of interest.
+
+
+4. BMC Med Genomics. 2017 May 26;10(1):38. doi: 10.1186/s12920-017-0274-1.
+
+Quantitative analysis of cryptic splicing associated with TDP-43 depletion.
+
+Humphrey J(1)(2), Emmett W(3)(4)(5), Fratta P(6), Isaacs AM(7), Plagnol V(3).
+
+Author information:
+(1)University College London Genetics Institute, Gower Street, London, UK. 
+jack.humphrey@ucl.ac.uk.
+(2)Department of Neurodegenerative Disease, UCL Institute of Neurology, Queen 
+Square, London, UK. jack.humphrey@ucl.ac.uk.
+(3)University College London Genetics Institute, Gower Street, London, UK.
+(4)Department of Molecular Neuroscience, UCL Institute of Neurology, Queen 
+Square, London, UK.
+(5)The Francis Crick Institute, Midland Road, London, UK.
+(6)Department of Motor Neuroscience and Movement Disorders, UCL Institute of 
+Neurology, Queen Square, London, UK.
+(7)Department of Neurodegenerative Disease, UCL Institute of Neurology, Queen 
+Square, London, UK.
+
+BACKGROUND: Reliable exon recognition is key to the splicing of pre-mRNAs into 
+mature mRNAs. TDP-43 is an RNA-binding protein whose nuclear loss and 
+cytoplasmic aggregation are a hallmark pathology in amyotrophic lateral 
+sclerosis and frontotemporal dementia (ALS/FTD). TDP-43 depletion causes the 
+aberrant inclusion of cryptic exons into a range of transcripts, but their 
+extent, relevance to disease pathogenesis and whether they are caused by other 
+RNA-binding proteins implicated in ALS/FTD are unknown.
+METHODS: We developed an analysis pipeline to discover and quantify cryptic exon 
+inclusion and applied it to publicly available human and murine RNA-sequencing 
+data.
+RESULTS: We detected widespread cryptic splicing in TDP-43 depletion datasets 
+but almost none in another ALS/FTD-linked protein FUS. Sequence motif and iCLIP 
+analysis of cryptic exons demonstrated that they are bound by TDP-43. Unlike the 
+cryptic exons seen in hnRNP C depletion, those repressed by TDP-43 cannot be 
+linked to transposable elements. Cryptic exons are poorly conserved and 
+inclusion overwhelmingly leads to nonsense-mediated decay of the host 
+transcript, with reduced transcript levels observed in differential expression 
+analysis. RNA-protein interaction data on 73 different RNA-binding proteins 
+showed that, in addition to TDP-43, 7 specifically bind TDP-43 linked cryptic 
+exons. This suggests that TDP-43 competes with other splicing factors for 
+binding to cryptic exons and can repress cryptic exon inclusion.
+CONCLUSIONS: Our quantitative analysis pipeline confirms the presence of cryptic 
+exons during the depletion of TDP-43 but not FUS providing new insight into to 
+RNA-processing dysfunction as a cause or consequence in ALS/FTD.
+
+DOI: 10.1186/s12920-017-0274-1
+PMCID: PMC5446763
+PMID: 28549443 [Indexed for MEDLINE]

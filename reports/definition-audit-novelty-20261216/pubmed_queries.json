@@ -1,0 +1,137 @@
+{
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (coordinates[tiab] OR annotation[tiab] OR \"genome build\"[tiab] OR liftover[tiab] OR hg19[tiab] OR hg38[tiab] OR GRCh38[tiab])": {
+  "count": "1",
+  "top15": [
+   "37886540"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (harmonis*[tiab] OR harmoniz*[tiab] OR standardis*[tiab] OR standardiz*[tiab] OR consensus[tiab])": {
+  "count": "3",
+  "top15": [
+   "37694160",
+   "42796657",
+   "41121980"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (benchmark*[tiab] OR comparison of methods[tiab] OR concordance[tiab] OR discordan*[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (reproducib*[tiab] OR replicat*[tiab] OR \"re-analysis\"[tiab] OR reanalysis[tiab])": {
+  "count": "4",
+  "top15": [
+   "36156207",
+   "41187748",
+   "40661315",
+   "42818922"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (catalog[tiab] OR catalogue[tiab] OR database[tiab] OR resource[tiab] OR atlas[tiab])": {
+  "count": "5",
+  "top15": [
+   "42135847",
+   "40715064",
+   "38585725",
+   "42818922",
+   "37527763"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (quantification[tiab] OR \"percent spliced\"[tiab] OR PSI[tiab] OR \"junction counts\"[tiab])": {
+  "count": "1",
+  "top15": [
+   "41121980"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (definition[tiab] OR definitions[tiab] OR nomenclature[tiab] OR \"event definition\"[tiab])": {
+  "count": "2",
+  "top15": [
+   "42698276",
+   "42744164"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (pipeline[tiab] OR software[tiab] OR tool[tiab] OR workflow[tiab])": {
+  "count": "8",
+  "top15": [
+   "41120751",
+   "37605276",
+   "38923692",
+   "38895380",
+   "38313254",
+   "28549443",
+   "35790708",
+   "41121980"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (score[tiab] OR burden[tiab] OR composite[tiab] OR panel[tiab]) AND (biomarker[tiab])": {
+  "count": "3",
+  "top15": [
+   "41332610",
+   "41256466",
+   "43088373"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (error[tiab] OR artefact[tiab] OR artifact[tiab] OR \"false positive\"[tiab] OR pitfall*[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "STMN2[tiab] AND (cryptic[tiab]) AND (coordinates[tiab] OR junction[tiab] OR annotation[tiab] OR assay[tiab] OR primer*[tiab])": {
+  "count": "2",
+  "top15": [
+   "41121980",
+   "42796657"
+  ]
+ },
+ "UNC13A[tiab] AND (cryptic[tiab]) AND (coordinates[tiab] OR junction[tiab] OR annotation[tiab] OR assay[tiab] OR primer*[tiab])": {
+  "count": "1",
+  "top15": [
+   "42796657"
+  ]
+ },
+ "(cryptic exon[tiab] OR \"cryptic splicing\"[tiab]) AND (detection[tiab]) AND (sensitivity[tiab] OR specificity[tiab]) AND (TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab])": {
+  "count": "2",
+  "top15": [
+   "35044790",
+   "41121980"
+  ]
+ },
+ "\"splice junction\"[tiab] AND (annotation[tiab]) AND (inconsisten*[tiab] OR discrepan*[tiab] OR mismatch*[tiab])": {
+  "count": "1",
+  "top15": [
+   "35799267"
+  ]
+ },
+ "(alternative splicing[tiab]) AND (quantification[tiab]) AND (benchmark*[tiab]) AND (tools[tiab] OR methods[tiab])": {
+  "count": "15",
+  "top15": [
+   "40155769",
+   "30282776",
+   "37260511",
+   "40771844",
+   "40707876",
+   "26050971",
+   "40861396",
+   "31829136",
+   "25632406",
+   "42847769",
+   "24574529",
+   "43195398",
+   "42441075",
+   "42856140",
+   "42871251"
+  ]
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (meta-analysis[tiab] OR \"systematic review\"[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (RT-qPCR[tiab] OR \"digital PCR\"[tiab] OR ddPCR[tiab]) AND (validation[tiab] OR concordance[tiab])": {
+  "count": "0",
+  "top15": []
+ },
+ "(TDP-43[tiab] OR TARDBP[tiab] OR TDP43[tiab]) AND (cryptic[tiab]) AND (multiple studies[tiab] OR \"across studies\"[tiab] OR \"between studies\"[tiab])": {
+  "count": "1",
+  "top15": [
+   "40478310"
+  ]
+ }
+}
