@@ -70,7 +70,7 @@ def execute(ssh, out, profile, rows, recipient):
                     state = call(
                         "cd /root/pilot && if test -f "
                         + k
-                        + "/summary.json; then echo ready; elif pgrep -f '^python3 -u worker[.]py (four|three|three-sra|expand|paired|paired-remote)$' >/dev/null; then echo busy; else tail -10 log; echo failed; fi",
+                        + "/summary.json; then echo ready; elif pgrep -f '^python3 -u worker[.]py (four|three|three-sra|cohort-sra|expand|paired|paired-remote)$' >/dev/null; then echo busy; else tail -10 log; echo failed; fi",
                         capture_output=True,
                         text=True,
                     ).stdout.strip()
@@ -151,6 +151,7 @@ def main():
         raise ValueError("Manual first attempt only")
     profile = {"run": Profile.FOUR, "three": Profile.THREE, "expand": Profile.EXPANSION, "paired": Profile.PAIRED,
         "paired-remote": Profile.PAIRED_REMOTE, "three-sra": Profile.THREE_SRA,
+        "cohort-sra": Profile.COHORT_SRA,
     }[sys.argv[1]]
     recipient = package.X25519PublicKey.from_public_bytes(
         bytes.fromhex(os.environ.pop("RECIPIENT"))
@@ -167,6 +168,13 @@ def main():
         from profiles import prepare_three_sra
 
         prepare_three_sra()
+    elif profile is Profile.COHORT_SRA:
+        from profiles import COHORT_SRA_MANIFEST_SHA256, prepare_cohort_sra
+
+        prepare_cohort_sra(
+            os.environ.pop("PRIVATE_MANIFEST"),
+            COHORT_SRA_MANIFEST_SHA256 or os.environ.pop("COHORT_MANIFEST_SHA256"),
+        )
     elif profile.remote:
         import paired
         from profiles import PAIRED_MANIFEST_SHA256

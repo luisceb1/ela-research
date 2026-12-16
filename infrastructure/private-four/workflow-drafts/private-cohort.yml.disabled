@@ -1,0 +1,71 @@
+# INERT DRAFT. Not under .github/workflows, so GitHub does not run it.
+# Activating it is a spend decision beyond the EUR 5 three-library pilot: it needs the
+# "powered cohort expansion" amendment in AGENTS.md to be MERGED, the owner's frozen
+# cohort manifest (built offline with cohort_select.py) stored as a secret, and its pin
+# recorded as profiles.COHORT_SRA_MANIFEST_SHA256. Obtain explicit owner approval first.
+name: Private powered-cohort expansion
+on:
+  workflow_dispatch:
+    inputs:
+      recipient:
+        description: X25519 public key (64 hex characters)
+        required: true
+        type: string
+      confirm:
+        description: Type RUN-COHORT to provision one temporary CCX43 for the cohort expansion
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: bounded-private-cohort
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.run_attempt == '1' && inputs.confirm == 'RUN-COHORT'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 265
+    # Create this Environment first (required reviewer = owner, deployment branch = main only)
+    # and store the secrets below on the Environment, not on the repository. The manifest is
+    # the owner's frozen cohort selection (its accessions never enter the repository); the
+    # pin secret may be omitted once profiles.COHORT_SRA_MANIFEST_SHA256 is set.
+    environment: cohort-expansion
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/check.py
+      - run: cd infrastructure/private-four && /usr/bin/python3 -m unittest test_profiles test_worker_targets test_cohort_select
+      - name: Execute with private inputs
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+          PRIVATE_MANIFEST: ${{ secrets.ELA_COHORT_MANIFEST }}
+          COHORT_MANIFEST_SHA256: ${{ secrets.ELA_COHORT_MANIFEST_SHA256 }}
+          RECIPIENT: ${{ inputs.recipient }}
+        run: |
+          /usr/bin/python3 infrastructure/private-four/launch.py cohort-sra > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Run failed. Check secrets, capacity and cleanup."; exit 1; }
+      - name: Public-safe status (stage names and error classes only)
+        if: always()
+        run: |
+          f=infrastructure/private-four/safe-status.txt
+          if [ -f "$f" ]; then cat "$f" | tee -a "$GITHUB_STEP_SUMMARY"; else echo "No status file written"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('infrastructure/private-four/sealed.bin') != ''
+        with:
+          name: sealed-cohort
+          path: infrastructure/private-four/sealed.bin
+          retention-days: 7
+          compression-level: 0
+  verify-cleanup:
+    needs: pilot
+    if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: cohort-expansion
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 infrastructure/private-four/launch.py cleanup
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
