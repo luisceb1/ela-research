@@ -1,5 +1,9 @@
 # Current research state — 15 December 2026
 
+## Dattilo 2026 reading — 16 December 2026
+
+[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md), no analysis or contact. The preprint already counts c-circRNAs (CIRI2) in 1,863 NYGC samples, including cervical and lumbar cord, so c-circUNC13A tissue counting here would be replication. Circular/linear discordance in tissue is not identifiable as history (the authors attribute it to detectability). Fig. 4C recovery is RT-qPCR, n = 3, normalised to each arm's own time 0, with no never-depleted arm, and is not deposited. The matched-history contrast remains the only new route and needs the authors' Halo-TDP PROTAC system (collaborator-dependent; outreach needs owner approval).
+
 ## Cryptic-panel novelty check — 16 December 2026
 
 [Literature check](../reports/cryptic-panel-novelty-20261216/REPORT.md), no reads or spend. Route B (multi-event cryptic panel in NYGC lumbar cord to explain STMN2-cryptic-negative ALS) is **not novel**: Brown et al. 2025 (bioRxiv, NYGC consortium, 1,945 samples) already reports event sensitivity, a composite cryptic burden score and lumbar > thoracic/cervical burden. Kanagawa et al. 2026 (*Neurobiol Dis*) reports a composite spinal-cord score with STMN2-, RBM26- and NCKAP1-driven exploratory subgroups. AARS_2 is already published (Newton 2026). Do not pre-register route B. Residual candidates: a falsification test of the Kanagawa subgroups (needs full text), the AARS_2 read-level check from the existing sealed archive (0 EUR, owner key), and the circUNC13A history contrast (read Dattilo 2026 preprint, PMID 42779765, first).

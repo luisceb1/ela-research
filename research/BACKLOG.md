@@ -1,5 +1,9 @@
 # Current backlog — 15 December 2026
 
+## circUNC13A route after Dattilo 2026 reading — 16 December 2026
+
+[Reading note](../reports/dattilo-2026-reading-20261216/NOTE.md): no public-data route tests the history hypothesis. Do not add back-splice counting to the NYGC cohort run (published). The only route that adds new evidence is the matched-history contrast in the authors' PROTAC/PROTACi system. Owner decision: whether to send a reminder or revised brief to the Dattilo/Fratta thread (no reply as of 10 December). No contact sent.
+
 ## Cryptic-panel route — closed as not novel — 16 December 2026
 
 [Novelty check](../reports/cryptic-panel-novelty-20261216/REPORT.md): do not spend the cohort envelope on an STMN2-negative multi-event panel in NYGC cord (published by Brown 2025 and Kanagawa 2026). Owner decisions pending: (i) key for an AARS_2 re-read of run 49572433497; (ii) Kanagawa 2026 full text for a possible subgroup falsification pre-registration; (iii) review of Dattilo 2026 before revising the circUNC13A brief. No outreach.
