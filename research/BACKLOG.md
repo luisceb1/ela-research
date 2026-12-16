@@ -1,5 +1,9 @@
 # Current backlog — 15 December 2026
 
+## Cryptic-panel route — closed as not novel — 16 December 2026
+
+[Novelty check](../reports/cryptic-panel-novelty-20261216/REPORT.md): do not spend the cohort envelope on an STMN2-negative multi-event panel in NYGC cord (published by Brown 2025 and Kanagawa 2026). Owner decisions pending: (i) key for an AARS_2 re-read of run 49572433497; (ii) Kanagawa 2026 full text for a possible subgroup falsification pre-registration; (iii) review of Dattilo 2026 before revising the circUNC13A brief. No outreach.
+
 ## Script organisation follow-ups — 15 December 2026
 
 Optional, none blocks research. (1) Review the family assignments, especially `verify_stmn2_control_audit.py` and `audit_gse121569_design.py`. (2) The seven `recover_ctrl_r2*` variants share 29–51% of their code; consolidate only with human approval because their reports cite exact hashes. (3) Moving scripts into subfolders needs a rewrite of paths in reports, runbooks, workflows and imports; not planned.
