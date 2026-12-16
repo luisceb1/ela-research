@@ -1,6 +1,9 @@
 import importlib.util
+import io
 from pathlib import Path
 import unittest
+import urllib.error
+import urllib.request
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location(
@@ -59,3 +62,74 @@ class HetznerCleanupTest(unittest.TestCase):
             cloud.deleted, [("servers", 1), ("primary_ips", 2), ("ssh_keys", 3)]
         )
         self.assertEqual([row["id"] for row in cloud.rows["primary_ips"]], [4])
+
+
+class RequestRetryTest(unittest.TestCase):
+    """Run 49801404886 failed on one `GET /servers: HTTP 503`; GETs now retry."""
+
+    def _cloud(self):
+        return smoke.Cloud("token")
+
+    def _raise(self, code):
+        return urllib.error.HTTPError("https://api", code, "err", {}, None)
+
+    def test_get_retries_transient_status_then_succeeds(self):
+        calls = []
+
+        def fake_urlopen(request, timeout=None):
+            calls.append(request.get_method())
+            if len(calls) < 3:
+                raise self._raise(503)
+            return io.BytesIO(b'{"servers": []}')
+
+        with patch.object(smoke.urllib.request, "urlopen", fake_urlopen), \
+                patch.object(smoke.time, "sleep", lambda _: None):
+            self.assertEqual(self._cloud().request("GET", "/servers"), {"servers": []})
+        self.assertEqual(len(calls), 3)
+
+    def test_get_gives_up_after_the_retry_budget(self):
+        calls = []
+
+        def fake_urlopen(request, timeout=None):
+            calls.append(1)
+            raise self._raise(503)
+
+        with patch.object(smoke.urllib.request, "urlopen", fake_urlopen), \
+                patch.object(smoke.time, "sleep", lambda _: None):
+            with self.assertRaises(RuntimeError) as caught:
+                self._cloud().request("GET", "/servers")
+        self.assertIn("HTTP 503", str(caught.exception))
+        self.assertEqual(len(calls), smoke.REQUEST_RETRIES + 1)
+
+    def test_post_is_never_retried(self):
+        calls = []
+
+        def fake_urlopen(request, timeout=None):
+            calls.append(1)
+            raise self._raise(503)
+
+        with patch.object(smoke.urllib.request, "urlopen", fake_urlopen), \
+                patch.object(smoke.time, "sleep", lambda _: None):
+            with self.assertRaises(RuntimeError):
+                self._cloud().request("POST", "/servers", payload={"name": "x"})
+        self.assertEqual(len(calls), 1, "a retried POST could create a second server")
+
+    def test_permanent_status_is_not_retried(self):
+        calls = []
+
+        def fake_urlopen(request, timeout=None):
+            calls.append(1)
+            raise self._raise(401)
+
+        with patch.object(smoke.urllib.request, "urlopen", fake_urlopen), \
+                patch.object(smoke.time, "sleep", lambda _: None):
+            with self.assertRaises(RuntimeError):
+                self._cloud().request("GET", "/servers")
+        self.assertEqual(len(calls), 1)
+
+    def test_missing_ok_still_returns_none_on_404(self):
+        with patch.object(smoke.urllib.request, "urlopen",
+                          lambda request, timeout=None: (_ for _ in ()).throw(
+                              urllib.error.HTTPError("https://api", 404, "x", {}, None))), \
+                patch.object(smoke.time, "sleep", lambda _: None):
+            self.assertIsNone(self._cloud().request("GET", "/servers/1", missing_ok=True))
