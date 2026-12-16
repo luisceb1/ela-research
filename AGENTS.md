@@ -69,10 +69,12 @@ UNC13A) cryptic-positive fraction in ALS-spectrum versus non-neurological-contro
 spinal cord, per the pre-registration `research/plans/2026-12-15-three-pilot-expansion.md`.
 
 **Envelope.** **EUR 15.00 cumulative** for the whole expansion, replacing the EUR 5.00 ceiling. The
-spend already incurred under that ceiling counts against it: the five pilot runs recorded in
-`research/SPEND_LEDGER.md` (four failed transport runs plus the one successful `three-sra` run)
-total **EUR 2.32**, so the remaining envelope is **≈ EUR 12.68** (the earlier four-library pilots of
-13–14 December ran under separate approvals and are not counted). Arithmetic for the plan: a powered
+spend already incurred under that ceiling counts against it: the six pilot runs recorded in
+`research/SPEND_LEDGER.md` (four failed transport runs plus two successful `three-sra` runs) total
+**EUR 2.91**, so the remaining envelope is **≈ EUR 12.09** (the earlier four-library pilots of
+13–14 December ran under separate approvals and are not counted). The ledger is the authoritative
+running total; these figures are a snapshot of 16 December 2026 and the launch rule is applied
+against the ledger, not against this paragraph. Arithmetic for the plan: a powered
 contrast of about 20 ALS + 20 controls + the two validated anchors (~42 libraries) at the measured
 throughput of roughly 10–12 libraries per 4-hour lease needs about 4 runs; at the EUR 0.56/h gross
 cap that is ~EUR 9–10, and EUR 15 leaves margin for retries.
