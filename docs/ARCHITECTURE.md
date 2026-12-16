@@ -2,7 +2,7 @@
 
 [README](../README.md) · [Agent mandate](../AGENTS.md) · [Test import conventions](TEST_IMPORT_CONVENTIONS.md) · [Script freeze index](../research/catalog/SCRIPT_FREEZE_INDEX.md)
 
-This note describes how the repository is organised and where new work belongs. It is a map of the current state (measured 15 December 2026), not a validation of any result, and it changes no code, data or report.
+This note describes how the repository is organised and where new work belongs. It is based on PR #164 and reconciled with the 16 December documentation closure; it changes no existing script bytes.
 
 ## Layers
 
@@ -23,7 +23,8 @@ public source (GEO / ENA / SRA / paper supplement)
   -> reports/<topic>-<date>/        (tables, REPORT.md, sources.json, hashes)
   -> research/catalog/              (generated; status is manual, never inferred)
   -> research/STATE.md, BACKLOG.md  (condensed, links back to reports)
-  -> docs/CURRENT_FINDINGS.md, README
+  -> docs/CURRENT_FINDINGS.md, README, docs/MILESTONES.md
+  -> explicit editorial review -> publications/catalog.json -> bilingual website
 ```
 
 Paid runs insert one stage between source and report: `infrastructure/private-four` produces a sealed archive and a public-safe `safe-status.txt`; analysis then starts from the unsealed outputs. Results from that path are technical replays unless a report states otherwise.
@@ -50,10 +51,12 @@ Paid runs insert one stage between source and report: `infrastructure/private-fo
 | Suite | Location | Runner | CI |
 |---|---|---|---|
 | Offline research controls | `tests/` | `scripts/run_offline_tests.py --fail-on-skip` | `tests.yml`, every PR, Python 3.11 and 3.12 |
-| Private-pilot infrastructure | `infrastructure/private-four/test_*.py` | `scripts/run_offline_tests.py --start-dir infrastructure/private-four --fail-on-skip` | `tests.yml` (step added with this note; before it, no workflow ran these 51 tests) |
+| Private-pilot infrastructure | `infrastructure/private-four/test_*.py` | `scripts/run_offline_tests.py --start-dir infrastructure/private-four --fail-on-skip` | Separate CI PR #164 (not merged; failed in CI because cryptography is missing from the runner dependency set) |
 | Integrity audit | `integrity/tests/`, `integrity/image_scanner/` | `python -m unittest discover` | `scientific-integrity-*.yml`, path-filtered to `integrity/**` |
 
 Known gaps, none changed here:
+
+- Private-pilot CI dependency failure: #164 run 49543847932 fails to import cryptography on both Python versions. Repair and test in a separate PR before making this new suite required.
 
 - `scientific-integrity-image-v04.yml` is manual only, so `integrity/image_scanner/test_scanner_v04.py` does not run on pull requests.
 - Integrity tests run only on PRs that touch `integrity/`. A change in `scripts/` or `scripts/ela_common.py` is not checked against them.
@@ -68,7 +71,11 @@ Known gaps, none changed here:
 | A remote run | a profile in `infrastructure/private-four/profiles.py` plus tests beside it | Needs explicit spending authorisation first. |
 | A plan or decision | `research/plans/`, `research/decisions/` | Dated; link from `STATE.md` or `BACKLOG.md` only if actionable. |
 | A superseded state or backlog | `research/history/` | Immutable copy; link, do not edit. |
-| Public-facing text | `docs/`, in English | Spanish originals stay available; follow the [translation policy](ENGLISH_GUIDE.md#translation-policy-and-review). |
+| Public-facing text | `docs/`, in English; `publications/catalog.json` after explicit editorial approval | Spanish originals stay available; follow the [translation policy](ENGLISH_GUIDE.md#translation-policy-and-review). |
+
+## Publishing
+
+The experiment catalogue is an internal index, not clearance for dissemination. The bilingual `publications/catalog.json` is the public editorial source; require owner approval, aggregate-only data, provenance, limits and corresponding language versions. The web reads main and can fall back to a last valid snapshot. A release must cite the exact immutable commit. See [release plan](../publications/RELEASE_PLAN.md). Do not distribute private source material or imply scientific peer review.
 
 After adding a report, regenerate the catalogue with `python scripts/build_experiment_catalog.py`. CI only warns when it is stale, and statuses such as `reproduced` are set by hand in `status_overrides.tsv`.
 

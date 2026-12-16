@@ -1,0 +1,4 @@
+gene	role	chrom	start	end	strand	evidence
+SYT7	canonical	chr11	61547309	61551383	-	Guo Table 2 normal reverse qPCR and MANE Select annotated canonical
+SYT7	cryptic_assay	chr11	61547621	61551383	-	Guo Table 4 probe labelled normal; candidate cryptic acceptor supported by 91nt cassette from Ma 2022
+SYT7	cryptic_other_predicted	chr11	61547309	61547529	-	Guo Table 2 cryptic reverse qPCR exact split 11+11 nt; Ma 2022 91nt cassette

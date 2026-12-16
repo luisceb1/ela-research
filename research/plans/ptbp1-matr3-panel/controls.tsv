@@ -1,0 +1,5 @@
+role	rbp	source	identifier_rule	purpose	status
+positive	PTBP1	ENCODE shRNA-seq (HepG2, K562) in Snaptron/recount3	PTBP1-knockdown libraries vs non-target controls in the same cell line	Panel must show inclusion up on PTBP1 KD vs control, else panel/method invalid	pending_accession
+positive	MATR3	ENCODE shRNA-seq (HepG2, K562) in Snaptron/recount3	MATR3-knockdown libraries vs non-target controls	Panel must show inclusion up on MATR3 KD vs control	pending_accession
+specificity_background	PTBP1	GTEx (gtexv2)	all GTEx tissues	Neuronal/brain and proliferative tissues are expected-high background for PTBP1 and are set aside, not called as findings	n/a
+negative	both	GTEx whole blood / non-neuronal low-turnover tissues	as labelled in GTEx	Expected low panel inclusion; a non-low result flags a panel problem	n/a

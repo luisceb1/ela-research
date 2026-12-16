@@ -21,6 +21,7 @@ class PrivatePilotTests(unittest.TestCase):
             ["test_profiles.py"],
             ["test_worker_download.py"],
             ["test_worker_chunked.py"],
+            ["test_cloud_retry.py"],
             ["test_diagnostics.py"],
             ["-O", "test_profiles.py"],
         ):
@@ -40,7 +41,7 @@ class ThreeWorkflowTests(unittest.TestCase):
         text = (PILOT.parents[1] / ".github" / "workflows" / "private-three.yml").read_text()
         for needle in ("workflow_dispatch", "github.ref == 'refs/heads/main'",
                        "github.actor == github.repository_owner", "github.run_attempt == '1'",
-                       "inputs.confirm == 'RUN-THREE'", "launch.py three", "launch.py cleanup",
+                       "inputs.confirm == 'RUN-THREE'", "launch.py three-sra", "launch.py cleanup",
                        "timeout-minutes: 265", "persist-credentials: false"):
             self.assertIn(needle, text)
         self.assertNotIn("schedule", text)

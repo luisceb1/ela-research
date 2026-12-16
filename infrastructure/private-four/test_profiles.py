@@ -83,6 +83,11 @@ class PilotTests(unittest.TestCase):
             env["PRIVATE_MANIFEST"] = self.spec
         if command in ("paired-remote", "three"):
             env["PRIVATE_MANIFEST"] = manifest
+        if command == "cohort-sra":
+            env["PRIVATE_MANIFEST"] = manifest
+            env["COHORT_MANIFEST_SHA256"] = hashlib.sha256(
+                "\n".join(" ".join(x.split()) for x in manifest.strip().splitlines()).encode()
+            ).hexdigest()
         with (
             patch.dict(os.environ, env, clear=True),
             patch.object(sys, "argv", ["launch.py", command]),
@@ -101,7 +106,7 @@ class PilotTests(unittest.TestCase):
             provision.assert_called_once()
             self.assertEqual(
                 provision.call_args.kwargs["lease_seconds"],
-                14400 if command in ("run", "three") else 14100,
+                14400 if command in ("run", "three", "three-sra", "cohort-sra") else 14100,
             )
             self.assertTrue(package.unseal(Path("sealed.bin").read_bytes(), self.key))
 
@@ -129,6 +134,45 @@ class PilotTests(unittest.TestCase):
             self.controller("three", True, manifest=text.replace(" 1 ", " 2 ", 1))
             self.controller("three", True, manifest="\n".join(text.splitlines()[:2]))
 
+    def three_sra_text(self):
+        return "\n".join(f"SRR{12165000 + i} 1 {6763193107 - i} {self.digest} 125" for i in range(3))
+
+    def test_three_sra(self):
+        import profiles
+
+        text = self.three_sra_text()
+        pin = hashlib.sha256(text.encode()).hexdigest()
+        Path("three-sra-manifest.txt").write_text(text + "\n")
+        with patch.object(profiles, "THREE_SRA_MANIFEST_SHA256", pin):
+            self.controller("three-sra")
+            rows = Profile.THREE_SRA.rows()
+            self.assertEqual([r["read_length"] for r in rows], ["125"] * 3)
+            self.assertFalse(Path("verified.json").exists())  # the host fetches the archives
+            self.simulate(Profile.THREE_SRA)
+            # any change to the committed manifest is rejected before provisioning
+            Path("three-sra-manifest.txt").write_text(text.replace(" 125", " 100", 1))
+            self.controller("three-sra", True)
+
+    def test_three_sra_rejects_oversize_or_bad_read_length(self):
+        import profiles
+
+        for text in (self.three_sra_text().replace("6763193107", "7000000001"),
+                     self.three_sra_text().replace(" 125", " 999", 1)):
+            Path("three-sra-manifest.txt").write_text(text)
+            with patch.object(profiles, "THREE_SRA_MANIFEST_SHA256", hashlib.sha256(text.encode()).hexdigest()):
+                with self.assertRaises(ValueError):
+                    profiles.prepare_three_sra()
+
+    def test_three_sra_pinned_real_manifest(self):
+        import profiles
+
+        real = Path(__file__).with_name("three-sra-manifest.txt")
+        rows = profiles.prepare_three_sra(real)
+        self.assertEqual([r["run_accession"] for r in rows], ["SRR12165711", "SRR12165782", "SRR12167460"])
+        # same libraries and pair counts as the pinned ENA manifest
+        ena = [l.split()[:2] for l in Path(__file__).with_name("three-manifest.txt").read_text().split("\n") if l]
+        self.assertEqual([[r["run_accession"], r["read_count"]] for r in rows], ena)
+
     def test_three_pinned_real_manifest(self):
         import hashlib
         import profiles
@@ -138,6 +182,77 @@ class PilotTests(unittest.TestCase):
         package.prepare(text, 3, profiles.THREE_MANIFEST_SHA256, profiles.THREE_MAX_FASTQ_BYTES)
         with self.assertRaises(ValueError):  # the four-library size cap would reject these files
             package.prepare(text, 3, profiles.THREE_MANIFEST_SHA256)
+
+    def cohort_rows(self, n_cohort=4):
+        rows = [
+            dict(run_accession="SRR12167460", read_count=1, size=6763193107,
+                 md5=self.digest, read_length=125, role="anchor_pos"),
+            dict(run_accession="SRR12165782", read_count=1, size=6710531366,
+                 md5=self.digest, read_length=125, role="anchor_neg"),
+        ]
+        for i in range(n_cohort):
+            rows.append(dict(run_accession=f"SRR{14000000 + i}", read_count=1, size=5 * 10**9,
+                             md5=self.digest, read_length=125, role="cohort"))
+        return rows
+
+    def test_cohort_sra(self):
+        import profiles
+
+        text = profiles.cohort_canonical(self.cohort_rows())
+        with patch.object(profiles, "COHORT_SRA_MANIFEST_SHA256", None):
+            self.controller("cohort-sra", manifest=text)
+            rows = Profile.COHORT_SRA.rows()
+            self.assertEqual(len(rows), 6)
+            # anchors come first, in fixed order, so the host fetches the positive first
+            self.assertEqual([r["role"] for r in rows[:2]], ["anchor_pos", "anchor_neg"])
+            self.assertFalse(Path("verified.json").exists())  # the host fetches the archives
+            self.simulate(Profile.COHORT_SRA)
+
+    def test_cohort_sra_committed_pin_overrides_env(self):
+        import profiles
+
+        text = profiles.cohort_canonical(self.cohort_rows())
+        pin = hashlib.sha256(text.encode()).hexdigest()
+        # once the owner freezes the selection the constant is set and no env pin is needed
+        with patch.object(profiles, "COHORT_SRA_MANIFEST_SHA256", pin):
+            rows = profiles.prepare_cohort_sra(text, profiles.COHORT_SRA_MANIFEST_SHA256)
+            self.assertEqual(len(rows), 6)
+
+    def test_cohort_sra_rejections(self):
+        import profiles
+
+        good = profiles.cohort_canonical(self.cohort_rows())
+
+        def pin(t):
+            return hashlib.sha256(t.encode()).hexdigest()
+
+        # too few libraries (2 anchors only), and too many (> COHORT_MAX_LIBRARIES)
+        few = profiles.cohort_canonical(self.cohort_rows(0))
+        many = profiles.cohort_canonical(self.cohort_rows(profiles.COHORT_MAX_LIBRARIES))
+        for bad in (few, many):
+            with self.assertRaises(ValueError):
+                profiles.prepare_cohort_sra(bad, pin(bad))
+        # a missing anchor (second anchor relabelled to cohort)
+        no_neg = profiles.cohort_canonical(
+            [{**r, "role": "cohort"} if r["role"] == "anchor_neg" else r
+             for r in self.cohort_rows()]
+        )
+        with self.assertRaises(ValueError):
+            profiles.prepare_cohort_sra(no_neg, pin(no_neg))
+        # non-canonical order, tampered line, and a mismatched pin are all rejected
+        reordered = "\n".join(reversed(good.splitlines()))
+        with self.assertRaises(ValueError):
+            profiles.prepare_cohort_sra(reordered, pin(reordered))
+        # an unknown role is rejected
+        reroled = good.replace(" cohort", " bogus", 1)
+        with self.assertRaises(ValueError):
+            profiles.prepare_cohort_sra(reroled, pin(reroled))
+        with self.assertRaises(ValueError):
+            profiles.prepare_cohort_sra(good, pin(good).replace("a", "b"))
+        # an oversize archive is rejected by rows()
+        big = good.replace("6763193107", "7000000001")
+        with self.assertRaises(ValueError):
+            profiles.prepare_cohort_sra(big, pin(big))
 
     def test_expansion(self):
         self.stage()
@@ -244,6 +359,7 @@ class PilotTests(unittest.TestCase):
 
         def acquire(row):
             acquired.append(row["run_accession"])
+            order.append("acquire " + row["run_accession"])
             Path(row["run_accession"] + ".sra").write_bytes(b"x")
             return self.digest
 
@@ -263,6 +379,7 @@ class PilotTests(unittest.TestCase):
             patch.object(worker, "canary", side_effect=lambda *a, **k: order.append("canary")),
             patch.object(sra_stage, "convert", side_effect=convert),
             patch.object(sra_stage, "acquire", side_effect=acquire),
+            patch.object(sra_stage, "canary", side_effect=lambda row: order.append("canary-sra")),
         ):
             disk.return_value.free = 200 * 10**9
             worker.main(profile)
@@ -273,7 +390,11 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(summary["pairs"], 1)
             self.assertEqual(summary["sha256"], worker.digest(folder / "SJ.out.tab.gz"))
             self.assertEqual("conversion" in summary, profile.staged)
-        self.assertEqual(len(acquired), 20 if profile.remote else 0)
+        self.assertEqual(len(acquired), len(profile.rows()) if profile.remote else 0)
+        if profile.remote:
+            # S3 is probed and the first archive fetched before the index build
+            self.assertLess(order.index("canary-sra"), order.index("acquire " + acquired[0]))
+            self.assertLess(order.index("acquire " + acquired[0]), order.index("index"))
         if not profile.staged:
             # the first library is fetched and verified before the index build
             self.assertLess(order.index("canary"), order.index("mate1.gz"))

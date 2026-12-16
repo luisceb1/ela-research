@@ -1,0 +1,4 @@
+run	role	subject_sample	group	tissue	input_reads	uniq_mapped_pct	stmn2_cryptic_uniq	stmn2_canonical_uniq	cryptic_motif	cryptic_annotated	cryptic_maxoverhang
+SRR12165711	positive_control	CGND-HRA-00027	ALS Spectrum MND	Spinal Cord Lumbar	49697789	91.85	79	332	GT/AG	novel	61
+SRR12165782	negative_control	CGND-HRA-00035	Non-Neurological Control	Spinal Cord Lumbar	48168239	89.46	0	306	NA	NA	NA
+SRR12167460	candidate	CGND-HRA-00426	ALS Spectrum MND	Spinal Cord Lumbar	35433082	91.77	0	191	NA	NA	NA

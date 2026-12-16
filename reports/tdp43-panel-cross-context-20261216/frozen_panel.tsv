@@ -1,0 +1,14 @@
+gene	role	chrom	start	end	strand	evidence
+KALRN	canonical	chr3	124700034	124702037	+	Guo Suppl Table 2 reverse qPCR primer; exact 14+8 nt; normal BaseScope probe not exact
+KALRN	cryptic_assay	chr3	124700034	124701092	+	Guo Suppl Table 4 cryptic BaseScope probe exact; shared boundary with normal
+KALRN	cryptic_other_predicted	chr3	124701256	124702037	+	Ma 2022 163nt cassette length + same flanking acceptor + GT motif; predicted, not Guo assay
+RAP1GAP	canonical	chr1	21598503	21599493	-	Guo Suppl Table 4 normal BaseScope probe exact
+RAP1GAP	cryptic_assay	chr1	21598821	21599493	-	Guo Suppl Table 4 cryptic BaseScope probe exact; shared boundary with normal
+SYT7	canonical	chr11	61547621	61551383	-	Guo Suppl Table 4 normal BaseScope probe exact
+SYT7	cryptic_assay	chr11	61547309	61551383	-	Guo Suppl Table 4 cryptic BaseScope probe exact; shared boundary with normal
+STMN2	canonical	chr8	79611215	79636801	+	Brown 2021 Table S1 boundary coordinates; STMN2 strand corrected from table using NCBI Gene and GRCh38 GT-AG motifs
+STMN2	cryptic_assay	chr8	79611215	79616821	+	Brown 2021 Table S1 boundary coordinates; STMN2 strand corrected from table using NCBI Gene and GRCh38 GT-AG motifs
+UNC13A	canonical	chr19	17641557	17642844	-	Brown 2021 Table S1 (exon boundary coordinates); verify motif and exact atlas record
+UNC13A	cryptic_common	chr19	17641557	17642413	-	Brown 2021 Table S1 (exon boundary coordinates); verify motif and exact atlas record
+UNC13A	cryptic_short	chr19	17642542	17642844	-	Brown 2021 Table S1 (exon boundary coordinates); verify motif and exact atlas record
+UNC13A	cryptic_long	chr19	17642592	17642844	-	Brown 2021 Table S1 (exon boundary coordinates); verify motif and exact atlas record

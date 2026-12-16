@@ -28,10 +28,9 @@ jobs:
       - name: Execute with private inputs
         env:
           HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
-          PRIVATE_MANIFEST: ${{ secrets.ELA_THREE_MANIFEST }}
           RECIPIENT: ${{ inputs.recipient }}
         run: |
-          /usr/bin/python3 infrastructure/private-four/launch.py three > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
+          /usr/bin/python3 infrastructure/private-four/launch.py three-sra > "$RUNNER_TEMP/private.log" 2>&1 || { echo "Pilot failed. Check secrets, capacity and cleanup."; exit 1; }
       - name: Public-safe status (stage names and error classes only)
         if: always()
         run: |
@@ -48,7 +47,7 @@ jobs:
     needs: pilot
     if: always() && needs.pilot.result != 'skipped' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

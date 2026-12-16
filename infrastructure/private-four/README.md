@@ -62,3 +62,43 @@ Diagnostics and canary. Before any large transfer the worker probes the first li
 Limits: the lease and worker timeout are the four-hour ones; each ENA download attempt has a 1200 s ceiling, and since partial bytes now persist, progress accumulates across the five attempts. Tests use synthetic data and mocks; they do not show equivalence on real reads or live cleanup.
 
 Chunked ENA downloads (16 December 2026 run 49532808725 follow-up). Run 49532808725 failed at `prefetch` with curl exit 18 (connection closed with data outstanding) after the five whole-file attempts, the same symptom as run 49511117506. The cause is not confirmed: the sealed log was not read. Files of at least 256 MiB with an HTTPS+FTP source are now fetched in 64 MiB ranges (`worker.download_chunked`): each chunk is checked for length, appended only when complete, retried up to eight times alternating HTTPS and FTP, and `--max-filesize` stops a server that ignores ranges from sending the whole file. A resumed run truncates the partial file to a chunk boundary; the whole file keeps the MD5 check and a 3,000 s budget. Tests simulate curl and one ad hoc check used real curl against a local range server; neither shows that ENA behaves better, and a launch may still fail.
+
+Correction to the chunked download (run 49541962870, 15 December 2026). The first chunked launch failed at `prefetch` with curl exit 63 (maximum file size exceeded): over FTP curl compares `--max-filesize` with the size of the whole file, not the range, so every FTP chunk was refused (confirmed against a local FTP server). `--max-filesize` is now sent only on HTTPS sources. The offline test used a simulated curl that did not reproduce this, and the earlier check with real curl covered HTTP only. The chunked path has still not completed a real ENA transfer.
+
+Target junction counts in the worker (15 December 2026). The worker now populates the
+`targets` field of each library's `summary.json`, which was previously an empty object.
+`worker.count_targets` reads the raw `align.SJ.out.tab` and reports, per gene, the
+uniquely- and multi-mapped read counts (plus STAR strand/motif/annotation flags) for a
+frozen set of hg38 junctions: the STMN2 cryptic and full-length junctions and the UNC13A
+cryptic-exon flanking and canonical junctions. The coordinates are embedded in
+`worker.TARGET_JUNCTIONS` (kept in step with the version-controlled freeze
+`research/plans/three-pilot-expansion/junctions.json`; `test_worker_targets.py` fails on
+drift) so the host needs no extra file. `cryptic_uniq` is the STMN2 cryptic count, and for
+UNC13A the smaller of the two cryptic-flank counts (an inclusion needs both splices). The
+counts reproduce run 49572433497 (STMN2 cryptic 79/0/0, UNC13A canonical 13/23/9, UNC13A
+cryptic 0/0/0). This only adds a field to the sealed output; it changes no transport,
+alignment or control flow, and the recovery/inclusion gate is still judged after
+decryption, not on the host.
+
+Powered-cohort expansion (profile `cohort-sra`, no workflow enabled). `Profile.COHORT_SRA`
+generalises `three-sra` to a bounded number of libraries (`COHORT_MIN_LIBRARIES` =
+4..`COHORT_MAX_LIBRARIES` = 12, the exact count fixed by the owner's pinned manifest). It
+reuses the `three-sra` host path unchanged: SRA archives read from the NCBI AWS open-data
+bucket, the same STAR binary, reference, junction flags, price cap (EUR 0.56/h gross,
+CCX43, nbg1) and four-hour lease; `check.py` and `cloud.check_price` are unchanged. The
+six-field private manifest (`run_accession read_count size md5 read_length role`) carries
+exactly one `anchor_pos` and one `anchor_neg` — a known STMN2-cryptic-positive library and
+a non-neurological control that re-confirm the recovery gate every run — ordered anchors
+first (so the host canary/prefetch hits the positive anchor first) then cohort rows by
+accession, and is pinned by SHA-256 (`COHORT_SRA_MANIFEST_SHA256` once frozen, else the
+per-launch secret `COHORT_MANIFEST_SHA256`). The accessions never enter the repository;
+`python3 cohort_select.py <inventory.csv>` builds the canonical manifest offline, validates
+it with the launch-time contract, and prints the manifest and its pin for the owner to
+stage. There is deliberately **no GitHub workflow**: `workflow-drafts/private-cohort.yml.disabled`
+is inert and launching it is a spend decision beyond the EUR 5 pilot that needs the
+AGENTS.md "powered cohort expansion" amendment (EUR 15 envelope) **merged** and explicit
+owner approval. Tests (`test_profiles.py`, `test_worker_targets.py`, `test_cohort_select.py`)
+use synthetic data and mocked provisioning only; nothing here was run against a paid host.
+
+SRA route (profile `three-sra`, 15 December 2026). Runs 49511117506, 49532808725, 49541962870 and 49544649742 all failed fetching ENA FASTQ files from the Hetzner host. The worker log of the last one shows HTTPS to `ftp.sra.ebi.ac.uk` refused on nearly every attempt and FTP dropping transfers; the chunked download completed both mates of the first library, and mate 2 still failed its MD5. The workflow now runs `launch.py three-sra`: the same three libraries, read by the host as SRA archives from `sra-pub-run-odp.s3.amazonaws.com` in 32 MiB ranges with a checked Content-Range (`archive.fetch`), then MD5-checked against the NCBI value in the committed, pinned `three-sra-manifest.txt` (run, pairs, archive bytes, archive MD5, read length 125; NCBI SRA metadata fetched on 15 December 2026, pair counts equal to the ENA manifest). Before the index build the worker probes S3 (`CANARY sra`) and fetches the first archive (`STAGE prefetch`); conversion with `fastq-dump` checks 125-base reads and exact pair and base counts. The archive bound is raised from 6 to 7 GB for two 6.7 GB archives. The earlier successful paired batches fetched SRA archives on the GitHub runner and copied them to the host; the host fetching from S3 (`paired-remote` design) had not been run before this profile. The `three` ENA profile is kept but no longer launched by the workflow, and the `ELA_THREE_MANIFEST` secret is no longer read.
+

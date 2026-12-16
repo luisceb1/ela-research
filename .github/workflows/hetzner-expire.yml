@@ -12,7 +12,7 @@ jobs:
   expire:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Remove expired pilot resources
@@ -24,3 +24,13 @@ jobs:
             exit 0
           fi
           python infrastructure/hetzner/smoke.py expire
+      - name: Remove expired private-pilot resources
+        if: always()
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HETZNER_ELA_PILOT_TOKEN }}
+        run: |
+          if [ -z "$HCLOUD_TOKEN" ]; then
+            echo "Pilot token not configured; no resources contacted."
+            exit 0
+          fi
+          /usr/bin/python3 infrastructure/private-four/launch.py expire
