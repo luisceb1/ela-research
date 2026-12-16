@@ -80,6 +80,31 @@ negative control has zero at both with 247 reads of skipping support, so the loc
 expressed there. A minor alternative donor 84 bp upstream (`chr16:70271889-70276485`) carries 2 reads
 in the positive control and 1 in the candidate, and 0 in the negative control.
 
+### UNC13A (added 16 December 2026, same sealed package)
+
+Counted at the owner's request from the same package, with the frozen definitions in
+`research/plans/three-pilot-expansion/junctions.json` (UNC13A cryptic exon lifted from hg19
+chr19:17753223-17753350).
+
+| run | role | cryptic up | cryptic down | canonical skip |
+|---|---|---|---|---|
+| SRR12165711 | positive control (ALS) | 0 | 0 | 13 |
+| SRR12165782 | negative control (non-neurological) | 0 | 0 | 23 |
+| SRR12167460 | candidate (ALS), STMN2-cryptic 0 | 0 | 0 | 9 |
+
+The counts reproduce run 49572433497 exactly (13 / 23 / 9 canonical). Listing every junction in
+`chr19:17,641,000-17,643,500` returns **exactly one junction per library** — the annotated skip — so
+there is no cryptic support anywhere in the window and no coordinate near-miss.
+
+**This is insufficient support, not biological absence, and the depth makes it uninformative.** With
+0 observed reads the one-sided 95% Poisson upper bound on the expected count is 3.0, so the inclusion
+fraction is only bounded above at **18.7%** (positive control), **11.5%** (negative) and **25.0%**
+(candidate). Put the other way: if UNC13A behaved in the positive control like STMN2 does there
+(79 / (79 + 332) ≈ 19% inclusion), about 3.05 cryptic reads would be expected and the chance of
+observing zero is 4.7%. A UNC13A inclusion fraction below roughly 10% is entirely compatible with
+these data. Bulk lumbar cord simply does not express UNC13A deeply enough here to test it, which is
+why the expansion pre-registration treats UNC13A as a secondary marker.
+
 ## Interpretation
 
 **Co-detection is confirmed at read level in this one library, at very low support.** The published

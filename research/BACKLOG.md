@@ -1,5 +1,9 @@
 # Current backlog — 15 December 2026
 
+## UNC13A in the same package — insufficient depth — 16 December 2026
+
+Counted at the owner's request from run 49783689915 ([report](../reports/aars1-realread-20261216/REPORT.md#unc13a-added-16-december-2026-same-sealed-package)): UNC13A cryptic up/down **0 / 0 in all three libraries**, canonical skip 13 / 23 / 9, reproducing run 49572433497 exactly; the whole window `chr19:17,641,000-17,643,500` holds exactly one junction per library, so there is no coordinate near-miss. Insufficient support, not absence: with 0 observed the 95% Poisson upper bound on expected reads is 3.0, bounding inclusion only below 18.7% / 11.5% / 25.0%, and an inclusion fraction under about 10% is fully compatible. Bulk lumbar cord does not express UNC13A deeply enough here to test it.
+
 ## AARS1 real-read result — co-detection confirmed, n=1 — 16 December 2026
 
 [Report](../reports/aars1-realread-20261216/REPORT.md) and [counts](../reports/aars1-realread-20261216/junction_counts.tsv) from run [49783689915](https://github.com/luisceb1/ela-research/actions/runs/49783689915). Recovery gate passed first and reproduced run 49572433497 exactly (STMN2 cryptic 79/0/0, canonical 332/306/191). **AARS1 uniquely-mapping reads** (STAR intron coordinates, minus-strand CT/AC motif): positive control 11 / 10 cryptic with 319 skipping (3.2%); negative control **0 / 0** with 247 skipping; candidate SRR12167460, which is STMN2-cryptic-negative, **2 / 1** with 248 skipping (0.6%). So the published non-zero `AARS_2` value for that library is not an artefact of single-junction counting, but 2 and 1 reads do not show both junctions on one molecule, do not meet the 20-group diagnostic and cannot estimate prevalence. Pre-registered question answered; task closed. Cost EUR 0.59, remaining envelope EUR 2.09 (below the EUR 2.34 launch rule); cleanup verified by the job and by the Hetzner API. The `launch-7` private key is spent.
