@@ -1,6 +1,8 @@
 # Novelty check: audit of TDP-43 cryptic-event definitions — 16 December 2026
 
-**Literature check only. No reads, no server, no spend, no new molecular result.** Requested by the
+**Literature check only. No reads, no server, no spend, no new molecular result.** The two pre-tests this
+report recommends were subsequently executed: see [PRETESTS.md](PRETESTS.md), which closes the route.
+Requested by the
 owner as the gate before pre-registering a "verification as the product" route. Question and
 decision rule fixed in writing before searching: [QUESTION.md](QUESTION.md).
 
