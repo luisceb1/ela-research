@@ -1,0 +1,31 @@
+{
+  "title": "ELA Research: reproducible computational evidence on TDP-43-associated RNA splicing",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Cebrián Fraile, Luis"
+    }
+  ],
+  "resource_type_proposed": "Report",
+  "language": "eng",
+  "description": "We organize technical reproductions, methodological audits and exploratory reanalyses of RNA splicing associated with loss of nuclear TDP-43 function in amyotrophic lateral sclerosis (ALS), particularly STMN2 and UNC13A. Six STMN2 RNA libraries reproduced 12 event counts and 30 QC fields on the same host and inputs. A separate compute host matched seven fixed fields for one existing control library. An audit of 16 libraries from one deposited study produced 80 junction counts: eight of eight knockdown libraries passed the STMN2 threshold, whereas seven of eight passed both UNC13A thresholds. An exploratory five-gene panel showed disparate local junction responses under an experimental splice-correction intervention within one human neuronal model. This record distinguishes technical agreement, descriptive observations, negative outcomes and unanswered questions. No new biological mechanism, independent biological replication, diagnostic performance, functional rescue or clinical benefit is demonstrated.",
+  "keywords": [
+    "amyotrophic lateral sclerosis",
+    "TDP-43",
+    "STMN2",
+    "UNC13A",
+    "RNA splicing",
+    "computational reproducibility"
+  ],
+  "related_resources": [
+    "https://github.com/luisceb1/ela-research/commit/a04cd2101561cce4dea1df60bfb8703dcf7505dd",
+    "https://www.cebr.xyz/ela/en"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "MIT"
+  ],
+  "doi": null,
+  "publication_date": null,
+  "status": "draft metadata; no DOI reserved or record published"
+}
