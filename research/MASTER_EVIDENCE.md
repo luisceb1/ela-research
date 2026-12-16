@@ -1,4 +1,9 @@
-# Registro maestro de evidencia — actualizado 01/11/2026
+# Registro maestro de evidencia — actualizado 16/12/2026
+
+## Five-gene cross-context evidence — 16 December 2026
+
+[Exploratory closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md): exact-junction mapping and technical processed-count scans, aggregate human tissue and cell-perturbation results, recovery source and supplementary-table audit. Not independent biological validation or a functional/clinical intervention result. Prioritise verification of assay labels and true neuronal restoration design only after explicit restart; no new costs or outreach. STATE/BACKLOG govern the pause.
+
 
 ## Independent-host technical contribution — 26 November 2026
 

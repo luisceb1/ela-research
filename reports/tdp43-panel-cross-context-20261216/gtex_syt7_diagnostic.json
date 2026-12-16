@@ -1,0 +1,75 @@
+{
+  "panel_sha256": "378cc82e001477cc01375ab056f3e3533fe7bf1816b5be7d2a0e30fe66af86da",
+  "source": "GTEx v8 recount3 Snaptron gtexv2",
+  "genes": [
+    {
+      "gene": "SYT7",
+      "url": "https://snaptron.cs.jhu.edu/gtexv2/snaptron?regions=chr11:61547309-61551383",
+      "raw_sha256": "f2738a1f1bce3f546e5664e2c9f6c54556038e695376c5f971d790ca3481758c",
+      "region_record_count": 268,
+      "results": [
+        {
+          "gene": "SYT7",
+          "role": "canonical",
+          "chrom": "chr11",
+          "start": "61547309",
+          "end": "61551383",
+          "strand": "-",
+          "found": true,
+          "library_count": 11287,
+          "read_sum": 83694,
+          "left_motif": "CT",
+          "right_motif": "AC",
+          "snaptron_id": "5142675",
+          "annotated": "1",
+          "left_annotated": "aC19,cG38,cH38,gC19,gC24,gC25,gC26,gC29,gC33,kG19,kG38,rG19,rG38,sG19,sG38",
+          "right_annotated": "aC19,cG19,cG38,cH38,gC19,gC24,gC25,gC26,gC29,gC33,kG19,kG38,mG19,mG38,rG19,rG38,sG19,sG38",
+          "canonical_ge30": 615
+        },
+        {
+          "gene": "SYT7",
+          "role": "cryptic_assay",
+          "chrom": "chr11",
+          "start": "61547621",
+          "end": "61551383",
+          "strand": "-",
+          "found": true,
+          "library_count": 100,
+          "read_sum": 122,
+          "left_motif": "CT",
+          "right_motif": "AC",
+          "snaptron_id": "5142700",
+          "annotated": "0",
+          "left_annotated": "0",
+          "right_annotated": "aC19,cG19,cG38,cH38,gC19,gC24,gC25,gC26,gC29,gC33,kG19,kG38,mG19,mG38,rG19,rG38,sG19,sG38",
+          "canonical_ge30": 615,
+          "cryptic_ge2_among_covered": 3,
+          "median_junction_ratio_among_covered": 0.0,
+          "median_junction_ratio_among_double_positive": 0.047619047619047616
+        },
+        {
+          "gene": "SYT7",
+          "role": "cryptic_other_predicted",
+          "chrom": "chr11",
+          "start": "61547309",
+          "end": "61547529",
+          "strand": "-",
+          "found": true,
+          "library_count": 392,
+          "read_sum": 991,
+          "left_motif": "CT",
+          "right_motif": "ac",
+          "snaptron_id": "5142660",
+          "annotated": "0",
+          "left_annotated": "aC19,cG38,cH38,gC19,gC24,gC25,gC26,gC29,gC33,kG19,kG38,rG19,rG38,sG19,sG38",
+          "right_annotated": "0",
+          "canonical_ge30": 615,
+          "cryptic_ge2_among_covered": 3,
+          "median_junction_ratio_among_covered": 0.0,
+          "median_junction_ratio_among_double_positive": 0.05
+        }
+      ],
+      "both_edges_in_covered_libraries": 0
+    }
+  ]
+}

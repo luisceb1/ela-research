@@ -1,4 +1,21 @@
-# Current backlog — 15 December 2026
+# Current backlog — 16 December 2026
+
+## Paused — restart conditions for five-gene panel (16 December 2026)
+
+[Closure](../reports/tdp43-panel-cross-context-20261216/REPORT.md). No executable task is scheduled. If the owner restarts: (1) verify Guo final methods/supplement and SYT7 assay labels, resolve the second RAP1GAP boundary; (2) admit an adequately covered human neuronal loss/re-expression time series with documented nuclear TDP-43, verified biological units and matched controls; (3) retain the existing UNC13A matched-history proposal and separate circular/linear measurements, not a duplicate novelty claim; (4) independent tissue with adequate coverage and junction-level specificity controls, especially RAP1GAP, KALRN and UNC13A. No classifier without joint coverage ≥30 donors/group, no new fit of same NYGC donors as independent replication. Historical tasks below remain conditional and are not authorisation to execute or spend.
+
+
+## Consolidated next decisions — 16 December 2026
+
+No experimental task scheduled by this documentation cycle.
+
+1. Complete run 49783689915 and reconcile cleanup, cost and results with existing controls; update #169/#171 before further computing. No expense authorised here.
+2. Keep the three-library expansion and generic multi-event NYGC panel closed/not selected following the [novelty audit](../reports/cryptic-panel-novelty-20261216/REPORT.md). Preserve its [draft plan](plans/2026-12-15-three-pilot-expansion.md) without activating it. Exact pipeline portability remains useful for genuinely different future questions.
+3. For AARS_2, prefer the existing local sealed archive and an aggregate-only read-level check, with authorised handling; no new paid acquisition, no public catalogue entry using private-author material.
+4. Obtain final Guo supplement and Kanagawa full text, and admit only genuinely discriminating public datasets. A recovery claim needs baseline, verified loss, restored current nuclear abundance/function, never-depleted controls and independent preparations.
+5. The narrowed circUNC13A contrast needs metadata from an existing collaborator experiment; the unsent brief remains in #174. Do not duplicate threads or contact without explicit approval.
+6. MATR3 blind context screen is not selected for expansion. Retain the controlled assay panel and the negative tissue/F115C findings; PTBP1 stays blocked on exact supplementary coordinates.
+7. Engineering and editorial: review the draft release, licence decision, CI dependency correction in #164, catalogue approval and web deployment/source repository verification. See [milestones](../docs/MILESTONES.md) and [publication plan](../publications/RELEASE_PLAN.md).
 
 ## Script organisation follow-ups — 15 December 2026
 
