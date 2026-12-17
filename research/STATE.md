@@ -1,5 +1,9 @@
 # Current research state — 17 December 2026
 
+## Research paused by owner — 17 December 2026
+
+The owner paused research after the circUNC13A closure. No task, launch, spend, download or contact is scheduled. Restart only on an explicit owner decision with a new enabling input: Kanagawa 2026 full text, the Guo supplement, a human neuronal TDP-43 loss/restoration time series, or a new question that passes the [admission rules](BACKLOG.md#admission-and-stop-rules). The cohort envelope and its rules are unchanged, and no key is held.
+
 ## circUNC13A matched-history route — closed without contact — 17 December 2026
 
 [Brief review](../reports/dattilo-2026-reading-20261216/BRIEF_REVIEW_20261217.md). The owner decided not to send any message, so the route has no data source and is closed for this project. The review found that the fixed 24 h checkpoint may fail its own current-function gate (linear cryptic still ~40 % at 24 h in Dattilo Fig. 4C), and drafted a short revision 3. Revisions 2 and 3 remain unsent records. No reply is pending from any new contact. With this, every scientific route open on 16 December is closed, or blocked on inputs the project does not hold. No task is scheduled.
