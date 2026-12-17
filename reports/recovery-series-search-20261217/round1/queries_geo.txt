@@ -1,0 +1,5 @@
+(TDP-43 OR TARDBP) AND (recovery OR restoration OR re-expression OR reexpression) AND Homo sapiens[Organism] AND gse[Entry Type]
+(TDP-43 OR TARDBP) AND (washout OR withdrawal OR reversible OR reversal) AND Homo sapiens[Organism] AND gse[Entry Type]
+(TDP-43 OR TARDBP) AND (degron OR PROTAC OR dTAG OR auxin OR HaloTag) AND Homo sapiens[Organism] AND gse[Entry Type]
+(TDP-43 OR TARDBP) AND (time course OR timecourse OR kinetics) AND (neuron OR neurons OR iPSC) AND Homo sapiens[Organism] AND gse[Entry Type]
+(TDP-43 OR TARDBP) AND (rescue) AND (neuron OR neurons OR iPSC) AND Homo sapiens[Organism] AND gse[Entry Type]
