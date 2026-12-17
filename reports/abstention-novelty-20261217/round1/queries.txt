@@ -1,0 +1,15 @@
+TDP-43 cryptic exon limit of detection RNA-seq
+TDP-43 cryptic exon sequencing depth detection
+STMN2 cryptic exon false negative
+STMN2 cryptic RNA-seq sensitivity
+UNC13A cryptic exon detection sensitivity coverage
+cryptic exon per-sample detection threshold TDP-43
+TDP-43 cryptic splicing RT-qPCR RNA-seq concordance
+TDP-43 knockdown titration cryptic exon dose
+cryptic exon spike-in calibration splicing
+TDP-43 cryptic splicing score individual sample postmortem
+cryptic exon read count threshold detection ALS
+splice junction detection power read depth sample
+splicing quantification uncertainty per sample confidence interval
+TDP-43 loss of function biomarker RNA-seq negative samples
+STMN2 cryptic exon droplet digital PCR
