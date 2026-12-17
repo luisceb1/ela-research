@@ -1,0 +1,72 @@
+{
+ "TDP-43 restoration neurons RNA-seq": {
+  "count": "2",
+  "top15": [
+   "40860154",
+   "42051315"
+  ]
+ },
+ "TDP-43 re-expression cryptic exon reversal": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 depletion reversible neurons": {
+  "count": "10",
+  "top15": [
+   "36075972",
+   "38941189",
+   "38633814",
+   "29486049",
+   "39551138",
+   "41549027",
+   "24595038",
+   "24740287",
+   "24750229",
+   "28358904"
+  ]
+ },
+ "TDP-43 recovery cryptic splicing": {
+  "count": "2",
+  "top15": [
+   "40392845",
+   "42860740"
+  ]
+ },
+ "TDP-43 degron neurons": {
+  "count": "1",
+  "top15": [
+   "41528540"
+  ]
+ },
+ "TDP-43 PROTAC neurons": {
+  "count": "4",
+  "top15": [
+   "40868276",
+   "37101169",
+   "41863273",
+   "42231395"
+  ]
+ },
+ "TDP-43 knockdown washout": {
+  "count": "0",
+  "top15": []
+ },
+ "cryptic exon reversibility TDP-43": {
+  "count": "3",
+  "top15": [
+   "28153034",
+   "42860740",
+   "37887320"
+  ]
+ },
+ "STMN2 restoration after TDP-43 recovery": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 rescue iPSC neurons transcriptome": {
+  "count": "1",
+  "top15": [
+   "38355792"
+  ]
+ }
+}

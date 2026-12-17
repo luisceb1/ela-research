@@ -1,0 +1,39 @@
+{
+ "(TDP-43 OR TARDBP) AND (recovery OR restoration OR re-expression OR reexpression) AND Homo sapiens[Organism] AND gse[Entry Type]": {
+  "count": "4",
+  "ids": [
+   "200292574",
+   "200276986",
+   "200245303",
+   "200276206"
+  ]
+ },
+ "(TDP-43 OR TARDBP) AND (washout OR withdrawal OR reversible OR reversal) AND Homo sapiens[Organism] AND gse[Entry Type]": {
+  "count": "2",
+  "ids": [
+   "200292953",
+   "200252200"
+  ]
+ },
+ "(TDP-43 OR TARDBP) AND (degron OR PROTAC OR dTAG OR auxin OR HaloTag) AND Homo sapiens[Organism] AND gse[Entry Type]": {
+  "count": "0",
+  "ids": []
+ },
+ "(TDP-43 OR TARDBP) AND (time course OR timecourse OR kinetics) AND (neuron OR neurons OR iPSC) AND Homo sapiens[Organism] AND gse[Entry Type]": {
+  "count": "1",
+  "ids": [
+   "200296716"
+  ]
+ },
+ "(TDP-43 OR TARDBP) AND (rescue) AND (neuron OR neurons OR iPSC) AND Homo sapiens[Organism] AND gse[Entry Type]": {
+  "count": "6",
+  "ids": [
+   "200310551",
+   "200254209",
+   "200254208",
+   "200237104",
+   "200121569",
+   "200122069"
+  ]
+ }
+}

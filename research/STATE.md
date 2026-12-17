@@ -2,7 +2,7 @@
 
 ## Research paused by owner — 17 December 2026
 
-The owner paused research after the circUNC13A closure. No task, launch, spend, download or contact is scheduled. Restart only on an explicit owner decision with a new enabling input: Kanagawa 2026 full text, the Guo supplement, a human neuronal TDP-43 loss/restoration time series, or a new question that passes the [admission rules](BACKLOG.md#admission-and-stop-rules). The cohort envelope and its rules are unchanged, and no key is held.
+The owner paused research after the circUNC13A closure. No task, launch, spend, download or contact is scheduled. Restart only on an explicit owner decision with a new enabling input: Kanagawa 2026 full text, the Guo supplement, a human neuronal TDP-43 loss/restoration time series, or a new question that passes the [admission rules](BACKLOG.md#admission-and-stop-rules). The cohort envelope and its rules are unchanged, and no key is held. **Same day: a pre-registered search for a human neuronal TDP-43 loss/restoration RNA-seq series ([results](../reports/recovery-series-search-20261217/RESULTS.md)) found none admissible.** It covered 227 GEO series and 22 PubMed titles. The closest, Huang 2024 (stress-induced transient TDP-43 inactivation, PMID 38941189), has no sequencing deposit found and its full text is not open access.
 
 ## circUNC13A matched-history route — closed without contact — 17 December 2026
 

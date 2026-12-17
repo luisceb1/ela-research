@@ -1,0 +1,39 @@
+1. Cell Rep. 2024 Jul 23;43(7):114421. doi: 10.1016/j.celrep.2024.114421. Epub
+2024  Jun 27.
+
+Stress-induced TDP-43 nuclear condensation causes splicing loss of function and 
+STMN2 depletion.
+
+Huang WP(1), Ellis BCS(1), Hodgson RE(1), Sanchez Avila A(1), Kumar V(1), 
+Rayment J(1), Moll T(1), Shelkovnikova TA(2).
+
+Author information:
+(1)Sheffield Institute for Translational Neuroscience and Neuroscience 
+Institute, University of Sheffield, Sheffield, UK.
+(2)Sheffield Institute for Translational Neuroscience and Neuroscience 
+Institute, University of Sheffield, Sheffield, UK. Electronic address: 
+t.shelkovnikova@sheffield.ac.uk.
+
+TDP-43 protein is dysregulated in several neurodegenerative diseases, which 
+often have a multifactorial nature and may have extrinsic stressors as a "second 
+hit." TDP-43 undergoes reversible nuclear condensation in stressed cells 
+including neurons. Here, we demonstrate that stress-inducible nuclear TDP-43 
+condensates are RNA-depleted, non-liquid assemblies distinct from the known 
+nuclear bodies. Their formation requires TDP-43 oligomerization and ATP and is 
+inhibited by RNA. Using a confocal nanoscanning assay, we find that amyotrophic 
+lateral sclerosis (ALS)-linked mutations alter stress-induced TDP-43 
+condensation by changing its affinity to liquid-like ribonucleoprotein 
+assemblies. Stress-induced nuclear condensation transiently inactivates TDP-43, 
+leading to loss of interaction with its protein binding partners and loss of 
+function in splicing. Splicing changes are especially prominent and persisting 
+for STMN2 RNA, and STMN2 protein becomes rapidly depleted early during stress. 
+Our results point to early pathological changes to TDP-43 in the nucleus and 
+support therapeutic modulation of stress response in ALS.
+
+Copyright © 2024 The Author(s). Published by Elsevier Inc. All rights reserved.
+
+DOI: 10.1016/j.celrep.2024.114421
+PMID: 38941189 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of interests The authors declare no 
+competing interests.
