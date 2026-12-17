@@ -34,3 +34,5 @@ Already excluded under CRITERIA: GSE136366 (HeLa), Luan rNLS8 (mouse), Dattilo H
 ## What would change this
 
 An admissible series, or the Huang 2024 data availability statement naming a sequencing deposit with a recovery time point in human neurons. Checking the latter needs the full text (Cell Reports; possibly accessible to the owner). Otherwise nothing is scheduled.
+
+**Owner decision, 17 December 2026:** the Huang 2024 full text will not be sought. The search is closed with no admissible series.
