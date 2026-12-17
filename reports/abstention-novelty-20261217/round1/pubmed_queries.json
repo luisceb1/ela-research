@@ -1,0 +1,67 @@
+{
+ "TDP-43 cryptic exon limit of detection RNA-seq": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic exon sequencing depth detection": {
+  "count": "0",
+  "top15": []
+ },
+ "STMN2 cryptic exon false negative": {
+  "count": "0",
+  "top15": []
+ },
+ "STMN2 cryptic RNA-seq sensitivity": {
+  "count": "2",
+  "top15": [
+   "38175301",
+   "41726986"
+  ]
+ },
+ "UNC13A cryptic exon detection sensitivity coverage": {
+  "count": "0",
+  "top15": []
+ },
+ "cryptic exon per-sample detection threshold TDP-43": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic splicing RT-qPCR RNA-seq concordance": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 knockdown titration cryptic exon dose": {
+  "count": "0",
+  "top15": []
+ },
+ "cryptic exon spike-in calibration splicing": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 cryptic splicing score individual sample postmortem": {
+  "count": "0",
+  "top15": []
+ },
+ "cryptic exon read count threshold detection ALS": {
+  "count": "0",
+  "top15": []
+ },
+ "splice junction detection power read depth sample": {
+  "count": "0",
+  "top15": []
+ },
+ "splicing quantification uncertainty per sample confidence interval": {
+  "count": "0",
+  "top15": []
+ },
+ "TDP-43 loss of function biomarker RNA-seq negative samples": {
+  "count": "0",
+  "top15": []
+ },
+ "STMN2 cryptic exon droplet digital PCR": {
+  "count": "1",
+  "top15": [
+   "42983891"
+  ]
+ }
+}

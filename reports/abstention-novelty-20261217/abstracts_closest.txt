@@ -1,0 +1,405 @@
+1. bioRxiv [Preprint]. 2025 Nov 23:2025.11.23.689722. doi: 
+10.1101/2025.11.23.689722.
+
+Sensitivity to TDP-43 loss and degradation resistance determine cryptic exon 
+biomarker potential.
+
+Brown AL(1), Zanovello M(1), Mikheenko A(1)(2), Dattilo D(1), Pellegrini F(1), 
+Bryce-Smith S(1), Mattedi F(1), Mehta PR(1), Vargas JNS(1)(2); NYGC ALS 
+Consortium; Humphrey J(3), Keuss MJ(1), Fratta P(1)(3).
+
+Author information:
+(1)Department of Neuromuscular Diseases, UCL Queen Square Institute of 
+Neurology, UCL, London, UK.
+(2)UK Dementia Research Institute, UCL, London, UK.
+(3)The Francis Crick Institute, London, UK.
+
+Cryptic splicing caused by TDP-43 proteinopathy is a hallmark of the 
+neurodegenerative diseases amyotrophic lateral sclerosis (ALS) and 
+frontotemporal dementia (FTD). However, which cryptic splicing events (CEs) are 
+the most sensitive to TDP-43 depletion, where CEs localise within cells, and how 
+specific CEs are in human tissues is poorly defined. Analyses of in vitro TDP-43 
+knockdowns and postmortem RNA-seq datasets revealed that a small subset out of 
+thousands of CEs are specific markers for TDP-43 proteinopathy in vivo. 
+Nonsense-mediated decay (NMD) masked a portion of CEs, influencing their 
+subcellular localization and detectability in tissue. Dose-dependent TDP-43 
+depletion identified "early-responsive" CEs, which possess stronger splice sites 
+and denser, more canonical TDP 43 binding motifs. Finally, we developed a 
+composite cryptic burden score that effectively captured TDP-43 pathology across 
+heterogeneous tissues and correlated with regional vulnerability and genetic 
+background. Our work identifies robust biomarkers and offers new insights into 
+TDP-43-mediated splicing dysregulation in neurodegeneration.
+
+DOI: 10.1101/2025.11.23.689722
+PMCID: PMC12667841
+PMID: 41332610
+
+Conflict of interest statement: Conflict of interest A.M. performs consulting 
+for ISOgenix Ltd. P.F. consults for, holds shares in and is academic founder of 
+Trace Neuroscience. All other authors declare no competing interests.
+
+
+2. FEBS Lett. 2026 Jan;600(1):119-130. doi: 10.1002/1873-3468.70198. Epub 2025
+Oct  22.
+
+Quantifying subpercent nuclear TDP-43 loss in cells and ALS cortex using 
+junction-specific cryptic exon RT-qPCR.
+
+Koide S(1), Ikegami I(1), Hanyu R(1), Koike YM(2), Yamagishi T(1), Toyama G(1), 
+Washida A(1), Tada M(3), Kakita A(3), Onodera O(1)(2), Sugai A(1).
+
+Author information:
+(1)Department of Neurology, Brain Research Institute, Niigata University, Japan.
+(2)Department of Molecular Neuroscience, Brain Research Institute, Niigata 
+University, Japan.
+(3)Department of Pathology, Brain Research Institute, Niigata University, Japan.
+
+Amyotrophic lateral sclerosis (ALS) and frontotemporal dementia (FTD) are 
+progressive neurodegenerative diseases characterised by nuclear TDP-43 loss. Its 
+hallmark, cryptic exon (CE) splicing, is often masked in bulk tissue analyses by 
+the low abundance of affected neurons. We developed an ultrasensitive RT-qPCR 
+assay targeting STMN2 CE using one exon-CE junction-spanning primer and the 
+other within the CE. The design expands the dynamic range sevenfold: TDP-43 
+knockdown boosted STMN2 CE levels 1395-fold in differentiated SH-SY5Y neurons. 
+Spike-in tests set detection at 0.16% deficient cells. Crucially, the assay 
+revealed a 42-fold CE increase in ALS motor cortex, previously missed by 
+conventional primers. This streamlined tool enables precise quantification of 
+TDP-43 dysfunction and sensitive pharmacodynamic monitoring for future ALS-FTD 
+therapeutic studies. Impact statement Because cryptic-exon signals are diluted 
+in bulk tissue, we developed a junction-spanning STMN2 RT-qPCR with sub-percent 
+sensitivity. This deployable biomarker will aid ALS/FTD researchers and drug 
+developers by standardizing measurements and enabling sensitive pharmacodynamic 
+monitoring of therapies targeting nuclear TDP-43 dysfunction.
+
+© 2025 Federation of European Biochemical Societies.
+
+DOI: 10.1002/1873-3468.70198
+PMID: 41121980 [Indexed for MEDLINE]
+
+
+3. Neurobiol Dis. 2026 Dec 10:107703. doi: 10.1016/j.nbd.2026.107703. Online
+ahead  of print.
+
+A TDP-43 perturbation-derived splicing score discriminates ALS from controls and 
+correlates with survival and TDP-43 pathology in postmortem spinal cord.
+
+Kanagawa T(1), Takegawa-Araki T(1), Tamura M(2).
+
+Author information:
+(1)NeuroDiscovery Lab, Tanabe Pharma America, Inc., Boston, MA 02135, USA.
+(2)NeuroDiscovery Lab, Tanabe Pharma America, Inc., Boston, MA 02135, USA. 
+Electronic address: makoto.tamura@tanabe-pharma.com.
+
+Loss of nuclear TDP-43 function and consequent RNA splicing disruption are 
+hallmarks of amyotrophic lateral sclerosis (ALS). However, a unified 
+tissue-level readout of TDP-43 loss-of-function (LOF) splicing alterations in 
+the spinal cord has been lacking. Here, we integrate TDP-43-dependent splicing 
+alterations from iPSC-derived neurons with nonlinear machine learning to 
+construct a composite TDP-43 perturbation-derived splicing score across human 
+postmortem spinal cord transcriptomes. This score robustly separates sporadic 
+ALS from controls across independent cohorts and spinal cord regions, 
+recapitulates genetic subtype differences, and correlates with disease duration 
+and TDP-43 pathology burden, outperforming single-event metrics. 
+Interpretability analyses reveal that comparable scores arise through distinct 
+splicing event combinations, with patient stratification identifying exploratory 
+separable subgroups driven by STMN2-, RBM26-, or NCKAP1-associated splicing 
+linked to divergent molecular programs. These findings demonstrate the utility 
+of TDP-43 perturbation-derived splicing features for characterizing 
+ALS-associated splicing patterns and molecular heterogeneity at the individual 
+level.
+
+Copyright © 2026. Published by Elsevier Inc.
+
+DOI: 10.1016/j.nbd.2026.107703
+PMID: 43166555
+
+Conflict of interest statement: Declaration of competing interest The authors 
+declare the following financial interests/personal relationships which may be 
+considered as potential competing interests: Takayuki Kanagawa, Tomo Takegawa 
+Araki and Makoto Tamura were employees of Tanabe Pharma America, Inc. at the 
+time this study was conducted. The authors declare no other competing financial 
+interests or personal relationships that could have appeared to influence the 
+work reported in this paper.
+
+
+4. Acta Neuropathol Commun. 2026 Aug 8;14(1):229. doi:
+10.1186/s40478-026-02400-0.
+
+TDP-43-related cryptic splicing reflects pathological heterogeneity in 
+amyotrophic lateral sclerosis.
+
+Ikegami I(1), Hongo S(1)(2)(3), Koyama A(4), Hayakawa-Yano Y(5), Yano M(5), 
+Sugai A(1), Ishihara T(1), Tada M(2)(3), Kakita A(2)(3), Onodera O(1), Koike 
+YM(6).
+
+Author information:
+(1)Department of Neurology, Brain Research Institute, Niigata University, 
+Niigata, 951-8585, Japan.
+(2)Department of Pathology, Brain Research Institute, Niigata University, 
+Niigata, 951-8585, Japan.
+(3)Center for Human Brain Resource Initiative (ChBRI), Niigata University, 
+Niigata, 951-8122, Japan.
+(4)Department of Legal Medicine, Graduate School of Medical and Dental Sciences, 
+Niigata University, Niigata, 951-8585, Japan.
+(5)Core Research Facilities for Basic Science, Research Center for Medical 
+Science, The Jikei University School of Medicine, Tokyo, 105-8461, Japan.
+(6)Department of Neurology, Brain Research Institute, Niigata University, 
+Niigata, 951-8585, Japan. yukkoike@bri.niigata-u.ac.jp.
+
+Amyotrophic lateral sclerosis (ALS) involves TAR DNA-binding protein 43 (TDP-43) 
+dysfunction, leading to cryptic splicing, including UNC13A cryptic exon 
+inclusion and truncated STMN2 production. Pathologically, ALS is classified into 
+three phosphorylated TDP-43 subtypes (Types 1, 2a, and 2b) based on the 
+distribution of neuronal and glial cytoplasmic inclusions and the density of 
+dystrophic neurites. However, the relationship between these pathological 
+subtypes and TDP-43-associated cryptic splicing remains unclear. This 
+retrospective postmortem study aimed to analyze motor cortex tissue from 
+sporadic ALS cases (Type 1, n = 12; Type 2a, n = 12; Type 2b, n = 11) with 
+previously described subtype-specific morphological features. UNC13A cryptic RNA 
+and truncated STMN2 RNA levels were quantified using quantitative real-time PCR 
+(qRT-PCR). Compared with Types 1 and 2a, Type 2b, characterized by abundant 
+thread-, dot-, and grain-like dystrophic neurites, exhibited significantly 
+higher levels of UNC13A cryptic RNA and truncated STMN2 RNA. Droplet digital PCR 
+revealed a similar subtype-dependent trend and showed strong correlations with 
+qRT-PCR measurements, providing partial support for the primary findings. UNC13A 
+cryptic RNA and truncated STMN2 RNA levels were positively correlated 
+(Spearman's ρ = 0.58), indicating coordinated dysregulation of multiple 
+TDP-43-dependent splicing targets. Our results demonstrate that the burden of 
+TDP-43-associated cryptic splicing differs across ALS pathological subtypes. 
+Additional analyses indicated that these subtype-dependent differences were not 
+readily accounted for by disease duration, RNA quality, normalization strategy, 
+or semiquantitative neuronal loss scores. These findings suggest that molecular 
+heterogeneity parallels pathological heterogeneity in ALS and provide additional 
+insight into the biological diversity of TDP-43 proteinopathy.
+
+© 2026. The Author(s).
+
+DOI: 10.1186/s40478-026-02400-0
+PMCID: PMC13737708
+PMID: 42983891 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declarations. Ethics approval and consent to 
+participate: The study was approved by the Institutional Review Board of Niigata 
+University (G2020-0031), and written informed consent for autopsy and research 
+use was obtained from the patients’ families. Consent for publication: Not 
+applicable. Competing interests: The authors declare that they have no competing 
+interests.
+
+
+5. bioRxiv [Preprint]. 2026 Sep 28:2026.09.22.753522. doi: 
+10.64898/2026.09.22.753522.
+
+A framework for designing splice-junction experiments in deep 3' single-cell RNA 
+sequencing.
+
+Saferali A, Liu C, Vendrame AS, Bankoti K, Santos Cabrera J, Tesfaigzi Y, 
+Castaldi P.
+
+Alternative splicing is cell-type-specific and disease-relevant, but single-cell 
+RNA sequencing is optimized for gene-level quantification, and how sequencing 
+depth governs splice-junction recovery in the dominant 3'-biased chemistries has 
+not been quantified, so experiments cannot be designed to a depth target and 
+datasets cannot be interpreted against expected recovery. We generated deep 
+single-cell RNA sequencing of human airway epithelial cells (12 samples, 102 to 
+803 million uniquely mapped reads per sample) and benchmarked junction recovery 
+in five annotated samples against matched bulk RNA sequencing from a 190-donor 
+cohort. Junction detection did not saturate with depth, and validity was 
+governed by read support rather than annotation status. Recovering 90% of the 
+observed full-depth junction complement required approximately 52,250 reads per 
+cell, several-fold more than gene-level analysis. Quantifying splicing was more 
+depth-limited than detecting it, and rare cell types were limited by cell number 
+rather than depth. Against matched bulk, single-cell recall plateaued at a 
+practical ceiling set by sample size and sparse sampling, and was independent of 
+distance from the 3' end. These results establish a framework for designing 
+splicing experiments in deep 3'-biased single-cell RNA sequencing, and provide 
+an airway-epithelial dataset with matched bulk for benchmarking splicing 
+methods.
+
+DOI: 10.64898/2026.09.22.753522
+PMCID: PMC13648345
+PMID: 42856140
+
+
+6. Am J Hum Genet. 2025 Nov 6;112(11):2578-2590. doi: 10.1016/j.ajhg.2025.09.013.
+ Epub 2025 Oct 10.
+
+The utility of ultra-deep RNA sequencing in Mendelian disorder diagnostics.
+
+Zhao S(1), Sinson JC(1), Li S(1), Rosenfeld JA(2), Zapata G(1), Macakova K(1), 
+Pena M(1), Maywald B(1), Worley KC(2), Burrage LC(3), Weisz-Hubshman M(3), 
+Ketkar S(2), Craigen W(3), Emrick L(3); Undiagnosed Diseases Network; Clark 
+T(4), Lithwick GY(4), Shipony Z(4), Eng C(5), Lee B(6), Liu P(7).
+
+Author information:
+(1)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA.
+(2)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA.
+(3)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Texas Children's Hospital, Houston, TX 77030, USA.
+(4)Ultima Genomics, Newark, CA 94538, USA.
+(5)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA; Baylor Genetics, Houston, TX 77021, 
+USA.
+(6)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA; Texas Children's Hospital, Houston, 
+TX 77030, USA.
+(7)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA; Baylor Genetics, Houston, TX 77021, 
+USA. Electronic address: pengfeil@bcm.edu.
+
+RNA sequencing (RNA-seq) has emerged as a powerful tool for resolving variants 
+of uncertain significance (VUSs), particularly those affecting gene expression 
+and splicing. However, most reference datasets and diagnostic protocols employ 
+relatively modest sequencing depths (∼50-150 million reads), which may fail to 
+detect low-abundance transcripts and rare splicing events critical for accurate 
+diagnosis. We evaluated the diagnostic and translational utility of 
+ultra-high-depth (up to ∼1 billion unique reads) RNA-seq in four clinically 
+accessible tissues using the Ultima sequencing platform. After validating the 
+performance of Ultima RNA-seq, we investigated how increasing sequencing depth 
+affects gene and isoform detection, splicing variant discovery, and clinical 
+interpretation of VUSs. Deep RNA-seq substantially improved sensitivity for 
+detecting lowly expressed genes and isoforms, achieving near saturation for 
+detection at 1 billion reads. In two probands with VUSs, pathogenic splicing 
+abnormalities were undetectable at 50 million reads but emerged at 200 million 
+reads, becoming even more pronounced at 1 billion reads. Using deep RNA-seq 
+data, we constructed a resource, MRSD-deep, to estimate the minimum required 
+sequencing depth to achieve desired coverage thresholds. MRSD-deep provided 
+gene- and junction-level guidelines, helping labs select appropriate coverage 
+targets for specific applications. Leveraging deep RNA-seq data on fibroblasts, 
+we also built an expanded splicing-variation reference that successfully 
+identified low-abundance splicing events missed by standard-depth data. Our 
+findings underscore the diagnostic and research benefits of deep RNA-seq for 
+Mendelian disease investigations.
+
+Copyright © 2025 American Society of Human Genetics. Published by Elsevier Inc. 
+All rights reserved.
+
+DOI: 10.1016/j.ajhg.2025.09.013
+PMCID: PMC12777520
+PMID: 41075783 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of interests Baylor College of 
+Medicine (BCM) and Miraca Holdings Inc. have formed a joint venture with shared 
+ownership and governance of Baylor Genetics (BG), which performs genetic testing 
+and derives revenue. P.L. and C.E. are employees of BCM and derive support 
+through a professional services agreement with BG.
+
+
+7. Am J Hum Genet. 2025 Apr 3;112(4):779-792. doi: 10.1016/j.ajhg.2025.02.006.
+Epub  2025 Mar 4.
+
+Clinical validation of RNA sequencing for Mendelian disorder diagnostics.
+
+Zhao S(1), Macakova K(2), Sinson JC(1), Dai H(3), Rosenfeld J(4), Zapata GE(1), 
+Li S(1), Ward PA(1), Wang C(4), Qu C(5), Maywald B(1); Undiagnosed Diseases 
+Network; Lee B(1), Eng C(6), Liu P(7).
+
+Author information:
+(1)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA.
+(2)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA; Graduate Program in Diagnostic 
+Genetics and Genomics, The University of Texas MD Anderson Cancer Center School 
+of Health Professions, Houston, TX 77030, USA.
+(3)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Baylor Genetics, Houston, TX 77021, USA.
+(4)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA.
+(5)Baylor Genetics, Houston, TX 77021, USA.
+(6)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA; Baylor Genetics, Houston, TX 77021, 
+USA.
+(7)Department of Molecular and Human Genetics, Baylor College of Medicine, 
+Houston, TX 77030, USA; Medical Genetics and Multiomics Laboratory, Baylor 
+College of Medicine, Houston, TX 77030, USA; Baylor Genetics, Houston, TX 77021, 
+USA. Electronic address: pengfeil@bcm.edu.
+
+Update of
+    medRxiv. 2025 Jan 29:2025.01.28.25321295. doi: 10.1101/2025.01.28.25321295.
+
+Despite rapid advancements in clinical sequencing, over half of diagnostic 
+evaluations still lack definitive results. RNA sequencing (RNA-seq) has shown 
+promise in research settings for bridging this gap by providing essential 
+functional data for accurate interpretation of diagnostic sequencing results. 
+However, despite advanced research pipelines, clinical translation of diagnostic 
+RNA-seq has not yet been realized. We have developed and validated a clinical 
+diagnostic RNA-seq test for individuals with suspected genetic disorders who 
+have existing or concurrent comprehensive DNA diagnostic testing. This 
+diagnostic RNA-seq test processes RNA samples from fibroblasts or blood and 
+derives clinical interpretations based on the analytical detection of outliers 
+in gene expressions and splicing patterns. The clinical validation involves 130 
+samples, including 90 negative and 40 positive samples. We developed provisional 
+expression and splicing benchmarks using short-read and long-read RNA-seq data 
+from the GM24385 lymphoblastoid sample produced by the Genome in a Bottle 
+Consortium. For clinical validation, we first established reference ranges for 
+each gene and junction based on expression distributions from our control data. 
+We then evaluated the clinical performance of our outlier-based pipeline using 
+40 positive samples with previously identified diagnostic findings from the 
+Undiagnosed Diseases Network project. Our study provides a paradigm and 
+necessary resources for independent laboratories to validate a clinical RNA-seq 
+test.
+
+Copyright © 2025 American Society of Human Genetics. Published by Elsevier Inc. 
+All rights reserved.
+
+DOI: 10.1016/j.ajhg.2025.02.006
+PMCID: PMC12081282
+PMID: 40043707 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of interests Baylor College of 
+Medicine (BCM) and Miraca Holdings Inc. have formed a joint venture with shared 
+ownership and governance of Baylor Genetics (BG), which performs genetic testing 
+and derives revenue. P.L., H.D., and C.E. are employees of BCM and derive 
+support through a professional services agreement with BG.
+
+
+8. bioRxiv [Preprint]. 2026 Oct 9:2026.10.07.757366. doi: 
+10.64898/2026.10.07.757366.
+
+Fine-tuning genomic models on rare splicing events identifies a novel biomarker 
+of TDP-43 pathology.
+
+Martin-Linares CP(1)(2), Mallika AP(3), Sandal PS(3), Martin TW(3), Morris 
+M(3)(4), Wong PC(3)(5), Ling JP(3).
+
+Author information:
+(1)Biomedical Engineering, Johns Hopkins University.
+(2)Center for Computational Biology, Johns Hopkins University.
+(3)Pathology, Johns Hopkins School of Medicine.
+(4)Kavli Neuroscience Discovery Institute, Johns Hopkins University.
+(5)Neuroscience, Johns Hopkins School of Medicine Baltimore, MD, USA.
+
+Genomic foundation models (GFMs) are pretrained on large genomic datasets, but 
+their ability to predict rare disease-associated events after fine-tuning 
+remains unclear. We tested this using TDP-43 cryptic exons, well characterized 
+splicing events linked to neurodegenerative disease that are poorly represented 
+in standard annotations. We compared the state-of-the-art GFM AlphaGenome with 
+OpenSpliceAI, a specialized splice site prediction model. Fine-tuned 
+OpenSpliceAI detected held-out cryptic exons in human and mouse and captured 
+allele-specific splicing effects at the disease-associated UNC13A locus. In 
+contrast, a splicing prediction head trained on AlphaGenome's frozen pretrained 
+backbone failed to predict cryptic exons. Unfreezing and fine-tuning all model 
+weights, however, enabled AlphaGenome to generalize to held-out data. To 
+investigate cryptic splicing in cell types that are difficult to study 
+experimentally, we applied fine-tuned OpenSpliceAI across the genome to study 
+cell type-specific genes. This led to the identification of new cryptic splicing 
+events in CLDN11 and ARHGAP23, which were subsequently validated in FTLD-TDP 
+brain tissue. Notably, the cryptic exon in CLDN11 is predicted to generate a 
+neoepitope that could serve as an oligodendrocyte-specific biomarker of TDP-43 
+pathology. Our results show that even a state-of-the-art GFM can fail to 
+generalize to rare splicing events, even with substantial pretraining. However, 
+both foundation and specialized models that learn to generalize to rare 
+biological events can have broad applications in biological discovery and 
+medicine.
+
+DOI: 10.64898/2026.10.07.757366
+PMCID: PMC13692174
+PMID: 42926575
