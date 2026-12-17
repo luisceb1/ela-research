@@ -31,13 +31,19 @@ def main(argv=None):
     for c in (a.group, a.stmn2_cryptic, a.stmn2_canonical, a.aars_j1, a.aars_j2, a.aars_skip):
         if c not in rows[0]:
             sys.exit(f"missing column {c!r}")
+    groups = {}
+    for r in rows:
+        groups[r[a.group]] = groups.get(r[a.group], 0) + 1
+    if a.als not in groups:
+        sys.exit("no rows with that ALS label; group values and counts: " + repr(groups))
+    num = lambda v: int(round(float(v)))  # counts may be written as 3 or 3.0
     als = []
     for r in rows:
         if r[a.group] != a.als:
             continue
-        sc, sn = int(r[a.stmn2_cryptic]), int(r[a.stmn2_canonical])
-        am = (int(r[a.aars_j1]) + int(r[a.aars_j2])) / 2
-        ak = int(r[a.aars_skip])
+        sc, sn = num(r[a.stmn2_cryptic]), num(r[a.stmn2_canonical])
+        am = (num(r[a.aars_j1]) + num(r[a.aars_j2])) / 2
+        ak = num(r[a.aars_skip])
         als.append(dict(s_frac=sc / (sc + sn) if sc + sn else None, s_n=sc + sn, s_zero=sc == 0,
                         a_frac=am / (am + ak) if am + ak else 0.0))
     # Calibration: STMN2/AARS1 fraction ratio in ALS profiles where both are detected.
@@ -47,6 +53,7 @@ def main(argv=None):
     k = statistics.median(both)
     target = [r for r in als if r["s_zero"] and r["a_frac"] > 0]
     informative = sum(ub_zero(r["s_n"]) < k * r["a_frac"] for r in target)
+    print(f"group_counts\t{groups}")
     print(f"co_detected_ALS_for_calibration\t{len(both)}")
     print(f"median_STMN2_over_AARS1_fraction_ratio\t{k:.3f}")
     print(f"ALS_STMN2_zero_AARS1_positive\t{len(target)}")
