@@ -1,4 +1,8 @@
-# Current backlog — 16 December 2026
+# Current backlog — 17 December 2026
+
+## Detectability route — closed — 17 December 2026
+
+[Reconciliation and AARS1 test](../reports/detectability-reconciliation-20261217/REPORT.md); [novelty and feasibility](../reports/abstention-novelty-20261217/REPORT.md). The AARS1 complementarity reading has been dropped (8/18 informative STMN2 zeros, a weak negative). AARS1 is kept as a co-marker only, and its ALS-vs-control asymmetry is untested. The per-sample abstention **method** was closed by the owner as novel but trivial. **Conditional application, not scheduled:** re-score a published tissue TPR/FPR with uninformative zeros set aside. Admissible only with per-sample cryptic **and** competing-junction counts, and only if a named decision depends on the re-scored value. Do not download the PRJNA1256902 FASTQ for this route.
 
 ## Paused — restart conditions for five-gene panel (16 December 2026)
 
