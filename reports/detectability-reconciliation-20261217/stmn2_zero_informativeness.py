@@ -20,6 +20,10 @@ def ub_zero(n):
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("tsv")
+    if "--list-columns" in (argv if argv is not None else sys.argv[1:]):
+        with open(sys.argv[1] if argv is None else argv[0]) as f:
+            print("\n".join(f.readline().rstrip("\n").split("\t")))  # header only, no values
+        return
     for k in ("group", "als", "stmn2_cryptic", "stmn2_canonical", "aars_j1", "aars_j2", "aars_skip"):
         p.add_argument("--" + k.replace("_", "-"), required=True)
     a = p.parse_args(argv)
