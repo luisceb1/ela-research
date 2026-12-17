@@ -56,6 +56,23 @@ The UNC13A bounds are binomial on cryptic vs skip reads. They differ from the 16
 
 **Data handling.** The private TSV is not in this repository and must not be committed. The script prints aggregate counts only. It needs the owner to run it locally, or to place the file in this session under the data owners' terms. The 15 December record says per-sample values need the data owners' permission to be shared. The owner should confirm that sending the table to the external assistant was within those terms; that is their call, not this note's.
 
+## Result — run by the owner locally, 17 December 2026
+
+Aggregate output pasted by the owner (no per-sample values left their machine):
+
+| Quantity | Value |
+|---|---:|
+| Co-detected ALS profiles used for calibration | 74 (minimum 10: admissible) |
+| Median STMN2 / AARS1 fraction ratio, *k* | 6.291 |
+| ALS profiles with STMN2 cryptic = 0 and AARS1 > 0 | 18 (matches the published 18/47) |
+| Of which the STMN2 zero is informative | **8** |
+
+**Pre-registered verdict: 8/18 (44 %) is not more than half, so the complementarity reading is dropped.** The data do not show that AARS1 marks ALS donors that STMN2 misses. For 10 of the 18, the STMN2 zero cannot exclude the STMN2 fraction expected from their AARS1 signal.
+
+**Not changed.** The case/control asymmetry (any AARS1 signal 18/47 vs 0/44 in this subset; 92/158 vs 1/45 overall) is not tested here and stays open as a co-marker observation.
+
+**Caveats.** The result is close to the threshold: 2 more informative zeros would have flipped it, so it is a weak negative, not a strong one. *k* rests on profiles selected for detection, and the bound treats reads as independent. Both make zeros look *more* informative than they are, so they bias towards the survival outcome that did not occur. GitHub's raw-file cache served the owner the previous script revision: its output lacks the `group_counts` line. The two revisions differ only in decimal parsing and that line, and the run completed, so the counts were integers and the numbers are unaffected. The 47-profile denominator was not re-printed in this run.
+
 ## Decisions for the owner
 
 1. Lift the pause for this work stream, or keep it.
@@ -64,4 +81,4 @@ The UNC13A bounds are binomial on cryptic vs skip reads. They differ from the 16
 
 ## Next experiment
 
-Item 2 above. It changes one specific decision: whether AARS1 is kept as a marker *complementary* to STMN2, or only as a co-marker.
+Item 2 is done: AARS1 is kept as a co-marker only, not as a complement to STMN2. Item 3, the bounded novelty check on the narrowed per-sample abstention claim, is the next gate before any detectability development.
