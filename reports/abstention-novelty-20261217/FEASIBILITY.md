@@ -34,3 +34,18 @@ If both supplements lack counts, the fallback is to stream the 18 SH-SY5Y FASTQ 
 ## Value test to pre-register next (draft, not yet frozen)
 
 For each dose with STMN2 cryptic reads, compare the between-replicate variance of the cryptic fraction with its binomial expectation (dispersion ratio; beta-binomial fit). Draft decision rule: if the dispersion ratio is ≤ 1.5 at every dose, the binomial bound is treated as calibrated and the route stops as "novel but trivial". Otherwise, the abstention rule needs an overdispersion correction, and the route continues. The threshold of 1.5 is a proposal to be fixed before any count is seen.
+
+## Addendum, same day: supplements checked, and the draft value test withdrawn before any count was seen
+
+**Supplements.** With `ftp.ncbi.nlm.nih.gov` allowed (owner approved the environment change), GSE296712 holds a single gene-level count table: `GSE296712_cryptic-apa-samples.gene_counts.shsy5y_curve.csv.gz`, sha256 `71c78ca8…d4f61a`, 61,126 genes × 6 samples (dose 0 and 75 only). It has **no junction counts** and does not cover the intermediate doses. GSE296711 likewise holds a gene-count table only (file listed, not downloaded). So junction counts would need the FASTQ.
+
+**Replicate independence.** GEO sample records (GSM8975186–91) and Brown's methods describe a clonal line and give no culture, batch or pairing structure for the three replicates per dose. **Not verified.**
+
+**Why the draft value test is withdrawn.** Between-replicate dispersion cannot decide whether a *per-sample* bound is calibrated, for two reasons found on reflection, before any data:
+
+1. At STMN2 depths (hundreds to thousands of junction reads), the binomial variance is tiny. Any real culture-to-culture biological variation therefore yields a dispersion ratio far above 1.5. "Overdispersed" would be almost guaranteed, and would say nothing about whether one library's bound covers *that library's own* fraction.
+2. A per-sample bound concerns sampling molecules from that sample's RNA. Within one library, the main source of non-independence is PCR duplication, and deduplicated fragment counts handle it by standard practice. Degradation, NMD and mapping are **biases** that shift what the fraction means. They do not make sampling wider, and they are already studied (Brown 2025; the 11 December review).
+
+**Consequence for the route (analytical, not empirical).** The per-sample statistical call reduces to a binomial (or Clopper–Pearson) bound on deduplicated junction fragments, which is textbook. This meets the pre-specified **"novel but trivial"** condition in substance. It does not meet it by the planned empirical test, because no admissible test of it was found. What remains is an *application*, not a method: re-scoring published tissue TPR/FPR (e.g. Brown's) with uninformative zeros set aside. That needs per-sample counts plus competing-junction counts, which the private Genentech table has and public deposits generally do not.
+
+**Recommendation:** close the statistical-method route as novel but trivial. Keep the application, re-scoring published sensitivity with abstention, as a candidate, subject to the admission rules, if a decision depends on it. No FASTQ download is proposed.
