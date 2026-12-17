@@ -1,5 +1,9 @@
 # Current research state — 17 December 2026
 
+## circUNC13A matched-history route — closed without contact — 17 December 2026
+
+[Brief review](../reports/dattilo-2026-reading-20261216/BRIEF_REVIEW_20261217.md). The owner decided not to send any message, so the route has no data source and is closed for this project. The review found that the fixed 24 h checkpoint may fail its own current-function gate (linear cryptic still ~40 % at 24 h in Dattilo Fig. 4C), and drafted a short revision 3. Revisions 2 and 3 remain unsent records. No reply is pending from any new contact. With this, every scientific route open on 16 December is closed, or blocked on inputs the project does not hold. No task is scheduled.
+
 ## AARS1 cryptic exon is already a published TDP-43 event — originality line closed — 17 December 2026
 
 Zero cost, from a file already in this repository ([Brown `possible_junctions.csv`](../reports/definition-audit-novelty-20261216/brown_possible_junctions.csv), `frattalab/junction_explorer` commit `82c385c`). Both AARS1 cryptic junctions used here (`chr16:70271972-70272796`, `chr16:70272882-70276486`, minus strand) are listed with detection in nine TDP-43 knockdown datasets, including Brown's SH-SY5Y/SK-N-BE(2) titration (`curve_experiments`). They are classed "Intermediate" responsive (SK-N-BE(2) "Late"), and NMD-insensitive for the first junction. Tissue performance is published per junction, at ≥2 reads. In NYGC **cord**: TPR 35.5 % / FPR 2.0 % (AUC 0.68), and 33.5 % / 0.65 % (AUC 0.67), over 704 TDP-43-pathology vs 153 non-pathology samples. Motor cortex and FTD are lower. **So TDP-43 dependence and the ALS-vs-control asymmetry of AARS1 are prior art (Brown 2025), not open questions.** The external audit's "AARS1: interesting association, insufficient molecular evidence; keep" is superseded. This project's AARS1 records (15–17 December) stay valid as reproductions, and none is a novelty claim. No further AARS1 work is scheduled.
