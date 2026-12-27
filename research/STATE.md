@@ -1,5 +1,9 @@
 # Current research state — 27 December 2026
 
+## GSE349169 · AARS1 genome placement
+
+[Placement audit](../reproduction/gse349169/placement/README.md). Of 30 candidate pairs, 27 passed genome placement without splice hints. After collapsing identical sequences, 26 remained. Both junctions retained support in four lines and four distinct pairs spanned both across three lines. The fixed coverage rule still precludes the four-line estimate. In the separate pilot, BEAN1 was lower after SFPQ knockdown than after TARDBP knockdown or either control on both measures in each line. These are exploratory observations from the same cultures.
+
 ## GSE349169 · Owner-requested technical follow-up
 
 [Whole-cell screen](../reproduction/gse349169/PILOT.md) and [full-depth AARS1 check](../reproduction/gse349169/REPORT.md). The predicted RP5 increase did not recur. BEAN1 fell relative to Scramble, with a larger decline under SFPQ knockdown. SYNE1 lacked distal coverage. Five AARS1 paired records covered both edges after TARDBP knockdown, with four distinct sequence pairs in three lines. The primary four-line estimate was withheld because one library had 99 of the required 100 canonical pairs. This exploratory culture analysis leaves the earlier patient complementarity decision intact. No paid launch or third-party contact followed.

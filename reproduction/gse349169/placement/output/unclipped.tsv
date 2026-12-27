@@ -1,0 +1,6 @@
+mode	arm	line	n	sequences	proper	expected	alternate	tied	low_mapq	passed	anchored_16	clipped	distinct_passed	endpoints	endpoints_multi_sequence	AL_passed	AL_distinct	AL_ends	AR_passed	AR_distinct	AR_ends	AB_passed	AB_distinct	AB_ends	both_passed	both_distinct	both_ends
+blind_unclipped	candidate	CTRL1	8	8	8	8	0	0	0	8	8	0	8	8	0	7	7	7	2	2	2	0	0	0	1	1	1
+blind_unclipped	candidate	CTRL3	4	3	4	4	0	0	0	4	4	0	3	3	0	3	2	2	3	2	2	0	0	0	2	1	1
+blind_unclipped	candidate	CTRL4	6	6	6	6	0	0	0	6	6	0	6	6	0	2	2	2	4	4	4	0	0	0	0	0	0
+blind_unclipped	candidate	CTRL5	4	4	4	4	0	0	0	4	4	0	4	4	0	4	4	4	2	2	2	0	0	0	2	2	2
+blind_unclipped	candidate	all	22	21	22	22	0	0	0	22	22	0	21	21	0	16	15	15	11	10	10	0	0	0	5	4	4
