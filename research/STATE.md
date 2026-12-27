@@ -1,4 +1,8 @@
-# Current research state — 17 December 2026
+# Current research state — 27 December 2026
+
+## GSE349169 · Owner-requested technical follow-up
+
+[Whole-cell screen](../reproduction/gse349169/PILOT.md) and [full-depth AARS1 check](../reproduction/gse349169/REPORT.md). The predicted RP5 increase did not recur. BEAN1 fell relative to Scramble, with a larger decline under SFPQ knockdown. SYNE1 lacked distal coverage. Five AARS1 paired records covered both edges after TARDBP knockdown, with four distinct sequence pairs in three lines. The primary four-line estimate was withheld because one library had 99 of the required 100 canonical pairs. This exploratory culture analysis leaves the earlier patient complementarity decision intact. No paid launch or third-party contact followed.
 
 ## Research paused by owner — 17 December 2026
 
