@@ -1,0 +1,9 @@
+mode	arm	key	groups	repeated_groups	records_in_repeats	across_lines	across_runs
+blind	canonical	seq	388	45	95	9	17
+blind	canonical	ends	382	47	103	11	19
+blind	candidate	seq	26	1	2	0	1
+blind	candidate	ends	26	1	2	0	1
+hinted	canonical	seq	374	42	89	9	17
+hinted	canonical	ends	368	44	97	11	19
+hinted	candidate	seq	27	1	2	0	1
+hinted	candidate	ends	27	1	2	0	1

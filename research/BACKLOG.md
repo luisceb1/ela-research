@@ -1,5 +1,9 @@
 # Current backlog — 27 December 2026
 
+## GSE349169 · After the placement audit
+
+[Audit and limits](../reproduction/gse349169/placement/README.md). The placement and sequence checks are complete. Seek independent motor neuron material with adequate canonical coverage, matched controls and multiple backgrounds. Separate long-read evidence for both junctions on a single molecule from replication of the multi-line contrast. For BEAN1 keep SFPQ, TARDBP, Scramble and untreated cells in the design. No paid work or contact is scheduled.
+
 ## GSE349169 · Depth extension complete
 
 [Technical decision and limits](../reproduction/gse349169/REPORT.md). Keep the original anchor and coverage rule. Do not select a new threshold to admit CTRL3. A future independent motor neuron series would need matched controls, adequate canonical coverage, locus placement checks and a way to assess duplicated fragments. For BEAN1, require both untreated and non-targeting controls and examine SFPQ alongside TARDBP. No further acquisition is scheduled. The historical patient-level route below remains closed.
