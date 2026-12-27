@@ -1,0 +1,4 @@
+line	arm	pairs	interior	exact_cover	distinct_sequences	pairs_with_repeat_any_line	min_Q
+CTRL1	TARDBP	1	1	1	1	0	12
+CTRL3	TARDBP	2	2	2	1	2	27
+CTRL5	TARDBP	2	1	2	2	0	12

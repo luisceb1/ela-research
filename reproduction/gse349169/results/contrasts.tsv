@@ -83,3 +83,59 @@ last	12	0	TARDBP	SFPQ	4	0	0									coverage
 last	12	1	TARDBP	SFPQ	4	0	0									coverage
 last	12	0	TARDBP	Untreated	4	0	0									coverage
 last	12	1	TARDBP	Untreated	4	0	0									coverage
+interior	16	0	TARDBP	Scramble	4	1	2									coverage
+interior	16	1	TARDBP	Scramble	4	1	2									coverage
+interior	16	0	FUS	Scramble	0	2	0									coverage
+interior	16	1	FUS	Scramble	0	2	0									coverage
+interior	16	0	SFPQ	Scramble	4	3	0									coverage
+interior	16	1	SFPQ	Scramble	4	3	0									coverage
+interior	16	0	Untreated	Scramble	0	2	0									coverage
+interior	16	1	Untreated	Scramble	0	2	0									coverage
+interior	16	0	TARDBP	FUS	4	1	2									coverage
+interior	16	1	TARDBP	FUS	4	1	2									coverage
+interior	16	0	TARDBP	SFPQ	4	1	2									coverage
+interior	16	1	TARDBP	SFPQ	4	1	2									coverage
+interior	16	0	TARDBP	Untreated	4	2	2									coverage
+interior	16	1	TARDBP	Untreated	4	2	2									coverage
+interior	12	0	TARDBP	Scramble	4	3	2									coverage
+interior	12	1	TARDBP	Scramble	4	3	2									coverage
+interior	12	0	FUS	Scramble	0	3	0									coverage
+interior	12	1	FUS	Scramble	0	3	0									coverage
+interior	12	0	SFPQ	Scramble	4	3	0									coverage
+interior	12	1	SFPQ	Scramble	4	3	0									coverage
+interior	12	0	Untreated	Scramble	0	3	0									coverage
+interior	12	1	Untreated	Scramble	0	3	0									coverage
+interior	12	0	TARDBP	FUS	4	2	2									coverage
+interior	12	1	TARDBP	FUS	4	2	2									coverage
+interior	12	0	TARDBP	SFPQ	4	2	2									coverage
+interior	12	1	TARDBP	SFPQ	4	2	2									coverage
+interior	12	0	TARDBP	Untreated	4	3	2									coverage
+interior	12	1	TARDBP	Untreated	4	3	2									coverage
+full	16	0	TARDBP	Scramble	4	3	3									coverage
+full	16	1	TARDBP	Scramble	4	3	2									coverage
+full	16	0	FUS	Scramble	0	3	0									coverage
+full	16	1	FUS	Scramble	0	3	0									coverage
+full	16	0	SFPQ	Scramble	4	3	0									coverage
+full	16	1	SFPQ	Scramble	4	3	0									coverage
+full	16	0	Untreated	Scramble	0	3	0									coverage
+full	16	1	Untreated	Scramble	0	3	0									coverage
+full	16	0	TARDBP	FUS	4	2	3									coverage
+full	16	1	TARDBP	FUS	4	2	2									coverage
+full	16	0	TARDBP	SFPQ	4	2	3									coverage
+full	16	1	TARDBP	SFPQ	4	2	2									coverage
+full	16	0	TARDBP	Untreated	4	3	3									coverage
+full	16	1	TARDBP	Untreated	4	3	2									coverage
+full	12	0	TARDBP	Scramble	4	4	4	4	0.0392388451444	1	2	0.033799941674	0.0430592009332	0.0356517935258	0.0444444444444	passes
+full	12	1	TARDBP	Scramble	4	4	2	2	0.027572217721	1	2	0.0201998099634	0.0336183028732	0.0223744677526	0.0340962902946	not_met
+full	12	0	FUS	Scramble	0	3	0									coverage
+full	12	1	FUS	Scramble	0	3	0									coverage
+full	12	0	SFPQ	Scramble	4	4	0	0	0	16	16	0	0	0	0	descriptive
+full	12	1	SFPQ	Scramble	4	4	0	0	0	16	16	0	0	0	0	descriptive
+full	12	0	Untreated	Scramble	0	3	0									coverage
+full	12	1	Untreated	Scramble	0	3	0									coverage
+full	12	0	TARDBP	FUS	4	3	4									coverage
+full	12	1	TARDBP	FUS	4	3	2									coverage
+full	12	0	TARDBP	SFPQ	4	4	4	4	0.0392388451444	1	2	0.033799941674	0.0430592009332	0.0356517935258	0.0444444444444	descriptive
+full	12	1	TARDBP	SFPQ	4	4	2	2	0.027572217721	1	2	0.0201998099634	0.0336183028732	0.0223744677526	0.0340962902946	descriptive
+full	12	0	TARDBP	Untreated	4	3	4									coverage
+full	12	1	TARDBP	Untreated	4	3	2									coverage
