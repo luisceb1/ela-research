@@ -2,6 +2,29 @@
   "version": 1,
   "entries": [
     {
+      "id": "aars1-protein-20261230",
+      "date": "2026-12-30",
+      "status": "partial",
+      "title": {
+        "es": "AARS1 y los límites de buscar péptidos crípticos por la caída de proteína",
+        "en": "AARS1 and the limits of screening for cryptic peptides by protein loss"
+      },
+      "question": {
+        "es": "Si solo estudiamos proteínas que disminuyen al reducir TDP-43, ¿qué péptidos crípticos pasaríamos por alto?",
+        "en": "Which cryptic peptides could we miss by studying only proteins that decrease after TDP-43 depletion?"
+      },
+      "result": {
+        "es": "En las tablas de Seddighi, el ARN de AARS1 bajó un 11,61 % y la proteína un 31,96 %. En las de Trautwig, la proteína bajó un 27,24 % y un 32,97 % en dos mediciones de los mismos cultivos. DNM1 y HDGFL2 tienen péptidos crípticos descritos. En los dos gradientes bajó la abundancia de DNM1 y subió la de HDGFL2. Exigir una caída habría excluido HDGFL2.",
+        "en": "In the Seddighi tables, AARS1 RNA fell by 11.61% and protein by 31.96%. In the Trautwig tables, AARS1 protein fell by 27.24% and 32.97% in two measurements of the same cultures. DNM1 and HDGFL2 have reported cryptic peptides. DNM1 abundance fell and HDGFL2 abundance rose at both gradients. Requiring a decrease would have excluded HDGFL2."
+      },
+      "limitations": {
+        "es": "Comparación exploratoria en neuronas cultivadas. Ambos estudios usaron el fondo celular WTC11. No se ha probado que difieran los cambios de ARN y proteína. La abundancia de AARS1 no identifica la variante de 87 bases ni demuestra pérdida de actividad. Una fila ausente en las tablas no descarta el péptido.",
+        "en": "Exploratory comparison in cultured neurons. Both studies used a WTC11 background. Whether the RNA and protein changes differ remains untested. AARS1 abundance cannot identify the 87-base variant or establish loss of activity. A missing table row cannot rule out a peptide."
+      },
+      "report": "reports/aars1-protein-20261230/REPORT.md",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157639.2/"
+    },
+    {
       "id": "tdp43-five-gene-cross-context-20261216",
       "date": "2026-12-16",
       "status": "pending",
