@@ -1,4 +1,8 @@
-# Current research state — 27 December 2026
+# Current research state — 30 December 2026
+
+## AARS1 closure and cryptic-peptide audit · 30 December 2026
+
+[Exploratory report and replay](../reports/aars1-protein-20261230/REPORT.md). The AARS1 abundance decrease leaves variant expression unresolved. In a public four-protein comparison, the decrease requirement would discard HDGFL2 despite published cryptic-peptide evidence. This owner-requested public update leaves the earlier tissue decisions and unrelated pauses intact.
 
 ## GSE349169 · Owner-requested technical follow-up
 

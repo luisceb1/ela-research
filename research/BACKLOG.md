@@ -1,4 +1,8 @@
-# Current backlog — 27 December 2026
+# Current backlog — 30 December 2026
+
+## AARS1 abundance screen closed · 30 December 2026
+
+[Exploratory report and replay](../reports/aars1-protein-20261230/REPORT.md). Before any peptide-negative interpretation, check the exact search database, junction coverage and discriminating fragments in a common acquisition. Keep DNM1 and HDGFL2 as literature controls. Stop at unassessed if the sequence, assay coverage or control evidence is missing. No new acquisition, spending or contact scheduled.
 
 ## GSE349169 · Depth extension complete
 
